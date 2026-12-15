@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>NewsHawk</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+body{background:#08000f;color:#fff;padding-bottom:110px}
+.top{position:sticky;top:0;z-index:10;background:#0d001f;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3b0a6d}
+.logo{font-weight:800;font-size:20px}.logo span{color:#a855f7}
+.btn{background:#7c3aed;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:700;font-size:12px}
+.page{display:none;padding:12px}.page.active{display:block}
+h2{font-size:16px;margin:8px 0;color:#d8b4fe}
+.small{font-size:12px;color:#b8a3d9}
+.card{background:#14002b;border:1px solid #3b0a6d;border-radius:12px;padding:10px;margin-bottom:10px}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.mini{background:#0d001f;border:1px solid #4c1d95;border-radius:8px;padding:7px;text-align:center}
+.mini b{display:block;font-size:13px;color:#fff}.mini span{font-size:10px;color:#b8a3d9}
+input,select{width:100%;background:#0d001f;border:1px solid #4c1d95;color:#fff;border-radius:8px;padding:9px;font-size:13px;outline:none}
+input:focus,select:focus{border-color:#a855f7}
+label{font-size:11px;color:#b8a3d9;display:block;margin:8px 0 4px}
+.calcBtn{width:100%;background:#7c3aed;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:800;margin-top:10px}
+.err{background:#2b0014;border:1px solid #ff5555;color:#ffb3b3;padding:8px;border-radius:8px;font-size:12px;display:none;margin-top:8px}
+.ok{color:#2ecc71}.bad{color:#ff6b6b}.pill{font-size:10px;padding:3px 7px;border-radius:20px;background:#1e0033;color:#a855f7;border:1px solid #7c3aed}
+.post{display:flex;gap:8px}.avatar{width:32px;height:32px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d001f;border-top:1px solid #3b0a6d;display:flex;justify-content:space-around;align-items:flex-end;padding:6px 6px 10px;z-index:20}
+.nav button{background:none;border:0;color:#b8a3d9;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px}
+.nav button.active{color:#fff}
+.scanBtn{width:56px;height:56px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-28px;border:4px solid #08000f;box-shadow:0 4px 14px rgba(168,85,247,.5)}
+.up{color:#2ecc71}.down{color:#ff6b6b}
+table{width:100%;border-collapse:collapse;font-size:12px}.th,.td{padding:7px 5px;border-bottom:1px solid #3b0a6d;text-align:left}.th{color:#b8a3d9;font-size:10px}
+.footer{text-align:center;font-size:11px;color:#8a6fb0;padding:18px 10px 6px;line-height:1.6}
+.searchBar{display:flex;align-items:center;gap:8px;background:#0d001f;border:1px solid #4c1d95;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.searchBar input{border:0;background:transparent;padding:4px}
+.spinner{width:28px;height:28px;border:3px solid #2a1a4a;border-top:3px solid #a855f7;border-radius:50%;margin:0 auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">News<span>Hawk</span></div><div style="display:flex;gap:6px"><button class="btn" onclick="show('profile',this)">Profile</button><button class="btn" onclick="show('admin',this)">Sign in</button></div></div>
+<div style="padding:12px 12px 0"><div class="searchBar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="globalSearch" placeholder="Search news, traders, forums, markets..." oninput="globalFilter()"></div></div>
+
+<div id="p-forums" class="page active">
+<h2>Forums</h2>
+<div class="card"><table><tr><td class="th">FORUM</td><td class="th">THREAD</td><td class="th">REPLIES</td><td class="th">VIEWS</td></tr><tr class="fRow"><td class="td">Trading Discussion</td><td class="td"><b>EUR/USD today?</b><div class="small">by @kelvin_fx - 2m ago</div></td><td class="td">42</td><td class="td">1.2K</td></tr><tr class="fRow"><td class="td">Trading Systems</td><td class="td"><b>My Gold System</b><div class="small">by @amara_trades - 14m ago</div></td><td class="td">18</td><td class="td">890</td></tr><tr class="fRow"><td class="td">Beginner Questions</td><td class="td"><b>What is pips?</b><div class="small">by @davidk - 1h ago</div></td><td class="td">96</td><td class="td">3.4K</td></tr></table></div>
+<div class="card"><input id="postInput" placeholder="Share a trade idea..."><button class="calcBtn" onclick="addPost()">Post</button></div><div id="newPosts"></div>
+<div class="card"><b style="font-size:13px">Thread: EUR/USD today?</b><div class="small" style="margin-top:6px">Kelvin: Gold looking bullish after NFP. Watching 2650 break.</div><div class="row" style="margin-top:8px"><button class="btn" onclick="likePost(this)">Like (0)</button><button class="btn" onclick="toggleReply(this)">Reply</button></div><div class="replyBox" style="display:none;margin-top:8px"><input class="replyInput" placeholder="Write reply..."><button class="calcBtn" onclick="sendReply(this)">Send Reply</button></div><div class="replies"></div></div>
+</div>
+
+<div id="p-calendar" class="page">
+<h2>Calendar - Forex Factory Style</h2>
+<div class="card" style="overflow-x:auto"><table><tr><td class="th">TIME</td><td class="th">CURR</td><td class="th">IMPACT</td><td class="th">EVENT</td><td class="th">ACTUAL</td><td class="th">FORECAST</td><td class="th">PREVIOUS</td></tr>
+<tr class="nRow" onclick="openNews('Non-Farm Employment Change')"><td class="td">2:30pm</td><td class="td">USD</td><td class="td" style="color:#ff6b6b">High</td><td class="td"><b>Non-Farm Employment Change</b></td><td class="td">210K</td><td class="td">190K</td><td class="td">180K</td></tr>
+<tr class="nRow" onclick="openNews('Unemployment Rate')"><td class="td">2:30pm</td><td class="td">USD</td><td class="td" style="color:#ff6b6b">High</td><td class="td"><b>Unemployment Rate</b></td><td class="td">4.1%</td><td class="td">4.2%</td><td class="td">4.1%</td></tr>
+<tr class="nRow" onclick="openNews('CPI m/m')"><td class="td">2:30pm</td><td class="td">USD</td><td class="td" style="color:#ff6b6b">High</td><td class="td"><b>CPI m/m</b></td><td class="td">2.9%</td><td class="td">2.6%</td><td class="td">2.4%</td></tr>
+<tr class="nRow" onclick="openNews('GDP m/m')"><td class="td">10:00am</td><td class="td">GBP</td><td class="td" style="color:#ffd60a">Med</td><td class="td"><b>GDP m/m</b></td><td class="td">0.2%</td><td class="td">0.1%</td><td class="td">0.1%</td></tr>
+<tr class="nRow" onclick="openNews('Retail Sales m/m')"><td class="td">9:00am</td><td class="td">EUR</td><td class="td" style="color:#ffd60a">Med</td><td class="td"><b>Retail Sales m/m</b></td><td class="td">0.4%</td><td class="td">0.3%</td><td class="td">0.2%</td></tr>
+</table></div><div class="small">Tap any row to open Detail in Scan.</div>
+</div>
+
+<div id="p-scan" class="page">
+<h2>News Scanner - Detail</h2>
+<div class="card"><div class="row"><b style="font-size:13px" id="scanTitle">Non-Farm Employment Change - USD - 2:30 PM</b><span class="pill">LIVE</span></div>
+<div class="row" style="margin-top:8px"><div class="mini"><span>Actual</span><b class="ok">210K</b></div><div class="mini"><span>Forecast</span><b>190K</b></div><div class="mini"><span>Previous</span><b>180K</b></div></div>
+<div class="small ok" style="margin-top:7px">Better than expected = USD UP / Gold DOWN</div>
+<div class="small" style="margin-top:8px">Source: Forex Factory style detail. Usual Effect: Actual greater than Forecast is good for currency. Frequency: Monthly.</div></div>
+<h2>SL / TP Calculator</h2>
+<div class="card"><label>Pair</label><select id="pair"><option value="0.0001">EUR/USD - Forex</option><option value="0.0001">GBP/USD - Forex</option><option value="0.01">USD/JPY - Forex (0.01)</option><option value="0.1">XAU/USD - Gold (0.1)</option><option value="1">BTC/USD - Crypto (1)</option></select>
+<div class="row"><div><label>Entry Price</label><input id="entry" type="number" step="any" placeholder="1.0850"></div><div><label>Stop Loss</label><input id="sl" type="number" step="any" placeholder="1.0830"></div><div><label>Take Profit</label><input id="tp" type="number" step="any" placeholder="1.0890"></div></div>
+<div class="row"><div><label>Lot Size</label><input id="lot" type="number" step="any" value="0.10"></div><div><label>Direction</label><select id="dir"><option value="buy">Buy</option><option value="sell">Sell</option></select></div></div>
+<button class="calcBtn" onclick="calc()">CALCULATE</button><div id="calcErr" class="err"></div>
+<div class="row" style="margin-top:10px"><div class="mini"><span>SL Pips</span><b id="rSl">-</b></div><div class="mini"><span>TP Pips</span><b id="rTp">-</b></div><div class="mini"><span>Risk : Reward</span><b id="rRr">-</b></div></div>
+<div class="row" style="margin-top:6px"><div class="mini"><span>Risk $</span><b id="rRisk">-</b></div><div class="mini"><span>Reward $</span><b id="rReward">-</b></div><div class="mini"><span>Verdict</span><b id="rVerdict">-</b></div></div></div>
+</div>
+
+<div id="p-market" class="page">
+<h2>Market - Live</h2>
+<div class="card" style="overflow-x:auto"><table><tr><td class="th">SYMBOL</td><td class="th">BID</td><td class="th">ASK</td><td class="th">SPREAD</td><td class="th">CHANGE</td><td class="th">HIGH</td><td class="th">LOW</td></tr>
+<tr class="mRow"><td class="td"><b>EUR/USD</b></td><td class="td">1.0842</td><td class="td">1.0844</td><td class="td">0.2</td><td class="td down">-0.10%</td><td class="td">1.0890</td><td class="td">1.0820</td></tr>
+<tr class="mRow"><td class="td"><b>GBP/USD</b></td><td class="td">1.2720</td><td class="td">1.2722</td><td class="td">0.2</td><td class="td up">+0.20%</td><td class="td">1.2750</td><td class="td">1.2680</td></tr>
+<tr class="mRow"><td class="td"><b>XAU/USD</b></td><td class="td">2648.0</td><td class="td">2648.5</td><td class="td">0.5</td><td class="td up">+0.40%</td><td class="td">2655</td><td class="td">2638</td></tr>
+<tr class="mRow"><td class="td"><b>BTC/USD</b></td><td class="td">97240</td><td class="td">97280</td><td class="td">40</td><td class="td up">+1.20%</td><td class="td">98500</td><td class="td">96000</td></tr>
+<tr class="mRow"><td class="td"><b>USD/JPY</b></td><td class="td">154.20</td><td class="td">154.22</td><td class="td">0.2</td><td class="td down">-0.30%</td><td class="td">154.80</td><td class="td">153.90</td></tr>
+</table></div><div class="small">Live - updates every 3 seconds</div>
+</div>
+
+<div id="p-traders" class="page">
+<h2>Traders</h2>
+<div class="searchBar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="traderSearch" placeholder="Search traders..." oninput="filterTraders()"></div>
+<div id="traderList"></div><div class="small" style="text-align:center;padding:10px">No emails shown. Ever.</div>
+</div>
+
+<div id="p-profile" class="page">
+<div class="card"><div style="display:flex;gap:12px;align-items:flex-start">
+<label for="picInput" style="margin:0;cursor:pointer"><img id="profilePic" src="" style="width:72px;height:72px;border-radius:50%;background:#2a1a4a;object-fit:cover;display:block;border:2px solid #7c3aed"><div class="small" style="text-align:center;margin-top:4px">Change</div></label>
+<input type="file" id="picInput" accept="image/*" style="display:none" onchange="changePic(event)">
+<div style="flex:1"><div class="row" style="text-align:center"><div class="mini"><b>120</b><span>Followers</span></div><div class="mini"><b>85</b><span>Following</span></div><div class="mini"><b>24</b><span>Posts</span></div></div>
+<div style="margin-top:8px"><b id="profileName">Kelvin Mwangi</b> <span id="profileTick" style="color:#a855f7"></span><div class="small" id="profileUser">@kelvin_fx</div></div></div></div>
+<p id="profileBio" style="font-size:13px;margin-top:10px;color:#e9d5ff">Gold trader | NFP specialist | London session</p>
+<button class="calcBtn" onclick="toggleEdit()">Edit Profile</button></div>
+<div id="editBox" class="card" style="display:none"><label>Username</label><input id="editUser" value="kelvin_fx"><label>Display Name</label><input id="editName" value="Kelvin Mwangi"><label>Bio</label><input id="editBio" value="Gold trader | NFP specialist | London session"><label>Profile Picture</label><input type="file" accept="image/*" onchange="changePic(event)"><button class="calcBtn" onclick="saveProfile()">Save Profile</button></div>
+</div>
+
+<div id="p-admin" class="page">
+<div class="card" style="border:1px solid #7c3aed">
+<div style="text-align:center;padding:6px 0 10px"><div style="font-size:22px;font-weight:800">Welcome to <span style="color:#a855f7">NewsHawk</span></div><div class="small">Sign in to trade smarter</div></div>
+<div class="row" style="margin-bottom:10px"><button class="calcBtn" id="tabSignIn" style="margin:0" onclick="authTab('in')">Sign In</button><button class="calcBtn" id="tabSignUp" style="margin:0;background:#1e0033;color:#fff" onclick="authTab('up')">Sign Up</button></div>
+<div id="formSignIn"><label>Username or Email</label><input id="siUser" placeholder="e.g. kelvin_fx"><label>Password</label><input id="siPass" type="password" placeholder="Enter password"><div style="text-align:right;margin-top:6px"><span class="small" style="color:#a855f7;cursor:pointer" onclick="authTab('forgot')">Forgot Password?</span></div><button class="calcBtn" id="signInBtn" onclick="doSignIn()">SIGN IN</button><div id="authLoading" style="display:none;text-align:center;padding:12px"><div class="spinner"></div><div class="small" style="margin-top:6px">Loading...</div></div><div id="loginMsg" class="small" style="margin-top:8px;text-align:center"></div></div>
+<div id="formSignUp" style="display:none"><label>Display Name</label><input id="suName" placeholder="e.g. Kelvin Mwangi"><label>Username</label><input id="suUser" placeholder="e.g. kelvin_fx"><label>Create Password</label><input id="suPass" type="password" placeholder="Create password - min 6"><label>Confirm Password</label><input id="suPass2" type="password" placeholder="Confirm password"><button class="calcBtn" onclick="doSignUp()">CREATE ACCOUNT</button><div id="signUpMsg" class="small" style="margin-top:8px;text-align:center"></div></div>
+<div id="formForgot" style="display:none"><label>Email or Username</label><input id="fpUser" placeholder="Enter your username"><label>New Password</label><input id="fpPass" type="password" placeholder="New password"><button class="calcBtn" onclick="doForgot()">RESET PASSWORD</button><div id="forgotMsg" class="small" style="margin-top:8px;text-align:center"></div><div style="text-align:center;margin-top:8px"><span class="small" style="color:#a855f7;cursor:pointer" onclick="authTab('in')">Back to Sign In</span></div></div>
+<div style="text-align:center;margin:14px 0 6px" class="small">- OR -</div><button class="calcBtn" style="background:#1e0033;border:1px solid #7c3aed" onclick="showAdminLogin()">ADMIN PANEL</button></div>
+<div id="adminLoginBox" class="card" style="display:none;border:1px solid #ff5555"><h2 style="margin:0">Admin Panel</h2><div class="small">Admins only</div><label>Admin Username</label><input id="adminUser" placeholder="admin"><label>Admin Code</label><input id="adminCode" type="password" placeholder="Enter admin code"><button class="calcBtn" onclick="doAdminLogin()">ENTER ADMIN PANEL</button><div id="adminLoginMsg" class="small" style="margin-top:8px"></div></div>
+<div id="userBox" class="card" style="display:none"><h2 style="margin:0">Hi <span id="userNameShow"></span> <span id="myTick"></span></h2><div class="small" id="myStatus">Not verified yet</div><label>Why should you get verification tick?</label><input id="verifyReason" placeholder="e.g. Real trader, 2 years"><button class="calcBtn" onclick="requestVerify()">REQUEST VERIFICATION</button><button class="calcBtn" style="background:#1e0033" onclick="doLogout()">LOG OUT</button></div>
+<div id="adminBox" class="card" style="display:none"><h2 style="margin:0">Admin Panel</h2><div class="small">Requests + Messages from users</div><div id="reqList" style="margin-top:10px"></div><button class="calcBtn" style="background:#1e0033" onclick="doLogout()">LOG OUT</button></div>
+</div>
+
+<div class="footer">All News, Calendar, Forums, Market, Traders in one place.<br>© 2027 NewsHawk. All rights reserved.</div>
+
+<nav class="nav">
+<button class="active" onclick="show('forums',this)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#b8a3d9"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Forums</span></button>
+<button onclick="show('calendar',this)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8a3d9" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="7" y="14" width="3" height="3" fill="#b8a3d9" stroke="none"/><rect x="14" y="14" width="3" height="3" fill="#b8a3d9" stroke="none"/></svg><span>Calendar</span></button>
+<button onclick="show('scan',this)"><span class="scanBtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><path d="M4 8V4h4"/><path d="M20 8V4h-4"/><path d="M4 16v4h4"/><path d="M20 16v4h-4"/><circle cx="12" cy="12" r="2.5" fill="#000" stroke="none"/></svg></span><span style="margin-top:2px">Scan</span></button>
+<button onclick="show('market',this)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><polyline points="3 17 9 11 13 14 21 6" stroke="#a3e635" stroke-width="2.5"/><polyline points="15 6 21 6 21 12" stroke="#b8a3d9" stroke-width="2"/></svg><span style="color:#a3e635">Market</span></button>
+<button onclick="show('traders',this)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#b8a3d9"><circle cx="8" cy="7" r="4"/><circle cx="17" cy="7" r="3.5"/><path d="M2 21v-1.5a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5V21"/><path d="M15 14.5a5 5 0 0 1 7 4.5V21h-7"/></svg><span>Traders</span></button>
+</nav>
+
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('p-'+id).classList.add('active');document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');window.scrollTo(0,0);}
+function addPost(){var v=document.getElementById('postInput').value.trim();if(!v){alert('Type something first');return;}var d=document.createElement('div');d.className='card post';d.innerHTML='<div class="avatar">Y</div><div><b>You - @you</b><div class="small">Just now</div><p style="margin-top:6px;font-size:13px"></p></div>';d.querySelector('p').textContent=v;document.getElementById('newPosts').prepend(d);document.getElementById('postInput').value='';}
+function likePost(btn){var m=btn.textContent.match(/\d+/);var n=m?parseInt(m[0]):0;n++;btn.textContent='Liked ('+n+')';btn.style.background='#a855f7';}
+function toggleReply(btn){var box=btn.parentElement.parentElement.querySelector('.replyBox');box.style.display=box.style.display==='none'?'block':'none';}
+function sendReply(btn){var box=btn.parentElement;var inp=box.querySelector('.replyInput');var v=inp.value.trim();if(!v){alert('Type reply first');return;}var list=box.parentElement.querySelector('.replies');var d=document.createElement('div');d.className='small';d.style.marginTop='6px';d.textContent='You: '+v;list.appendChild(d);inp.value='';box.style.display='none';}
+function openNews(name){document.getElementById('scanTitle').textContent=name+' - Detail';show('scan',null);window.scrollTo(0,0
