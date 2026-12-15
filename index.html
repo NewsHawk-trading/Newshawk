@@ -1,14 +1,61 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NewsHawk Test</title>
-<style>body{background:#08000f;color:#fff;font-family:system-ui;padding:12px;padding-bottom:90px}.card{background:#14002b;border:1px solid #7c3aed;border-radius:12px;padding:14px;margin-bottom:10px}.btn{background:#7c3aed;color:#fff;border:0;padding:10px 14px;border-radius:20px}.page{display:none}.page.active{display:block}.nav{position:fixed;bottom:0;left:0;right:0;background:#0d001f;display:flex;justify-content:space-around;padding:12px}.nav button{background:none;border:0;color:#fff}</style>
-</head><body>
-<div style="display:flex;justify-content:space-between"><b>NewsHawk</b><button class="btn" onclick="show('admin')">Sign in</button></div>
-<div id="p-forums" class="page active"><div class="card">Forums page - if you see this, app works</div></div>
-<div id="p-admin" class="page"><div class="card"><b>Sign In Works</b><br><br><input placeholder="Username" style="width:100%;padding:10px;margin-bottom:8px"><input placeholder="Password" type="password" style="width:100%;padding:10px"><br><br><button class="btn" onclick="alert('Sign in clicked')">SIGN IN</button></div></div>
-<div id="p-market" class="page"><div class="card">Market page works</div></div>
-<nav class="nav"><button onclick="show('forums')">Forums</button><button onclick="show('market')">Market</button><button onclick="show('admin')">Sign in</button></nav>
-<script>
-function show(id){var ps=document.querySelectorAll('.page');for(var i=0;i<ps.length;i++){ps[i].classList.remove('active');ps[i].style.display='none';}var el=document.getElementById('p-'+id);if(el){el.classList.add('active');el.style.display='block';}}
-</script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>NewsHawk</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+body{background:#08000f;color:#fff;padding-bottom:110px}
+.top{position:sticky;top:0;z-index:10;background:#0d001f;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3b0a6d}
+.logo{font-weight:800;font-size:20px}.logo span{color:#a855f7}
+.btn{background:#7c3aed;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:700;font-size:12px}
+.page{display:none;padding:12px}.page.active{display:block}
+h2{font-size:16px;margin:8px 0;color:#d8b4fe}
+.small{font-size:12px;color:#b8a3d9}
+.card{background:#14002b;border:1px solid #3b0a6d;border-radius:12px;padding:10px;margin-bottom:10px}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.mini{background:#0d001f;border:1px solid #4c1d95;border-radius:8px;padding:7px;text-align:center}
+.mini b{display:block;font-size:13px;color:#fff}.mini span{font-size:10px;color:#b8a3d9}
+input,select{width:100%;background:#0d001f;border:1px solid #4c1d95;color:#fff;border-radius:8px;padding:9px;font-size:13px;outline:none}
+input:focus,select:focus{border-color:#a855f7}
+label{font-size:11px;color:#b8a3d9;display:block;margin:8px 0 4px}
+.calcBtn{width:100%;background:#7c3aed;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:800;margin-top:10px}
+.err{background:#2b0014;border:1px solid #ff5555;color:#ffb3b3;padding:8px;border-radius:8px;font-size:12px;display:none;margin-top:8px}
+.ok{color:#2ecc71}.bad{color:#ff6b6b}.pill{font-size:10px;padding:3px 7px;border-radius:20px;background:#1e0033;color:#a855f7;border:1px solid #7c3aed}
+.post{display:flex;gap:8px}.avatar{width:32px;height:32px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d001f;border-top:1px solid #3b0a6d;display:flex;justify-content:space-around;align-items:flex-end;padding:6px 6px 10px;z-index:20}
+.nav button{background:none;border:0;color:#b8a3d9;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px}
+.nav button.active{color:#fff}
+.scanBtn{width:56px;height:56px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-28px;border:4px solid #08000f;box-shadow:0 4px 14px rgba(168,85,247,.5)}
+.up{color:#2ecc71}.down{color:#ff6b6b}
+table{width:100%;border-collapse:collapse;font-size:12px}.th,.td{padding:7px 5px;border-bottom:1px solid #3b0a6d;text-align:left}.th{color:#b8a3d9;font-size:10px}
+.footer{text-align:center;font-size:11px;color:#8a6fb0;padding:18px 10px 6px;line-height:1.6}
+.searchBar{display:flex;align-items:center;gap:8px;background:#0d001f;border:1px solid #4c1d95;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.searchBar input{border:0;background:transparent;padding:4px}
+.spinner{width:28px;height:28px;border:3px solid #2a1a4a;border-top:3px solid #a855f7;border-radius:50%;margin:0 auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">News<span>Hawk</span></div><div style="display:flex;gap:6px"><button class="btn" onclick="openProfile()">Profile</button><button class="btn" onclick="openSignIn()">Sign in</button></div></div>
+<div style="padding:12px 12px 0"><div class="searchBar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="globalSearch" placeholder="Search news, traders, forums, markets..." oninput="globalFilter()"></div></div>
+<div id="p-forums" class="page active">
+<h2>Forums</h2>
+<div class="card"><table><tr><td class="th">FORUM</td><td class="th">THREAD</td><td class="th">REPLIES</td><td class="th">VIEWS</td></tr><tr class="fRow"><td class="td">Trading Discussion</td><td class="td"><b>EUR/USD today?</b><div class="small">by @kelvin_fx - 2m ago</div></td><td class="td">42</td><td class="td">1.2K</td></tr><tr class="fRow"><td class="td">Trading Systems</td><td class="td"><b>My Gold System</b><div class="small">by @amara_trades - 14m ago</div></td><td class="td">18</td><td class="td">890</td></tr><tr class="fRow"><td class="td">Beginner Questions</td><td class="td"><b>What is pips?</b><div class="small">by @davidk - 1h ago</div></td><td class="td">96</td><td class="td">3.4K</td></tr></table></div>
+<div class="card"><input id="postInput" placeholder="Share a trade idea..."><button class="calcBtn" onclick="addPost()">Post</button></div><div id="newPosts"></div>
+<div class="card"><b style="font-size:13px">Thread: EUR/USD today?</b><div class="small" style="margin-top:6px">Kelvin: Gold looking bullish after NFP. Watching 2650 break.</div><div class="row" style="margin-top:8px"><button class="btn" onclick="likePost(this)">Like (0)</button><button class="btn" onclick="toggleReply(this)">Reply</button></div><div class="replyBox" style="display:none;margin-top:8px"><input class="replyInput" placeholder="Write reply..."><button class="calcBtn" onclick="sendReply(this)">Send Reply</button></div><div class="replies"></div></div>
+</div>
+<div id="p-calendar" class="page">
+<h2>Calendar - Forex Factory Style</h2>
+<div class="card" style="overflow-x:auto"><table><tr><td class="th">TIME</td><td class="th">CURR</td><td class="th">IMPACT</td><td class="th">EVENT</td><td class="th">ACTUAL</td><td class="th">FORECAST</td><td class="th">PREVIOUS</td></tr>
+<tr class="nRow" onclick="openNews('Non-Farm Employment Change')"><td class="td">2:30pm</td><td class="td">USD</td><td class="td" style="color:#ff6b6b">High</td><td class="td"><b>Non-Farm Employment Change</b></td><td class="td">210K</td><td class="td">190K</td><td class="td">180K</td></tr>
+<tr class="nRow" onclick="openNews('Unemployment Rate')"><td class="td">2:30pm</td><td class="td">USD</td><td class="td" style="color:#ff6b6b">High</td><td class="td"><b>Unemployment Rate</b></td><td class="td">4.1%</td><td class="td">4.2%</td><td class="td">4.1%</td></tr>
+<tr class="nRow" onclick="openNews('CPI m/m')"><td class="td">2:30pm</td><td class="td">USD</td><td class="td" style="color:#ff6b6b">High</td><td class="td"><b>CPI m/m</b></td><td class="td">2.9%</td><td class="td">2.6%</td><td class="td">2.4%</td></tr>
+<tr class="nRow" onclick="openNews('GDP m/m')"><td class="td">10:00am</td><td class="td">GBP</td><td class="td" style="color:#ffd60a">Med</td><td class="td"><b>GDP m/m</b></td><td class="td">0.2%</td><td class="td">0.1%</td><td class="td">0.1%</td></tr>
+<tr class="nRow" onclick="openNews('Retail Sales m/m')"><td class="td">9:00am</td><td class="td">EUR</td><td class="td" style="color:#ffd60a">Med</td><td class="td"><b>Retail Sales m/m</b></td><td class="td">0.4%</td><td class="td">0.3%</td><td class="td">0.2%</td></tr>
+</table></div><div class="small">Tap any row to open Detail in Scan.</div>
+</div>
+<div id="p-scan" class="page">
+<h2>News Scanner - Detail</h2>
+<div class="card"><div class="row"><b style="font-size:13px" id="scanTitle">Non-Farm Employment Change - USD - 2:30 PM</b><span class="pill">LIVE</
