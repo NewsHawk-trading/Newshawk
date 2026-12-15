@@ -7,48 +7,104 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
 body{background:#08000f;color:#fff;padding-bottom:90px}
-.top{background:#0d001f;padding:14px;display:flex;justify-content:space-between;border-bottom:2px solid #7c3aed}
+.top{background:#0d001f;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7c3aed;position:relative}
 .logo{font-size:20px;font-weight:800}.logo span{color:#a855f7}
 .btn{background:#7c3aed;color:#fff;border:0;padding:9px 14px;border-radius:20px;font-weight:700}
 .page{display:none;padding:12px}.page.active{display:block}
 .card{background:#14002b;border:1px solid #7c3aed;border-radius:12px;padding:12px;margin-bottom:10px}
 input,select{width:100%;background:#0d001f;border:1px solid #7c3aed;color:#fff;padding:10px;border-radius:8px;margin-top:6px}
+label{font-size:12px;color:#b8a3d9;display:block;margin-top:10px}
 .calcBtn{width:100%;background:#7c3aed;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;margin-top:10px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0d001f;border-top:2px solid #7c3aed;display:flex;justify-content:space-around;padding:12px}
+.small{font-size:12px;color:#b8a3d9}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d001f;border-top:2px solid #7c3aed;display:none;justify-content:space-around;padding:12px}
+.nav.show{display:flex}
 .nav button{background:none;border:0;color:#fff;font-weight:700}
 table{width:100%;font-size:13px}td{padding:8px 4px;border-bottom:1px solid #3b0a6d}
+.tabRow{display:flex;gap:6px}.tabRow button{flex:1}
+.spinner{width:24px;height:24px;border:3px solid #2a1a4a;border-top:3px solid #a855f7;border-radius:50%;margin:0 auto;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#appLoading{position:fixed;top:0;left:0;right:0;bottom:0;background:#08000f;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#menuBox{position:absolute;top:52px;right:12px;background:#14002b;border:1px solid #7c3aed;border-radius:12px;padding:8px;width:200px;display:none;z-index:50}
+#menuBox button{width:100%;background:#1e0033;color:#fff;border:1px solid #3b0a6d;padding:11px;border-radius:8px;margin-bottom:6px;text-align:left;font-weight:700}
+.switchRow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #3b0a6d;font-size:13px}
+.pill{font-size:10px;padding:3px 7px;border-radius:20px;background:#1e0033;color:#a855f7;border:1px solid #7c3aed}
+.avatar{width:32px;height:32px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.post{display:flex;gap:8px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">News<span>Hawk</span></div><button class="btn" onclick="show('admin')">Sign in</button></div>
+<div id="appLoading"><div style="font-size:26px;font-weight:800">News<span style="color:#a855f7">Hawk</span></div><div class="spinner"></div><div class="small">Loading...</div></div>
 
-<div id="p-forums" class="page active">
-<div class="card"><b>Forums</b><p style="margin-top:6px;font-size:13px">EUR/USD today? - by @kelvin_fx - 42 replies</p><p style="margin-top:6px;font-size:13px">My Gold System - by @amara_trades - 18 replies</p></div>
-<div class="card"><input id="postInput" placeholder="Share a trade idea..."><button class="calcBtn" onclick="addPost()">Post</button><div id="newPosts"></div></div>
+<div class="top"><div class="logo">News<span>Hawk</span></div><button class="btn" id="menuBtn" style="display:none" onclick="toggleMenu()">Menu</button>
+<div id="menuBox">
+<button onclick="goMenu('forums')">Home</button>
+<button onclick="goMenu('profile')">Profile</button>
+<button onclick="goMenu('settings')">Settings</button>
+<button onclick="goMenu('notifications')">Notifications</button>
+<button onclick="goMenu('saved')">Saved Posts</button>
+<button onclick="goMenu('verify')">My Verification</button>
+<button onclick="goMenu('help')">Help</button>
+<button onclick="doLogout()">Log Out</button>
+</div>
 </div>
 
-<div id="p-calendar" class="page">
-<div class="card"><b>Calendar</b><table><tr><td>2:30pm USD</td><td><b>NFP</b></td><td>210K</td></tr><tr><td>2:30pm USD</td><td><b>CPI m/m</b></td><td>2.9%</td></tr><tr><td>10:00am GBP</td><td><b>GDP m/m</b></td><td>0.2%</td></tr></table></div>
+<div id="p-forums" class="page">
+<div class="card"><b>Forums</b><p class="small">All trading talk in one place</p>
+<div style="display:flex;gap:6px;margin-top:8px"><span class="pill">Trading Discussion</span><span class="pill">Trading Systems</span><span class="pill">Beginner Questions</span></div>
+<input id="forumSearch" placeholder="Search forums..." oninput="filterForums()">
+<table style="margin-top:8px"><tr><td><b>FORUM</b></td><td><b>THREAD</b></td><td><b>REPLIES</b></td><td><b>VIEWS</b></td></tr>
+<tr class="fRow"><td>Trading Discussion</td><td><b>EUR/USD today?</b><div class="small">by @kelvin_fx - 2m ago</div></td><td>42</td><td>1.2K</td></tr>
+<tr class="fRow"><td>Trading Systems</td><td><b>My Gold System</b><div class="small">by @amara_trades - 14m ago</div></td><td>18</td><td>890</td></tr>
+<tr class="fRow"><td>Beginner Questions</td><td><b>What is pips?</b><div class="small">by @davidk - 1h ago</div></td><td>96</td><td>3.4K</td></tr>
+<tr class="fRow"><td>Trading Discussion</td><td><b>NFP - Gold plan?</b><div class="small">by @sarah_fx - 3h ago</div></td><td>27</td><td>980</td></tr>
+<tr class="fRow"><td>Trading Systems</td><td><b>London Session Scalp</b><div class="small">by @kelvin_fx - 5h ago</div></td><td>31</td><td>1.1K</td></tr>
+</table></div>
+<div class="card"><b>Create Thread / Post</b><label>Title</label><input id="threadTitle" placeholder="e.g. BTC today?"><label>Category</label><select id="threadCat"><option>Trading Discussion</option><option>Trading Systems</option><option>Beginner Questions</option></select><label>Message</label><input id="postInput" placeholder="Share a trade idea..."><button class="calcBtn" onclick="addPost()">Post</button><div id="newPosts"></div></div>
+<div class="card post"><div class="avatar">K</div><div><b>Kelvin - @kelvin_fx</b><div class="small">Thread: EUR/USD today?</div><p style="margin-top:6px;font-size:13px">Gold looking bullish after NFP. Watching 2650 break. If NFP beats forecast, USD up, Gold down.</p><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" onclick="likePost(this)">Like (0)</button><button class="btn" onclick="toggleReply(this)">Reply</button></div><div class="replyBox" style="display:none;margin-top:8px"><input class="replyInput" placeholder="Write reply..."><button class="calcBtn" onclick="sendReply(this)">Send Reply</button></div><div class="replies"></div></div></div>
+<div class="card post"><div class="avatar">A</div><div><b>Amara - @amara_trades</b><div class="small">Thread: My Gold System</div><p style="margin-top:6px;font-size:13px">Buy Gold on London open if above yesterday high, SL 20 pips, TP 40 pips. 1:2 RR only.</p><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" onclick="likePost(this)">Like (0)</button><button class="btn" onclick="toggleReply(this)">Reply</button></div><div class="replyBox" style="display:none;margin-top:8px"><input class="replyInput" placeholder="Write reply..."><button class="calcBtn" onclick="sendReply(this)">Send Reply</button></div><div class="replies"></div></div>
 </div>
 
-<div id="p-scan" class="page">
-<div class="card"><b>News Scanner</b><p style="margin-top:6px;font-size:13px">NFP - Actual 210K - Forecast 190K - Better = USD UP</p></div>
-<div class="card"><b>SL / TP Calculator</b><label>Entry</label><input id="entry" type="number" placeholder="1.0850"><label>Stop Loss</label><input id="sl" type="number" placeholder="1.0830"><label>Take Profit</label><input id="tp" type="number" placeholder="1.0890"><button class="calcBtn" onclick="calc()">CALCULATE</button><p id="calcOut" style="margin-top:8px;font-size:13px"></p></div>
+<div id="p-calendar" class="page"><div class="card"><b>Calendar</b><table><tr><td>2:30pm USD</td><td><b>NFP</b></td><td>210K</td></tr><tr><td>2:30pm USD</td><td><b>CPI m/m</b></td><td>2.9%</td></tr><tr><td>10:00am GBP</td><td><b>GDP m/m</b></td><td>0.2%</td></tr></table></div></div>
+<div id="p-scan" class="page"><div class="card"><b>News Scanner</b><p style="margin-top:6px;font-size:13px">NFP - Actual 210K - Forecast 190K - Better = USD UP</p></div><div class="card"><b>SL / TP Calculator</b><label>Entry</label><input id="entry" type="number" placeholder="1.0850"><label>Stop Loss</label><input id="sl" type="number" placeholder="1.0830"><label>Take Profit</label><input id="tp" type="number" placeholder="1.0890"><button class="calcBtn" onclick="calc()">CALCULATE</button><p id="calcOut" style="margin-top:8px;font-size:13px"></p></div></div>
+<div id="p-market" class="page"><div class="card"><b>Market - Live</b><table><tr><td><b>EUR/USD</b></td><td>1.0842</td><td style="color:#ff6b6b">-0.10%</td></tr><tr><td><b>XAU/USD</b></td><td>2648.0</td><td style="color:#2ecc71">+0.40%</td></tr><tr><td><b>BTC/USD</b></td><td>97240</td><td style="color:#2ecc71">+1.20%</td></tr></table></div></div>
+<div id="p-traders" class="page"><div class="card"><b>Traders</b><p style="margin-top:6px;font-size:13px">Kelvin Mwangi - @kelvin_fx - Gold</p><p style="margin-top:6px;font-size:13px">Amara O. - @amara_trades - Forex</p><button class="calcBtn" onclick="alert('Followed')">Follow</button></div></div>
+<div id="p-profile" class="page"><div class="card"><b>Profile</b><p style="margin-top:6px;font-size:13px" id="profileLine">Sign in to see profile</p><label>Display Name</label><input id="editName" value="Kelvin Mwangi"><label>Bio</label><input id="editBio" value="Gold trader | NFP specialist"><button class="calcBtn" onclick="saveProfile()">Save Profile</button></div></div>
+<div id="p-settings" class="page"><div class="card"><b>Settings</b><div class="switchRow"><span>News Alerts</span><button class="btn" id="btnAlert" onclick="toggleSetting('btnAlert')">ON</button></div><div class="switchRow"><span>Price Alerts</span><button class="btn" id="btnPrice" onclick="toggleSetting('btnPrice')">ON</button></div><div class="switchRow"><span>Sound</span><button class="btn" id="btnSound" onclick="toggleSetting('btnSound')">OFF</button></div><label>Currency</label><select onchange="alert('Currency set to '+this.value)"><option>USD</option><option>EUR</option><option>GBP</option><option>KES</option></select><button class="calcBtn" onclick="alert('Settings saved')">Save Settings</button></div></div>
+<div id="p-notifications" class="page"><div class="card"><b>Notifications</b><p style="margin-top:8px;font-size:13px">NFP in 30 mins - USD High Impact</p><p style="margin-top:8px;font-size:13px">@amara_trades replied to your post</p><button class="calcBtn" onclick="clearNotifs()">Clear All</button><div id="notifBox"></div></div></div>
+<div id="p-saved" class="page"><div class="card"><b>Saved Posts</b><div id="savedList"><p style="margin-top:8px;font-size:13px">My Gold System - Saved</p><p style="margin-top:8px;font-size:13px">EUR/USD today? - Saved</p></div><input id="saveInput" placeholder="Save a note..."><button class="calcBtn" onclick="addSaved()">Save Note</button></div></div>
+<div id="p-help" class="page"><div class="card"><b>Help</b><p style="margin-top:8px;font-size:13px"><b>How to calculate SL/TP?</b><br>Go to Scan > Enter Entry, SL, TP > CALCULATE</p><p style="margin-top:8px;font-size:13px"><b>How to get verified?</b><br>Menu > My Verification > Request Verification</p><button class="calcBtn" onclick="alert('Support: We will reply soon')">Contact Support</button></div></div>
+<div id="p-verify" class="page"><div class="card"><b>My Verification</b><p class="small">Only verification here - no Sign In / Sign Up</p></div><div id="userBox" class="card"><b>Hi <span id="userNameShow"></span> <span id="myTick"></span></b><p class="small" id="myStatus">Not verified yet</p><label>Why should you get verification tick?</label><input id="verifyReason" placeholder="e.g. Real trader, 2 years"><button class="calcBtn" onclick="requestVerify()">REQUEST VERIFICATION</button><button class="calcBtn" style="background:#1e0033" onclick="doLogout()">LOG OUT</button></div><div id="adminBox" class="card" style="display:none"><b>Admin Panel</b><p class="small">Verification requests</p><div id="reqList" style="margin-top:10px"></div><button class="calcBtn" style="background:#1e0033" onclick="doLogout()">LOG OUT</button></div></div>
+
+<div id="p-admin" class="page active">
+<div class="card"><div style="text-align:center"><b style="font-size:20px">Welcome to <span style="color:#a855f7">NewsHawk</span></b><p class="small">Sign in to trade smarter</p></div>
+<div class="tabRow" style="margin-top:10px"><button class="calcBtn" id="tabIn" onclick="authTab('in')">Sign In</button><button class="calcBtn" id="tabUp" style="background:#1e0033" onclick="authTab('up')">Sign Up</button></div>
+<div id="formIn">
+<label>Username or Email</label><input id="siUser" placeholder="e.g. kelvin_fx">
+<label>Password</label><input id="siPass" type="password" placeholder="Enter password">
+<div style="text-align:right;margin-top:6px"><span class="small" style="color:#a855f7" onclick="authTab('forgot')">Forgot Password?</span></div>
+<button class="calcBtn" id="signInBtn" onclick="doSignIn()">SIGN IN</button>
+<div id="signInLoading" style="display:none;text-align:center;padding:10px"><div class="spinner"></div><div class="small" style="margin-top:6px">Signing in...</div></div>
+<p id="loginMsg" class="small" style="margin-top:8px;text-align:center"></p>
+</div>
+<div id="formUp" style="display:none">
+<label>Display Name</label><input id="suName" placeholder="e.g. Kelvin Mwangi">
+<label>Username</label><input id="suUser" placeholder="e.g. kelvin_fx">
+<label>Create Password</label><input id="suPass" type="password" placeholder="Min 6 characters">
+<label>Confirm Password</label><input id="suPass2" type="password" placeholder="Confirm password">
+<button class="calcBtn" onclick="doSignUp()">CREATE ACCOUNT</button>
+<p id="signUpMsg" class="small" style="margin-top:8px;text-align:center"></p>
+</div>
+<div id="formForgot" style="display:none">
+<label>Username</label><input id="fpUser" placeholder="Enter your username">
+<label>New Password</label><input id="fpPass" type="password" placeholder="New password - min 6">
+<button class="calcBtn" onclick="doForgot()">RESET PASSWORD</button>
+<p id="forgotMsg" class="small" style="margin-top:8px;text-align:center"></p>
+<div style="text-align:center;margin-top:8px"><span class="small" style="color:#a855f7" onclick="authTab('in')">Back to Sign In</span></div>
+</div>
+</div>
 </div>
 
-<div id="p-market" class="page">
-<div class="card"><b>Market - Live</b><table><tr><td><b>EUR/USD</b></td><td>1.0842</td><td style="color:#ff6b6b">-0.10%</td></tr><tr><td><b>XAU/USD</b></td><td>2648.0</td><td style="color:#2ecc71">+0.40%</td></tr><tr><td><b>BTC/USD</b></td><td>97240</td><td style="color:#2ecc71">+1.20%</td></tr></table></div>
-</div>
-
-<div id="p-traders" class="page">
-<div class="card"><b>Traders</b><p style="margin-top:6px;font-size:13px">Kelvin Mwangi - @kelvin_fx - Gold</p><p style="margin-top:6px;font-size:13px">Amara O. - @amara_trades - Forex</p><button class="calcBtn" onclick="alert('Followed')">Follow</button></div>
-</div>
-
-<div id="p-admin" class="page">
-<div class="card"><b>Sign In</b><input id="siUser" placeholder="Username"><input id="siPass" type="password" placeholder="Password"><button class="calcBtn" onclick="doSignIn()">SIGN IN</button><p id="loginMsg" style="margin-top:8px;font-size:13px"></p></div>
-</div>
-
-<nav class="nav">
+<nav class="nav" id="bottomNav">
 <button onclick="show('forums')">Forums</button>
 <button onclick="show('calendar')">Calendar</button>
 <button onclick="show('scan')">Scan</button>
@@ -57,32 +113,23 @@ table{width:100%;font-size:13px}td{padding:8px 4px;border-bottom:1px solid #3b0a
 </nav>
 
 <script>
-function show(id){
-var ps=document.querySelectorAll('.page');
-for(var i=0;i<ps.length;i++){ps[i].classList.remove('active');}
-document.getElementById('p-'+id).classList.add('active');
-window.scrollTo(0,0);
-}
-function addPost(){
-var v=document.getElementById('postInput').value;
-if(!v){alert('Type something first');return;}
-var d=document.createElement('p');d.textContent='You: '+v;d.style.marginTop='8px';
-document.getElementById('newPosts').appendChild(d);
-document.getElementById('postInput').value='';
-}
-function calc(){
-var e=Number(document.getElementById('entry').value);
-var s=Number(document.getElementById('sl').value);
-var t=Number(document.getElementById('tp').value);
-if(!e||!s||!t){document.getElementById('calcOut').textContent='Fill Entry, SL, TP';return;}
-var slPips=Math.abs(e-s)*10000;var tpPips=Math.abs(t-e)*10000;
-document.getElementById('calcOut').textContent='SL: '+slPips.toFixed(1)+' pips | TP: '+tpPips.toFixed(1)+' pips | RR 1 : '+(tpPips/slPips).toFixed(2);
-}
-function doSignIn(){
-var u=document.getElementById('siUser').value;
-if(!u){document.getElementById('loginMsg').textContent='Enter username';return;}
-document.getElementById('loginMsg').textContent='Welcome back @'+u;
-}
-</script>
-</body>
-</html>
+var currentUser='';var requests=[];var verified=[];
+function show(id){var ps=document.querySelectorAll('.page');for(var i=0;i<ps.length;i++){ps[i].classList.remove('active');}document.getElementById('p-'+id).classList.add('active');document.getElementById('menuBox').style.display='none';window.scrollTo(0,0);}
+function toggleMenu(){var b=document.getElementById('menuBox');b.style.display=b.style.display==='none'?'block':'none';}
+function goMenu(id){show(id);}
+function setTabsVisible(on){document.getElementById('bottomNav').classList.toggle('show',on);document.getElementById('menuBtn').style.display=on?'block':'none';}
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){document.getElementById('appLoading').style.display='none';show('admin');setTabsVisible(false);},300);});
+function filterForums(){var q=(document.getElementById('forumSearch').value||'').toLowerCase();document.querySelectorAll('.fRow').forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(q)!==-1?'':'none';});}
+function addPost(){var t=document.getElementById('threadTitle').value.trim();var m=document.getElementById('postInput').value.trim();var c=document.getElementById('threadCat').value;if(!m){alert('Type something first');return;}var d=document.createElement('div');d.className='card post';d.innerHTML='<div class="avatar">Y</div><div><b>You - @you</b><div class="small">Thread: '+(t||'New Thread')+' - '+c+' - Just now</div><p style="margin-top:6px;font-size:13px"></p></div>';d.querySelector('p').textContent=m;document.getElementById('newPosts').prepend(d);document.getElementById('postInput').value='';document.getElementById('threadTitle').value='';}
+function likePost(btn){var m=btn.textContent.match(/\d+/);var n=m?parseInt(m[0]):0;n++;btn.textContent='Liked ('+n+')';}
+function toggleReply(btn){var box=btn.parentElement.parentElement.querySelector('.replyBox');box.style.display=box.style.display==='none'?'block':'none';}
+function sendReply(btn){var box=btn.parentElement;var inp=box.querySelector('.replyInput');var v=inp.value.trim();if(!v){alert('Type reply first');return;}var list=box.parentElement.querySelector('.replies');var d=document.createElement('div');d.className='small';d.style.marginTop='6px';d.textContent='You: '+v;list.appendChild(d);inp.value='';box.style.display='none';}
+function calc(){var e=Number(document.getElementById('entry').value);var s=Number(document.getElementById('sl').value);var t=Number(document.getElementById('tp').value);if(!e||!s||!t){document.getElementById('calcOut').textContent='Fill Entry, SL, TP';return;}var slPips=Math.abs(e-s)*10000;var tpPips=Math.abs(t-e)*10000;document.getElementById('calcOut').textContent='SL: '+slPips.toFixed(1)+' pips | TP: '+tpPips.toFixed(1)+' pips | RR 1 : '+(tpPips/slPips).toFixed(2);}
+function saveProfile(){document.getElementById('profileLine').textContent=document.getElementById('editName').value+' - '+document.getElementById('editBio').value;alert('Profile saved');}
+function toggleSetting(id){var b=document.getElementById(id);b.textContent=b.textContent==='ON'?'OFF':'ON';}
+function clearNotifs(){document.getElementById('notifBox').innerHTML='<p class="small" style="margin-top:8px">All cleared</p>';alert('Notifications cleared');}
+function addSaved(){var v=document.getElementById('saveInput').value.trim();if(!v){alert('Type note first');return;}var d=document.createElement('p');d.textContent=v+' - Saved';d.style.marginTop='8px';d.style.fontSize='13px';document.getElementById('savedList').appendChild(d);document.getElementById('saveInput').value='';}
+function authTab(t){document.getElementById('formIn').style.display=t==='in'?'block':'none';document.getElementById('formUp').style.display=t==='up'?'block':'none';document.getElementById('formForgot').style.display=t==='forgot'?'block':'none';document.getElementById('tabIn').style.background=t==='in'?'#7c3aed':'#1e0033';document.getElementById('tabUp').style.background=t==='up'?'#7c3aed':'#1e0033';}
+function doSignIn(){var u=document.getElementById('siUser').value.trim();var p=document.getElementById('siPass').value;var msg=document.getElementById('loginMsg');if(!u){msg.textContent='Enter username';return;}if(!p){msg.textContent='Enter password';return;}var saved={};try{saved=JSON.parse(localStorage.getItem('nh_users')||'{}');}catch(e){}if(u==='admin'&&p==='admin123'){currentUser='admin';document.getElementById('adminBox').style.display='block';document.getElementById('userBox').style.display='none';msg.textContent='Welcome Admin';renderReqs();setTabsVisible(true);document.getElementById('signInLoading').style.display='block';setTimeout(function(){document.getElementById('signInLoading').style.display='none';show('verify');},600);return;}if(saved[u]&&saved[u]!==p){msg.textContent='Wrong password - try Forgot Password';return;}currentUser=u;try{localStorage.setItem('nh_current',u);}catch(e){}document.getElementById('signInLoading').style.display='block';document.getElementById('signInBtn').textContent='LOADING...';document.getElementById('userNameShow').textContent='@'+u;document.getElementById('profileLine').textContent='@'+u+' - Signed in';updateTick();setTimeout(function(){document.getElementById('signInLoading').style.display='none';document.getElementById('signInBtn').textContent='SIGN IN';msg.textContent='Welcome back @'+u;setTabsVisible(true);show('forums');},800);}
+function doSignUp(){var name=document.getElementById('suName').value.trim();var u=document.getElementById('suUser').value.trim();var p=document.getElementById('suPass').value;var p2=document.getElementById('suPass2').value;var msg=document.getElementById('signUpMsg');if(!name){msg.textContent='Enter display name';return;}if(!u){msg.textContent='Enter username';return;}if(p.length<6){msg.textContent='Password must be 6+';return;}if(p!==p2){msg.textContent='Passwords do not match';return;}var saved={};try{saved=JSON.parse(localStorage.getItem('nh_users')||'{}');}catch(e){}saved[u]=p;try{localStorage.setItem('nh_users',JSON.stringify(saved));}catch(e){}msg.textContent='Account created - now Sign In';setTimeout(function(){authTab('in');document.getElementById('siUser').value=u;},500);}
+function doForgot(){var u=document.getElementById('fpUser').value.trim();var p=document.getElementById('fpPass').value;var msg=document.getElementById('forgotMsg');if(!u){msg.textContent='Enter username';return;}if(p.length<6){msg.textContent='New password must be 6+';return;}v
