@@ -574,4 +574,63 @@ function applyTicksExact(){
 }
 setTimeout(applyTicksExact,500);
 setInterval(applyTicksExact,3000);
+</script><style>
+.tick{font-size:14px;margin-left:4px;vertical-align:middle}
+.tick-blue{color:#1D9BF0}
+.tick-gold{color:#FACC15}
+.tick-label{font-size:10px;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle}
+.tick-label-blue{background:#1D9BF022;color:#1D9BF0;border:1px solid #1D9BF0}
+.tick-label-gold{background:#FACC1522;color:#FACC15;border:1px solid #FACC15}
+</style>
+<script>
+// VERIFICATION TICKS - Blue + Gold
+var VERIFIED_USERS = JSON.parse(localStorage.getItem('nh_verified')||'{}');
+// Format: { "Kelvin":"gold", "Johnson":"blue", "J":"gold" }
+function getTickHTML(name){
+  var type = VERIFIED_USERS[name];
+  if(type==='gold') return '<span class="tick tick-gold" title="Gold Verified - Elite / Pro Trader">✓</span><span class="tick-label tick-label-gold">GOLD</span>';
+  if(type==='blue') return '<span class="tick tick-blue" title="Blue Verified - Real Verified Trader">✓</span>';
+  return '';
+}
+function applyTicks(){
+  // Apply to all names in posts / profile
+  document.querySelectorAll('.post b, .post strong, .profile-name, .user-name').forEach(function(el){
+    var name = el.textContent.trim().replace('✓','').replace('GOLD','').trim();
+    // Clean name for matching - first word
+    var first = name.split(' ')[0];
+    if(VERIFIED_USERS[first] && !el.innerHTML.includes('tick-')){
+      el.innerHTML = first + getTickHTML(first) + (name.includes(' ') ? ' '+name.split(' ').slice(1).join(' ') : '');
+    }
+  });
+}
+// Set a user to Blue or Gold - This also sends notification
+function setVerification(userName, type){
+  // type = 'blue' or 'gold' or 'none'
+  if(type==='none'){ delete VERIFIED_USERS[userName]; }
+  else { VERIFIED_USERS[userName]=type; }
+  localStorage.setItem('nh_verified', JSON.stringify(VERIFIED_USERS));
+  applyTicks();
+  // Notify through bell
+  var label = type==='gold' ? 'GOLD VERIFIED - Elite Trader' : type==='blue' ? 'BLUE VERIFIED - Verified Trader' : 'Verification removed';
+  var msg = userName==='You' || userName==='J' ? '✅ You earned '+label+' tick' : '✅ '+userName+' earned '+label+' tick';
+  try{
+    var n=JSON.parse(localStorage.getItem('nh_notifs')||'[]');
+    n.unshift({text:msg, type:'verify', time:Date.now()});
+    localStorage.setItem('nh_notifs', JSON.stringify(n.slice(0,30)));
+    localStorage.setItem('nh_notif_unread', String(parseInt(localStorage.getItem('nh_notif_unread')||'0')+1));
+    if(typeof updateNotifBadge==='function') updateNotifBadge();
+  }catch(e){}
+  toast(msg);
+}
+// Default: You = Gold, Kelvin = Blue (change anytime)
+if(!localStorage.getItem('nh_verified')){
+  VERIFIED_USERS={'J':'gold','Kelvin':'blue'};
+  localStorage.setItem('nh_verified', JSON.stringify(VERIFIED_USERS));
+}
+setTimeout(applyTicks,800);
+setInterval(applyTicks,3000);
+// Helper for you to use:
+// setVerification('Kelvin','gold') - Upgrade Kelvin Blue -> Gold
+// setVerification('Johnson','blue') - Give Johnson Blue
+// setVerification('Kelvin','none') - Remove
 </script></body></html>
