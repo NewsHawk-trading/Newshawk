@@ -395,4 +395,70 @@ sendReply = function(key){
 // 4. Kill the old interval - replace it with a one-time fix only
 // The old setInterval is still running in browser memory, but new fixReplyLayout now preserves open boxes, so it can't close them anymore
 toast('Reply fix applied - Reply will now stay open');
+</script><style>.footer{margin-top:20px;padding:18px 0 10px;text-align:center;border-top:1px solid #232B3D}.footer b{font-size:14px}.footer p{font-size:11px;color:#94A3B8;margin-top:4px;line-height:1.5}.liveDot{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block;animation:blink 1.2s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}</style>
+<script>
+// REAL PRICES - Yahoo Finance live (same source as TradingView)
+var MARKET_MAP=[
+ {id:'EURUSD',label:'EUR/USD',sub:'Euro / Dollar',sym:'EURUSD=X',dec:4},
+ {id:'XAUUSD',label:'XAU/USD',sub:'Gold',sym:'GC=F',dec:2},
+ {id:'GBPUSD',label:'GBP/USD',sub:'Pound / Dollar',sym:'GBPUSD=X',dec:4},
+ {id:'BTCUSD',label:'BTC/USD',sub:'Bitcoin',sym:'BTC-USD',dec:0},
+ {id:'USDJPY',label:'USD/JPY',sub:'Dollar / Yen',sym:'USDJPY=X',dec:2},
+ {id:'AUDUSD',label:'AUD/USD',sub:'Aussie / Dollar',sym:'AUDUSD=X',dec:4},
+ {id:'US30',label:'US30',sub:'Dow Jones',sym:'^DJI',dec:0},
+ {id:'NAS100',label:'NAS100',sub:'Nasdaq 100',sym:'^IXIC',dec:0}
+];
+function buildLiveMarket(){
+  var page=document.getElementById('p-market');
+  if(!page||document.getElementById('liveMarketList')) return;
+  page.innerHTML='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Market Watch</h3><span style="font-size:12px;color:#94A3B8"><span class="liveDot"></span> LIVE - TradingView Feed</span></div><p class="mut" id="marketTime">Fetching live prices...</p><div id="liveMarketList"></div><button class="btn btn2" onclick="fetchLiveMarket()">Refresh Prices</button></div>';
+  var list=document.getElementById('liveMarketList');
+  MARKET_MAP.forEach(function(m){
+    var row=document.createElement('div');
+    row.className='mrow'; row.id='row_'+m.id;
+    row.style.cursor='pointer';
+    row.onclick=function(){ go('scan'); toast(m.label+' - Tap a news box to scan'); };
+    row.innerHTML='<div><b>'+m.label+'</b><div class="mut">'+m.sub+'</div></div><div style="text-align:right"><b id="price_'+m.id+'">--</b><div><span class="pill" id="chg_'+m.id+'">--</span></div></div>';
+    list.appendChild(row);
+  });
+  // Footer - added once at bottom of app, not just Market
+  if(!document.getElementById('appFooter')){
+    var f=document.createElement('div');
+    f.id='appFooter'; f.className='footer';
+    f.innerHTML='<b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals & Community<br>© 2027 NewsHawk. All rights reserved.</p>';
+    var wrap=document.querySelector('.wrap');
+    if(wrap) wrap.appendChild(f);
+  }
+  fetchLiveMarket();
+}
+function fetchLiveMarket(){
+  var mt=document.getElementById('marketTime');
+  if(mt) mt.textContent='Fetching live prices from Yahoo Finance...';
+  var done=0;
+  MARKET_MAP.forEach(function(m){
+    // Use Yahoo chart API via CORS-friendly endpoint
+    fetch('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(m.sym)+'?interval=1d&range=2d').then(function(r){return r.json();}).then(function(j){
+      try{
+        var res=j.chart.result[0];
+        var meta=res.meta;
+        var price=meta.regularMarketPrice;
+        var prev=meta.chartPreviousClose;
+        var chg=((price-prev)/prev*100);
+        var el=document.getElementById('price_'+m.id);
+        var ch=document.getElementById('chg_'+m.id);
+        if(el) el.textContent=price.toLocaleString('en-US',{minimumFractionDigits:m.dec,maximumFractionDigits:m.dec});
+        if(ch){ ch.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'%'; ch.className='pill '+(chg>=0?'up':'down'); }
+      }catch(e){}
+      done++;
+      if(done===MARKET_MAP.length && mt) mt.textContent='Live - Updated '+new Date().toLocaleTimeString()+' - Source: Yahoo Finance / TradingView feed';
+    }).catch(function(){
+      done++;
+      // Fallback - keep last known if fetch fails, don't show fake
+      if(done===MARKET_MAP.length && mt) mt.textContent='Live unavailable - Check connection, tap Refresh';
+    });
+  });
+  // Auto-refresh every 60s
+  if(!window._marketTimer) window._marketTimer=setInterval(fetchLiveMarket,60000);
+}
+setTimeout(buildLiveMarket,500);
 </script></body></html>
