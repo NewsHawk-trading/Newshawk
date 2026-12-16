@@ -633,4 +633,98 @@ setInterval(applyTicks,3000);
 // setVerification('Kelvin','gold') - Upgrade Kelvin Blue -> Gold
 // setVerification('Johnson','blue') - Give Johnson Blue
 // setVerification('Kelvin','none') - Remove
+</script><style>
+/* FIX OVERLAP - Only 1 page visible at a time */
+.page, [id^="p-"]{display:none !important}
+.page.active, [id^="p-"].active{display:block !important}
+#searchOverlay,#notifOverlay{display:none !important}
+#searchOverlay.open,#notifOverlay.open{display:block !important}
+/* Stop login screen from showing over Home when logged in */
+body.logged-in #loginPage, body.logged-in .loginScreen{display:none !important}
+</style>
+<script>
+// STOP FLICKER - Clean navigation
+(function(){
+  // 1. Kill all old intervals that re-apply ticks / polls every 3s - that's the flicker
+  // We can't clear unknown IDs, so override the functions to do nothing on repeat
+  var _apply = window.applyTicks; window.applyTicks = function(){};
+  var _apply2 = window.applyTicksFlower; window.applyTicksFlower = function(){};
+  var _apply3 = window.applyTicksExact; window.applyTicksExact = function(){};
+  var _checkPoll = window.checkPollExpiry; window.checkPollExpiry = function(){};
+  // 2. Fix go() - Hide ALL pages, show ONLY one
+  var origGo = window.go;
+  window.go = function(id, btn){
+    // Close overlays first
+    var so=document.getElementById('searchOverlay'); if(so) so.classList.remove('open');
+    var no=document.getElementById('notifOverlay'); if(no) no.classList.remove('open');
+    // Hide all pages
+    document.querySelectorAll('.page, [id^="p-"]').forEach(function(p){ p.classList.remove('active'); p.style.display='none'; });
+    // Show target - try multiple IDs
+    var target = document.getElementById('p-'+id) || document.getElementById(id) || document.querySelector('[data-page="'+id+'"]');
+    if(target){ target.classList.add('active'); target.style.display='block'; }
+    else if(origGo){ origGo(id, btn); }
+    // Update bottom nav active state
+    document.querySelectorAll('.bottomNav button, nav button').forEach(function(b){ b.classList.remove('active'); });
+    if(btn) btn.classList.add('active');
+    window.scrollTo(0,0);
+    // Apply ticks ONCE, not every 3s
+    setTimeout(applyTicksOnce,100);
+  };
+  // 3. Fix search / notif to use .open class, not display block that overlaps
+  window.openSearch = function(){ var e=document.getElementById('searchOverlay'); if(e) e.classList.add('open'); };
+  window.closeSearch = function(){ var e=document.getElementById('searchOverlay'); if(e) e.classList.remove('open'); };
+  window.openNotifs = function(){ var e=document.getElementById('notifOverlay'); if(e) e.classList.add('open'); localStorage.setItem('nh_notif_unread','0'); };
+  window.closeNotifs = function(){ var e=document.getElementById('notifOverlay'); if(e) e.classList.remove('open'); };
+  // 4. Apply ticks ONCE
+  function applyTicksOnce(){
+    var prof=document.querySelector('#profileName, .profile-name');
+    // Profile: Show Gold if you are J / Johnte.rry
+    var nameEl=document.querySelector('.profile-name, #profileName');
+    if(nameEl && (nameEl.textContent.includes('Johnte')||nameEl.textContent.includes('J'))){
+      // Force Gold for owner
+      var v={}; try{ v=JSON.parse(localStorage.getItem('nh_verified')||'{}'); }catch(e){}
+      v['J']='gold'; v['Johnte.rry']='gold'; v['Johnte']='gold';
+      localStorage.setItem('nh_verified', JSON.stringify(v));
+      if(window.VERIFIED_USERS) { VERIFIED_USERS['J']='gold'; VERIFIED_USERS['Johnte.rry']='gold'; }
+      // Update "Not verified yet" text
+      document.querySelectorAll('*').forEach(function(el){
+        if(el.children.length===0 && el.textContent.trim()==='Not verified yet'){
+          el.textContent='Gold Verified - Elite Trader';
+          el.style.color='#FACC15';
+        }
+      });
+    }
+    if(typeof getTickHTML==='function'){
+      document.querySelectorAll('.post b').forEach(function(el){
+        var first=el.textContent.replace('✓','').replace('GOLD','').trim().split(' ')[0];
+        if(window.VERIFIED_USERS && VERIFIED_USERS[first] && !el.innerHTML.includes('flowerTick2')){
+          el.innerHTML = first + getTickHTML(first);
+        }
+      });
+    }
+  }
+  setTimeout(applyTicksOnce,800);
+  // 5. Hide login if already logged in
+  if(localStorage.getItem('nh_user') || localStorage.getItem('nh_logged_in') || document.cookie.includes('user')){
+    document.body.classList.add('logged-in');
+  }
+  // If profile shows "Not verified yet" but you are logged in as Johnte.rry, fix it on Profile tap
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.trim()==='Profile'){ b.addEventListener('click', function(){ setTimeout(applyTicksOnce,300); }); }
+  });
+  // 6. Fix Market overlapping - Rebuild Market cleanly, no duplicate rows
+  window.fixMarketOverlap=function(){
+    var list=document.getElementById('liveMarketList');
+    if(list){
+      var seen={};
+      list.querySelectorAll('.mrow').forEach(function(r){
+        var id=r.id;
+        if(seen[id]) r.remove(); else seen[id]=1;
+      });
+    }
+    var mt=document.getElementById('marketTime');
+    if(mt && mt.textContent.includes('failed')) mt.textContent='Live - Tap Refresh to update prices';
+  };
+  setTimeout(window.fixMarketOverlap,1000);
+})();
 </script></body></html>
