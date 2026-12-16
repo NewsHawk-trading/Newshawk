@@ -42,7 +42,73 @@ function requestVerify(){if(!cur)return toast('Sign In first');req.push({name:cu
 function renderReqs(){var el=$('reqList');if(!req.length){el.innerHTML='No requests';return;}el.innerHTML='';req.forEach(function(r,i){var d=document.createElement('div');d.innerHTML='<b>@'+r.name+'</b> '+r.reason+' <button class="btn" style="width:auto;padding:8px" onclick="approveReq('+i+')">Approve</button>';el.appendChild(d);});}
 function approveReq(i){var r=req[i];req.splice(i,1);renderReqs();if(r.name===curName)$('myStatus').textContent='Verified';toast('@'+r.name+' verified');}
 try{var s=localStorage.getItem('nh_session');if(s&&s!=='admin'){var f=findUser(s);if(f)loginOk(f.email,f.entry.name);}}catch(e){}
-</script></body><script>
+</script></body><style>.newsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px;text-align:left}.newsBox{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:12px;cursor:pointer}.newsBox.sel{border:2px solid #7C3AED;background:#1A1033}.newsBox b{font-size:13px;display:block;line-height:1.3}.newsBox .cur{font-size:11px;color:#94A3B8;margin-top:4px}.newsBox .val{font-size:11px;color:#fff;margin-top:4px}.filterRow{display:flex;gap:8px;margin-top:10px}.filterRow button{flex:1;padding:9px;border-radius:20px;background:#1A2030;border:1px solid #232B3D;color:#fff;font-weight:700;font-size:12px}.filterRow button.on{background:#7C3AED}</style>
+<script>
+var SCAN_NEWS=[
+ {n:'NFP',full:'Non-Farm Payrolls',c:'USD',imp:'High',a:210,f:190,p:195},
+ {n:'CPI',full:'Inflation',c:'USD',imp:'High',a:2.9,f:2.6,p:2.7},
+ {n:'GDP',full:'Growth',c:'GBP',imp:'Medium',a:0.2,f:0.1,p:0},
+ {n:'Interest Rate',full:'Rate Decision',c:'USD',imp:'High',a:5.25,f:5.0,p:5.0},
+ {n:'Retail Sales',full:'Retail Sales',c:'USD',imp:'High',a:0.6,f:0.4,p:0.3},
+ {n:'PMI',full:'Manufacturing',c:'EUR',imp:'Medium',a:52.1,f:50.5,p:49.8},
+ {n:'Jobless Claims',full:'Jobless Claims',c:'USD',imp:'Medium',a:210,f:220,p:225},
+ {n:'PCE',full:'PCE Inflation',c:'USD',imp:'High',a:2.8,f:2.6,p:2.7},
+ {n:'ECB Rate',full:'ECB Rate',c:'EUR',imp:'High',a:4.25,f:4.0,p:4.0},
+ {n:'BoE Rate',full:'BoE Rate',c:'GBP',imp:'High',a:5.25,f:5.0,p:5.0},
+ {n:'Unemployment',full:'Unemployment',c:'USD',imp:'High',a:3.9,f:4.0,p:4.1},
+ {n:'FOMC Minutes',full:'FOMC Minutes',c:'USD',imp:'High',a:0,f:0,p:0}
+];
+var curFilter='All';
+function buildScanBoxes(){
+  var scanPage=document.getElementById('p-scan');
+  if(!scanPage||document.getElementById('scanNewsBoxes')) return;
+  var firstCard=scanPage.querySelector('.card');
+  if(!firstCard) return;
+  var wrap=document.createElement('div');
+  wrap.id='scanNewsBoxes';
+  wrap.innerHTML='<h3 style="text-align:left;margin-top:4px">Choose News To Scan</h3><p class="mut" style="text-align:left">Tap a box - it fills Actual / Forecast / Previous for you</p><div class="filterRow" id="scanFilters"><button class="on" onclick="filterScanNews(\'All\',this)">All</button><button onclick="filterScanNews(\'USD\',this)">USD</button><button onclick="filterScanNews(\'EUR\',this)">EUR</button><button onclick="filterScanNews(\'GBP\',this)">GBP</button><button onclick="filterScanNews(\'High\',this)">High Impact</button></div><div class="newsGrid" id="scanGrid"></div>';
+  firstCard.parentNode.insertBefore(wrap, firstCard);
+  renderScanBoxes();
+}
+function renderScanBoxes(){
+  var grid=document.getElementById('scanGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  SCAN_NEWS.forEach(function(nw,idx){
+    if(curFilter!=='All'&&curFilter!=='High'&&nw.c!==curFilter) return;
+    if(curFilter==='High'&&nw.imp!=='High') return;
+    var d=document.createElement('div');
+    d.className='newsBox';
+    d.id='scanBox'+idx;
+    d.onclick=function(){selectScanNews(idx);};
+    var sig=nw.a>nw.f&&nw.a>nw.p?'BUY':(nw.a<nw.f&&nw.a<nw.p?'SELL':'WAIT');
+    var cls=sig==='BUY'?'up':(sig==='SELL'?'down':'');
+    d.innerHTML='<b>'+nw.n+'</b><div class="cur">'+nw.full+' - '+nw.c+' - '+nw.imp+'</div><div class="val">A '+nw.a+' / F '+nw.f+' / P '+nw.p+'</div><span class="pill '+cls+'" style="margin-top:6px">'+sig+'</span>';
+    grid.appendChild(d);
+  });
+}
+function filterScanNews(f,btn){
+  curFilter=f;
+  var btns=document.querySelectorAll('#scanFilters button');
+  for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');
+  if(btn)btn.classList.add('on');
+  renderScanBoxes();
+}
+function selectScanNews(idx){
+  var nw=SCAN_NEWS[idx];
+  var boxes=document.querySelectorAll('.newsBox');
+  for(var i=0;i<boxes.length;i++)boxes[i].classList.remove('sel');
+  var el=document.getElementById('scanBox'+idx);
+  if(el)el.classList.add('sel');
+  document.getElementById('scanNewsName').textContent=nw.n+' - '+nw.c+' - '+nw.full;
+  document.getElementById('actual').value=nw.a;
+  document.getElementById('forecast').value=nw.f;
+  document.getElementById('previous').value=nw.p;
+  toast(nw.n+' selected - Tap START SCAN');
+  document.getElementById('scanBtn').scrollIntoView({behavior:'smooth',block:'center'});
+}
+setTimeout(buildScanBoxes,400);
+</script><script>
 // ALL NEWS - 12 events that all work with Scanner
 var ALL_NEWS=[
  {n:'NFP - Non-Farm Payrolls',c:'USD',t:'Today 2:30 PM',imp:'High',a:210,f:190,p:195},
