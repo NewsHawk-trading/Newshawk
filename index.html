@@ -42,4 +42,56 @@ function requestVerify(){if(!cur)return toast('Sign In first');req.push({name:cu
 function renderReqs(){var el=$('reqList');if(!req.length){el.innerHTML='No requests';return;}el.innerHTML='';req.forEach(function(r,i){var d=document.createElement('div');d.innerHTML='<b>@'+r.name+'</b> '+r.reason+' <button class="btn" style="width:auto;padding:8px" onclick="approveReq('+i+')">Approve</button>';el.appendChild(d);});}
 function approveReq(i){var r=req[i];req.splice(i,1);renderReqs();if(r.name===curName)$('myStatus').textContent='Verified';toast('@'+r.name+' verified');}
 try{var s=localStorage.getItem('nh_session');if(s&&s!=='admin'){var f=findUser(s);if(f)loginOk(f.email,f.entry.name);}}catch(e){}
-</script></body></html>
+</script></body><style>#topIcons{display:none !important}#topIcons.showIcons{display:flex !important;gap:8px;align-items:center}</style>
+<script>
+// 1. HIDE TOP ICONS UNTIL SIGN IN
+(function(){
+  var av=document.getElementById('topAvatar');
+  if(!av) return;
+  var parent=av.parentNode;
+  parent.id='topIcons';
+  parent.classList.remove('showIcons');
+  var oldLogin=loginOk;
+  loginOk=function(email,name){oldLogin(email,name);var t=document.getElementById('topIcons');if(t)t.classList.add('showIcons');};
+  var oldLogout=doLogout;
+  doLogout=function(){oldLogout();var t=document.getElementById('topIcons');if(t)t.classList.remove('showIcons');};
+  if(curName){var t2=document.getElementById('topIcons');if(t2)t2.classList.add('showIcons');}
+})();
+// 2. BLOCK FAKE EMAILS
+var ALLOWED=['gmail.com','yahoo.com','outlook.com','hotmail.com','icloud.com','proton.me','protonmail.com','aol.com','live.com','msn.com','yahoo.co.uk','gmail.co.uk','outlook.co.ke','yahoo.co.ke'];
+var BLOCKED=['test.com','fake.com','example.com','asdf.com','testmail.com','tempmail.com','guerrillamail.com','10minutemail.com','mailinator.com','temp-mail.org','yopmail.com','trashmail.com','fakeinbox.com','dispostable.com','throwaway.com','aaa.com','abc.com','123.com','test123.com','none.com','noemail.com'];
+function isRealEmail(e){
+  e=String(e||'').toLowerCase().trim();
+  var parts=e.split('@');if(parts.length!==2)return false;
+  var user=parts[0],domain=parts[1];
+  if(user.length<3)return false;
+  if(/^(test|fake|asdf|qwerty|aaaa|1234|user|demo|sample)/.test(user))return false;
+  if(/^(test|fake|asdf|qwerty|aaaa|demo|sample)/.test(domain))return false;
+  if(BLOCKED.indexOf(domain)!==-1)return false;
+  if(ALLOWED.indexOf(domain)===-1)return false;
+  return true;
+}
+var oldSignUp=doSignUp;
+doSignUp=function(){
+  var e=document.getElementById('suEmail').value.trim().toLowerCase();
+  var n=document.getElementById('suName').value.trim();
+  if(!isRealEmail(e)){
+    var m=document.getElementById('signUpMsg');
+    m.textContent='Use a real email - Gmail, Yahoo, Outlook, iCloud only. Fake / temp emails blocked.';
+    m.style.color='#F87171';
+    return;
+  }
+  if(e.split('@')[0]!=='' && n.toLowerCase()===e.split('@')[0]){
+    // allow same name as email prefix, but still check - keep allowed
+  }
+  // Block duplicate email
+  var users=getUsers();
+  if(users[e]){
+    var m2=document.getElementById('signUpMsg');
+    m2.textContent='This email is already used - Sign In instead.';
+    m2.style.color='#F87171';
+    return;
+  }
+  oldSignUp();
+};
+</script></html>
