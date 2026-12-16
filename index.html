@@ -511,4 +511,29 @@ function fetchLiveMarketFixed(){
 fetchLiveMarket = fetchLiveMarketFixed;
 // Run it now
 setTimeout(fetchLiveMarketFixed,300);
+</script><script>
+// REMOVE POPUP - Kill all "fix applied" toasts forever
+(function(){
+  // 1. Hide any popup showing right now
+  var toasts=document.querySelectorAll('.toast, #toast, [class*="toast"]');
+  toasts.forEach(function(t){ t.style.display='none'; t.remove(); });
+  // 2. Override toast() - block debug popups, keep real ones
+  var origToast = window.toast;
+  window.toast = function(msg){
+    if(!msg) return;
+    var m=String(msg).toLowerCase();
+    // Block all my "fix applied" popups
+    if(m.indexOf('fix applied')!==-1 || m.indexOf('reply fix')!==-1 || m.indexOf('market fix')!==-1 || m.indexOf('live market')!==-1 || m.indexOf('pips')!==-1 && m.indexOf('fix')!==-1){
+      return; // Don't show
+    }
+    // For real toasts (Post, Verified, etc) - show only 1.5s then auto-hide, never stack
+    if(origToast) origToast(msg);
+    setTimeout(function(){
+      var ts=document.querySelectorAll('.toast, #toast');
+      ts.forEach(function(t){ t.style.display='none'; });
+    },1500);
+  };
+  // 3. Also kill any old timers that call toast every few seconds
+  // The old Part 10 interval is gone now because we replaced toast - it will call but do nothing
+})();
 </script></body></html>
