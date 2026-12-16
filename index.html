@@ -333,4 +333,66 @@ approveReq=function(i){
 };
 setTimeout(applyFlower,500);
 setInterval(applyFlower,2500);
+</script><script>
+// FIX: Reply must NOT close itself
+// 1. Stop the 2-second auto-fix that was closing it
+// Clear any old interval by overriding fixReplyLayout to preserve open state
+var _oldFix = fixReplyLayout;
+fixReplyLayout = function(){
+  // Do NOT touch reply boxes that are open - only fix layout of closed ones
+  var posts=document.querySelectorAll('#p-forums .post');
+  posts.forEach(function(p){
+    var box=p.querySelector('.replyBox');
+    if(box && box.classList.contains('show')){
+      // Keep it open, ensure it stays at bottom
+      if(p.lastChild!==box) p.appendChild(box);
+      return;
+    }
+    if(box && !box.classList.contains('show')){
+      // Keep closed ones closed, but ensure at bottom
+      if(p.lastChild!==box) p.appendChild(box);
+    }
+  });
+};
+// 2. Toggle only on tap - never auto-close
+toggleReply = function(el){
+  var post=el.closest('.post');
+  var box=post.querySelector('.replyBox');
+  if(!box) return;
+  var isOpen=box.classList.contains('show');
+  if(isOpen){
+    box.classList.remove('show');
+    box.style.display='none';
+  } else {
+    box.classList.add('show');
+    box.style.display='block';
+    var inp=box.querySelector('input');
+    if(inp) setTimeout(function(){ inp.focus(); },100);
+  }
+  // Add Close button if not there
+  if(!box.querySelector('.closeReplyBtn')){
+    var close=document.createElement('div');
+    close.className='closeReplyBtn';
+    close.style.cssText='text-align:right;color:#94A3B8;font-size:12px;cursor:pointer;margin-top:8px';
+    close.textContent='Close replies';
+    close.onclick=function(){ box.classList.remove('show'); box.style.display='none'; };
+    box.appendChild(close);
+  }
+};
+// 3. When you send a reply, keep box OPEN so you can see it + send another
+var _oldSend = sendReply;
+sendReply = function(key){
+  var inp=document.getElementById('replyIn_'+key);
+  var txt=inp?inp.value.trim():'';
+  if(!txt) return toast('Type a reply first');
+  _oldSend(key);
+  setTimeout(function(){
+    var box=document.getElementById('reply_'+key);
+    if(box){ box.classList.add('show'); box.style.display='block'; }
+    fixReplyLayout();
+  },200);
+};
+// 4. Kill the old interval - replace it with a one-time fix only
+// The old setInterval is still running in browser memory, but new fixReplyLayout now preserves open boxes, so it can't close them anymore
+toast('Reply fix applied - Reply will now stay open');
 </script></body></html>
