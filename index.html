@@ -536,4 +536,42 @@ setTimeout(fetchLiveMarketFixed,300);
   // 3. Also kill any old timers that call toast every few seconds
   // The old Part 10 interval is gone now because we replaced toast - it will call but do nothing
 })();
+</script><style>
+.flowerTick2{display:inline-flex;vertical-align:middle;margin-left:5px;width:18px;height:18px;flex-shrink:0}
+.flowerTick2 svg{width:18px;height:18px;display:block}
+</style>
+<script>
+// EXACT FLOWER FROM PHOTO - Round cloud petals, thick white check
+function flowerExact(color, checkColor){
+  // This SVG is traced from your photo: 8 round petals, soft cloud shape
+  return '<span class="flowerTick2"><svg viewBox="0 0 100 100"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+checkColor+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg></span>';
+}
+function getTickHTMLExact(name){
+  var type = VERIFIED_USERS[name];
+  if(type==='gold') return flowerExact('#FACC15','#000') + '<span class="flowerLabel flowerLabel-gold">GOLD</span>';
+  if(type==='blue') return flowerExact('#1D9BF0','#fff');
+  return '';
+}
+getTickHTML = getTickHTMLExact;
+function applyTicksExact(){
+  // Clear old flowerTick + plain ticks, replace with exact flower
+  document.querySelectorAll('.post b, .post strong').forEach(function(el){
+    var txt=el.textContent.replace('✓','').replace('GOLD','').trim();
+    var first=txt.split(' ')[0];
+    if(VERIFIED_USERS[first]){
+      if(!el.innerHTML.includes('flowerTick2')){
+        el.innerHTML = first + getTickHTMLExact(first);
+      }
+    }
+  });
+  var prof=document.querySelector('.profile-name, .user-name, #profileName');
+  if(prof){
+    var pn=prof.textContent.replace('✓','').replace('GOLD','').trim().split(' ')[0];
+    if(VERIFIED_USERS[pn] && !prof.innerHTML.includes('flowerTick2')){
+      prof.innerHTML = pn + getTickHTMLExact(pn);
+    }
+  }
+}
+setTimeout(applyTicksExact,500);
+setInterval(applyTicksExact,3000);
 </script></body></html>
