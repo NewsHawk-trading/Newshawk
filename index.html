@@ -727,4 +727,93 @@ body.logged-in #loginPage, body.logged-in .loginScreen{display:none !important}
   };
   setTimeout(window.fixMarketOverlap,1000);
 })();
+</script><style>
+.userHeader{cursor:pointer;display:flex;align-items:center;gap:10px}
+.userHeader:active{opacity:.7}
+#userProfileOverlay{position:fixed;inset:0;background:#0B0E17;z-index:9999;display:none;padding:16px;overflow-y:auto}
+#userProfileOverlay.open{display:block !important}
+</style>
+<div id="userProfileOverlay"><button class="btn btn2" onclick="closeUserProfile()">← Back</button><div id="userProfileContent" style="margin-top:14px"></div></div>
+<script>
+// PART 22 - ONE TICK, SAME SHAPE, TAP TO PROFILE
+(function(){
+  // 1. Kill old tick functions that cause double
+  window.applyTicks=function(){}; window.applyTicksFlower=function(){}; window.applyTicksExact=function(){}; window.applyTicksFlower=function(){};
+  // 2. ONE flower shape for BOTH - same as your photo, only colour changes
+  function oneFlower(color, check){
+    return '<span style="display:inline-flex;vertical-align:middle;margin-left:5px;width:18px;height:18px;flex-shrink:0"><svg viewBox="0 0 100 100" style="width:18px;height:18px;display:block"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+check+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg></span>';
+  }
+  function tickFor(name){
+    var v={}; try{ v=JSON.parse(localStorage.getItem('nh_verified')||'{}'); }catch(e){}
+    // Map handles to names
+    if(name==='kelvin_fx') name='Kelvin';
+    if(name==='amara_trades') name='Amara';
+    if(v[name]==='gold') return oneFlower('#FACC15','#000')+'<span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle;background:#FACC1522;color:#FACC15;border:1px solid #FACC15">GOLD</span>';
+    if(v[name]==='blue') return oneFlower('#1D9BF0','#fff');
+    return '';
+  }
+  window.tickFor=tickFor;
+  // Default verified - Kelvin Blue, You Gold, Amara Blue
+  if(!localStorage.getItem('nh_verified_set22')){
+    localStorage.setItem('nh_verified', JSON.stringify({J:'gold','Johnte.rry':'gold','Johnte':'gold','Kelvin':'blue','Amara':'blue'}));
+    localStorage.setItem('nh_verified_set22','1');
+  }
+  // 3. Clean + Apply ONCE - remove all old ticks, add ONE
+  function cleanTicks(){
+    document.querySelectorAll('.post').forEach(function(post){
+      // Find author name - first bold or first line
+      var nameEl=post.querySelector('b, strong, .author, [class*="author"]');
+      if(!nameEl){
+        // Fallback: look for text like "Kelvin" in post header
+        var header=post.querySelector('.postHeader, div');
+        if(header) nameEl=header;
+      }
+      if(!nameEl) return;
+      // Skip if already cleaned
+      if(nameEl.dataset.tickCleaned) return;
+      var raw=nameEl.textContent.replace(/✓/g,'').replace(/GOLD/g,'').trim();
+      var first=raw.split(' ')[0].split('@')[0];
+      // Don't touch if name is not a known user
+      if(!['Kelvin','Amara','J','Johnte','Johnson'].includes(first)) return;
+      nameEl.dataset.tickCleaned='1';
+      // Remove any existing flower SVGs inside - keep only text
+      var cleanText = raw.split('@')[0].trim();
+      var handle = post.textContent.includes('@kelvin_fx') ? '@kelvin_fx' : post.textContent.includes('@amara_trades') ? '@amara_trades' : '';
+      // Rebuild header as tappable
+      nameEl.innerHTML = '<span class="userHeader" onclick="openUserProfile(\''+first+'\')"><span style="font-weight:700">'+cleanText+'</span>'+tickFor(first)+' <span style="color:#94A3B8;font-size:13px;font-weight:400">'+handle+'</span></span>';
+    });
+    // Also make avatar tappable
+    document.querySelectorAll('.post').forEach(function(post){
+      var avatar=post.querySelector('.avatar, [class*="avatar"]');
+      if(avatar && !avatar.dataset.tapHooked){
+        avatar.dataset.tapHooked='1';
+        avatar.style.cursor='pointer';
+        avatar.addEventListener('click', function(){
+          var txt=post.textContent;
+          var who='Kelvin';
+          if(txt.includes('Amara')) who='Amara';
+          if(txt.includes('Johnte')) who='Johnte.rry';
+          openUserProfile(who);
+        });
+      }
+    });
+  }
+  // 4. Profile overlay - Tap Kelvin -> See Kelvin's profile
+  var PROFILES={
+    'Kelvin':{handle:'@kelvin_fx',bio:'Gold trader | Sharing real signals | Risk first',posts:'24',followers:'1.2k',following:'180',tick:'blue',badge:'Blue Verified - Real Trader',color:'#1D9BF0'},
+    'Amara':{handle:'@amara_trades',bio:'Only trade news where Actual beats Forecast + Previous. 68% win rate.',posts:'18',followers:'890',following:'120',tick:'blue',badge:'Blue Verified - Real Trader',color:'#1D9BF0'},
+    'J':{handle:'@Johnte.rry',bio:'Gold trader | Sharing real signals | Risk first',posts:'0',followers:'124',following:'86',tick:'gold',badge:'Gold Verified - Elite / Admin',color:'#FACC15'},
+    'Johnte.rry':{handle:'@Johnte.rry',bio:'Gold trader | Sharing real signals | Risk first',posts:'0',followers:'124',following:'86',tick:'gold',badge:'Gold Verified - Elite / Admin',color:'#FACC15'}
+  };
+  window.openUserProfile=function(name){
+    var p=PROFILES[name]||{handle:'@'+name.toLowerCase(),bio:'Trader on NewsHawk',posts:'0',followers:'0',following:'0',tick:'blue',badge:'Trader',color:'#94A3B8'};
+    var tickHtml = p.tick==='gold' ? oneFlower('#FACC15','#000') : oneFlower('#1D9BF0','#fff');
+    document.getElementById('userProfileContent').innerHTML='<div style="text-align:center"><div style="width:80px;height:80px;border-radius:50%;background:#A855F7;color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto">'+name.charAt(0)+'</div><h2 style="margin-top:12px">'+name+' '+tickHtml+'</h2><p class="mut">'+p.handle+'</p><p style="color:'+p.color+';font-size:13px;margin-top:6px">'+p.badge+'</p><p style="margin-top:10px">'+p.bio+'</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+p.posts+'</b><div class="mut">Posts</div></div><div><b>'+p.followers+'</b><div class="mut">Followers</div></div><div><b>'+p.following+'</b><div class="mut">Following</div></div></div><button class="btn" style="margin-top:18px;width:100%">Follow '+name+'</button><button class="btn btn2" style="margin-top:10px;width:100%" onclick="closeUserProfile();go(\'home\')">View Posts</button></div>';
+    document.getElementById('userProfileOverlay').classList.add('open');
+  };
+  window.closeUserProfile=function(){ document.getElementById('userProfileOverlay').classList.remove('open'); };
+  // Run clean once, and on scroll (new posts)
+  setTimeout(cleanTicks,600);
+  document.addEventListener('scroll', function(){ clearTimeout(window._tickT); window._tickT=setTimeout(cleanTicks,300); }, true);
+})();
 </script></body></html>
