@@ -461,4 +461,54 @@ function fetchLiveMarket(){
   if(!window._marketTimer) window._marketTimer=setInterval(fetchLiveMarket,60000);
 }
 setTimeout(buildLiveMarket,500);
+</script><script>
+// FIX MARKET -- : Use CORS-friendly APIs that work on phone
+function fetchLiveMarketFixed(){
+  var mt=document.getElementById('marketTime');
+  if(mt) mt.textContent='Fetching live prices...';
+  // 1. FOREX - exchangerate.host (free, CORS ok)
+  fetch('https://api.exchangerate.host/latest?base=USD').then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.rates) throw new Error('no rates');
+    var R=j.rates;
+    function setPrice(id, price, prevGuess){
+      var el=document.getElementById('price_'+id);
+      if(el) el.textContent=price.toLocaleString('en-US',{maximumFractionDigits: id==='BTCUSD'||id==='US30'||id==='NAS100'?0:4});
+      var ch=document.getElementById('chg_'+id);
+      if(ch){ ch.textContent='LIVE'; ch.className='pill up'; }
+    }
+    // EUR/USD = 1 / EUR rate, GBP/USD = 1 / GBP, AUD/USD = 1 / AUD, USD/JPY = JPY rate
+    if(R.EUR) setPrice('EURUSD', 1/R.EUR);
+    if(R.GBP) setPrice('GBPUSD', 1/R.GBP);
+    if(R.AUD) setPrice('AUDUSD', 1/R.AUD);
+    if(R.JPY) setPrice('USDJPY', R.JPY);
+    if(mt) mt.textContent='Live Forex - Updated '+new Date().toLocaleTimeString()+' - Source: Exchangerate.host';
+  }).catch(function(){ if(mt) mt.textContent='Forex fetch failed - Tap Refresh'; });
+  // 2. BTC - Binance (CORS ok)
+  fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(function(r){return r.json();}).then(function(j){
+    var el=document.getElementById('price_BTCUSD');
+    if(el) el.textContent=parseFloat(j.lastPrice).toLocaleString('en-US',{maximumFractionDigits:0});
+    var ch=document.getElementById('chg_BTCUSD');
+    if(ch){ var pc=parseFloat(j.priceChangePercent); ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ch.className='pill '+(pc>=0?'up':'down'); }
+  }).catch(function(){});
+  // 3. GOLD - GoldPrice.org (CORS ok)
+  fetch('https://data-asg.goldprice.org/dbXRates/USD').then(function(r){return r.json();}).then(function(j){
+    var p=j.items[0].xauPrice;
+    var chg=j.items[0].chgXau;
+    var el=document.getElementById('price_XAUUSD');
+    if(el) el.textContent=p.toLocaleString('en-US',{maximumFractionDigits:2});
+    var ch=document.getElementById('chg_XAUUSD');
+    if(ch){ ch.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'%'; ch.className='pill '+(chg>=0?'up':'down'); }
+  }).catch(function(){});
+  // 4. US30 / NAS100 - Stooq (CORS ok, CSV)
+  fetch('https://stooq.com/q/l/?s=^dji&f=sd2t2ohlcv&h&e=csv').then(function(r){return r.text();}).then(function(t){
+    var lines=t.trim().split('\n'); if(lines.length>1){ var cols=lines[1].split(','); var close=parseFloat(cols[6]); var open=parseFloat(cols[3]); var el=document.getElementById('price_US30'); if(el) el.textContent=close.toLocaleString('en-US',{maximumFractionDigits:0}); var ch=document.getElementById('chg_US30'); if(ch){ var pc=(close-open)/open*100; ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ch.className='pill '+(pc>=0?'up':'down'); } }
+  }).catch(function(){});
+  fetch('https://stooq.com/q/l/?s=^ndx&f=sd2t2ohlcv&h&e=csv').then(function(r){return r.text();}).then(function(t){
+    var lines=t.trim().split('\n'); if(lines.length>1){ var cols=lines[1].split(','); var close=parseFloat(cols[6]); var open=parseFloat(cols[3]); var el=document.getElementById('price_NAS100'); if(el) el.textContent=close.toLocaleString('en-US',{maximumFractionDigits:0}); var ch=document.getElementById('chg_NAS100'); if(ch){ var pc=(close-open)/open*100; ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ch.className='pill '+(pc>=0?'up':'down'); } }
+  }).catch(function(){});
+}
+// Override old Yahoo fetch with fixed one
+fetchLiveMarket = fetchLiveMarketFixed;
+// Run it now
+setTimeout(fetchLiveMarketFixed,300);
 </script></body></html>
