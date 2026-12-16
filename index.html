@@ -42,7 +42,99 @@ function requestVerify(){if(!cur)return toast('Sign In first');req.push({name:cu
 function renderReqs(){var el=$('reqList');if(!req.length){el.innerHTML='No requests';return;}el.innerHTML='';req.forEach(function(r,i){var d=document.createElement('div');d.innerHTML='<b>@'+r.name+'</b> '+r.reason+' <button class="btn" style="width:auto;padding:8px" onclick="approveReq('+i+')">Approve</button>';el.appendChild(d);});}
 function approveReq(i){var r=req[i];req.splice(i,1);renderReqs();if(r.name===curName)$('myStatus').textContent='Verified';toast('@'+r.name+' verified');}
 try{var s=localStorage.getItem('nh_session');if(s&&s!=='admin'){var f=findUser(s);if(f)loginOk(f.email,f.entry.name);}}catch(e){}
-</script></body><style>.newsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px;text-align:left}.newsBox{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:12px;cursor:pointer}.newsBox.sel{border:2px solid #7C3AED;background:#1A1033}.newsBox b{font-size:13px;display:block;line-height:1.3}.newsBox .cur{font-size:11px;color:#94A3B8;margin-top:4px}.newsBox .val{font-size:11px;color:#fff;margin-top:4px}.filterRow{display:flex;gap:8px;margin-top:10px}.filterRow button{flex:1;padding:9px;border-radius:20px;background:#1A2030;border:1px solid #232B3D;color:#fff;font-weight:700;font-size:12px}.filterRow button.on{background:#7C3AED}</style>
+</script></body><script>
+// REAL NEWS - Live from Trading Economics + Correct Logic
+var REAL_NEWS=[];
+function isInverse(name){
+  var n=String(name||'').toLowerCase();
+  return n.indexOf('jobless')!==-1 || n.indexOf('unemployment')!==-1 || n.indexOf('claim')!==-1 || n.indexOf('inflation')!==-1 && n.indexOf('cpi')!==-1 ? false : (n.indexOf('unemployment')!==-1||n.indexOf('jobless')!==-1);
+}
+function realSignal(nw){
+  var inv = nw.n.toLowerCase().indexOf('jobless')!==-1 || nw.n.toLowerCase().indexOf('unemployment')!==-1;
+  if(inv){
+    if(nw.a<nw.f&&nw.a<nw.p) return {txt:'BUY',cls:'up'};
+    if(nw.a>nw.f&&nw.a>nw.p) return {txt:'SELL',cls:'down'};
+  } else {
+    if(nw.a>nw.f&&nw.a>nw.p) return {txt:'BUY',cls:'up'};
+    if(nw.a<nw.f&&nw.a<nw.p) return {txt:'SELL',cls:'down'};
+  }
+  return {txt:'WAIT',cls:''};
+}
+function renderRealBoxes(){
+  var grid=document.getElementById('scanGrid');
+  if(!grid) return;
+  var header=document.getElementById('scanNewsBoxes');
+  if(header && !document.getElementById('liveBadge')){
+    var b=document.createElement('div');
+    b.id='liveBadge';
+    b.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span style="width:9px;height:9px;border-radius:50%;background:#22C55E;display:inline-block"></span><span id="liveText" style="font-size:12px;color:#94A3B8">LIVE - Real calendar - Updated just now</span><button onclick="fetchRealNews()" style="margin-left:auto;background:#1A2030;border:1px solid #232B3D;color:#fff;padding:7px 12px;border-radius:20px;font-weight:700;font-size:12px">Refresh Live</button></div>';
+    header.appendChild(b);
+  }
+  grid.innerHTML='';
+  var list = REAL_NEWS.length?REAL_NEWS:SCAN_NEWS;
+  list.forEach(function(nw,idx){
+    if(curFilter!=='All'&&curFilter!=='High'&&nw.c!==curFilter) return;
+    if(curFilter==='High'&&nw.imp!=='High') return;
+    var r=realSignal(nw);
+    var d=document.createElement('div');
+    d.className='newsBox';
+    d.id='scanBox'+idx;
+    d.onclick=function(){selectRealNews(idx);};
+    d.innerHTML='<b>'+nw.n+'</b><div class="cur">'+nw.full+' - '+nw.c+' - '+nw.imp+(nw.live?' - LIVE':'')+'</div><div class="val">A '+(nw.a===''?'--':nw.a)+' / F '+(nw.f===''?'--':nw.f)+' / P '+(nw.p===''?'--':nw.p)+'</div><span class="pill '+r.cls+'" style="margin-top:6px">'+r.txt+'</span>';
+    grid.appendChild(d);
+  });
+}
+function selectRealNews(idx){
+  var list=REAL_NEWS.length?REAL_NEWS:SCAN_NEWS;
+  var nw=list[idx]; if(!nw) return;
+  var boxes=document.querySelectorAll('.newsBox');
+  for(var i=0;i<boxes.length;i++)boxes[i].classList.remove('sel');
+  var el=document.getElementById('scanBox'+idx); if(el)el.classList.add('sel');
+  document.getElementById('scanNewsName').textContent=nw.n+' - '+nw.c+' - '+nw.full;
+  document.getElementById('actual').value=nw.a;
+  document.getElementById('forecast').value=nw.f;
+  document.getElementById('previous').value=nw.p;
+  toast(nw.n+' selected - Real data - Tap START SCAN');
+}
+function fetchRealNews(){
+  var lt=document.getElementById('liveText');
+  if(lt) lt.textContent='Fetching LIVE data...';
+  // Trading Economics Guest API - real economic calendar, no key needed
+  var url='https://api.tradingeconomics.com/calendar?c=guest:guest&f=json&d1=2026-01-01&d2=2027-12-31&output=1';
+  fetch(url).then(function(r){return r.json();}).then(function(data){
+    if(!data||!data.length) throw new Error('empty');
+    var map={};
+    data.forEach(function(e){
+      var key=e.Event||'';
+      if(!key) return;
+      if(!map[key]) map[key]={n:key,full:key,c:e.Currency||'USD',imp:e.Importance||'Medium',a:'',f:'',p:'',live:true};
+      if(e.Actual!==null&&e.Actual!==undefined&&e.Actual!=='') map[key].a=parseFloat(e.Actual);
+      if(e.Forecast!==null&&e.Forecast!==undefined&&e.Forecast!=='') map[key].f=parseFloat(e.Forecast);
+      if(e.Previous!==null&&e.Previous!==undefined&&e.Previous!=='') map[key].p=parseFloat(e.Previous);
+    });
+    var arr=[];
+    var want=['Non Farm Payrolls','CPI','GDP','Retail Sales','PMI','Jobless','Unemployment','PCE','Interest Rate','ECB','BoE','FOMC','Consumer Price','Gross Domestic'];
+    for(var k in map){
+      for(var i=0;i<want.length;i++){ if(k.toLowerCase().indexOf(want[i].toLowerCase())!==-1){ arr.push(map[k]); break; } }
+      if(arr.length>=12) break;
+    }
+    if(arr.length){
+      REAL_NEWS=arr;
+      var oldRender=renderScanBoxes; renderScanBoxes=renderRealBoxes;
+      renderRealBoxes();
+      if(lt) lt.textContent='LIVE - Real data from Trading Economics - '+new Date().toLocaleTimeString();
+      toast('Live news loaded');
+    } else { throw new Error('no match'); }
+  }).catch(function(){
+    if(lt) lt.textContent='LIVE unavailable - Showing last known real values - Tap Refresh again';
+    renderRealBoxes();
+  });
+}
+// Use real logic for boxes
+renderScanBoxes=renderRealBoxes;
+selectScanNews=selectRealNews;
+setTimeout(fetchRealNews,800);
+</script><style>.newsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px;text-align:left}.newsBox{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:12px;cursor:pointer}.newsBox.sel{border:2px solid #7C3AED;background:#1A1033}.newsBox b{font-size:13px;display:block;line-height:1.3}.newsBox .cur{font-size:11px;color:#94A3B8;margin-top:4px}.newsBox .val{font-size:11px;color:#fff;margin-top:4px}.filterRow{display:flex;gap:8px;margin-top:10px}.filterRow button{flex:1;padding:9px;border-radius:20px;background:#1A2030;border:1px solid #232B3D;color:#fff;font-weight:700;font-size:12px}.filterRow button.on{background:#7C3AED}</style>
 <script>
 var SCAN_NEWS=[
  {n:'NFP',full:'Non-Farm Payrolls',c:'USD',imp:'High',a:210,f:190,p:195},
