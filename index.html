@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:#0B0E17;color:#fff;min-height:100vh}
 button{cursor:pointer;border:none;background:none;color:#fff}
-input,textarea{outline:none}
+input,textarea,select{outline:none}
 #splash{position:fixed;inset:0;background:#0B0E17;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
 #splash h1{font-size:42px} #splash h1 span{color:#A855F7}
 #splash p{color:#94A3B8;margin-top:8px;font-size:14px}
@@ -20,8 +20,8 @@ input,textarea{outline:none}
 .card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:18px;margin-top:16px}
 .tabs{display:flex;gap:8px} .tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700} .tab.active{background:#A855F7;color:#fff}
 label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
-input{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px}
-input:focus{border-color:#A855F7}
+input,select{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:15px}
+input:focus,select:focus{border-color:#A855F7}
 .btnPrimary{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700;margin-top:18px}
 .mut{color:#94A3B8;font-size:12px;text-align:center;margin-top:12px} .mut a{color:#A855F7;text-decoration:none;font-weight:700}
 #msg{display:none;margin-top:12px;background:#22C55E22;border:1px solid #22C55E;color:#86EFAC;padding:10px;border-radius:10px;font-size:13px;text-align:center}
@@ -53,6 +53,21 @@ input:focus{border-color:#A855F7}
 .bottomNav button.active::after{content:'';display:block;width:30px;height:3px;background:#A855F7;border-radius:10px;margin:4px auto 0}
 .page{display:none} .page.active{display:block}
 .empty{text-align:center;color:#94A3B8;padding:40px 10px;font-size:14px;line-height:1.6}
+.sectionTitle{font-size:18px;font-weight:700;margin:14px 0 6px}
+.sub{color:#94A3B8;font-size:13px;line-height:1.5}
+.filterRow{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.filterBtn{padding:9px 14px;border-radius:20px;background:#131827;border:1px solid #232B3D;font-size:13px;color:#CBD5E1}
+.filterBtn.active{background:#A855F7;color:#fff;border-color:#A855F7}
+.calCard{background:#131827;border:1px solid #232B3D;border-radius:16px;padding:14px;margin-top:10px}
+.impact{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;display:inline-block}
+.impact-high{background:#EF444422;color:#F87171;border:1px solid #EF4444}
+.impact-med{background:#F59E0B22;color:#FBBF24;border:1px solid #F59E0B}
+.impact-low{background:#94A3B822;color:#94A3B8;border:1px solid #334155}
+.resultBox{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:14px;margin-top:12px;display:none}
+.resultBox.show{display:block}
+.statRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E293B;font-size:14px}
+.statRow:last-child{border-bottom:none}
+.verdict{padding:12px;border-radius:12px;text-align:center;font-weight:700;margin-top:12px}
 </style>
 </head>
 <body>
@@ -89,7 +104,7 @@ input:focus{border-color:#A855F7}
   </div>
 
   <div id="page-home" class="page active">
-    <button class="scanBtn" onclick="showToast('Scanner - Coming in Part 3')">Scan This Trade</button>
+    <button class="scanBtn" onclick="showPage('scan')">Scan This Trade</button>
     <div class="postBox">
       <div style="display:flex;gap:10px"><div class="avatar" id="composerAvatar">J</div><textarea id="composerText" placeholder="Share a trade idea..."></textarea></div>
       <div class="row"><button class="miniBtn" onclick="showToast('Add Photo - Coming soon')">Add Photo</button><button class="miniBtn" onclick="showToast('Add Poll - Coming in Part 5')">Add Poll</button><button class="postBtn" onclick="addPost()">Post</button></div>
@@ -98,8 +113,51 @@ input:focus{border-color:#A855F7}
     <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
   </div>
 
-  <div id="page-calendar" class="page"><div class="empty"><h3>Calendar</h3><p>Coming in Part 3<br>News events, NFP, CPI</p></div></div>
-  <div id="page-scan" class="page"><div class="empty"><h3>Scan</h3><p>Coming in Part 3<br>Smart Scanner + Calculator</p></div></div>
+  <div id="page-calendar" class="page">
+    <div class="sectionTitle">Economic Calendar</div>
+    <p class="sub" id="calDate">Today - All times EAT (Nairobi)</p>
+    <div class="filterRow">
+      <button class="filterBtn active" id="f-all" onclick="setCalFilter('all')">All</button>
+      <button class="filterBtn" id="f-high" onclick="setCalFilter('high')">High Impact Only</button>
+      <button class="filterBtn" id="f-usd" onclick="setCalFilter('USD')">USD</button>
+      <button class="filterBtn" id="f-gold" onclick="setCalFilter('XAU')">Gold / XAU</button>
+    </div>
+    <div id="calList"></div>
+    <p class="sub" style="margin-top:14px">Rule: Only trade news where Actual beats BOTH Forecast and Previous. That is the NewsHawk edge.</p>
+  </div>
+
+  <div id="page-scan" class="page">
+    <div class="sectionTitle">Smart Scanner</div>
+    <p class="sub">Enter news numbers. Scanner tells you if it is a valid trade or skip.</p>
+    <div class="card">
+      <label>News Event</label>
+      <select id="scanEvent"><option>NFP - Non Farm Payrolls</option><option>CPI - Inflation</option><option>Interest Rate Decision</option><option>GDP</option><option>Retail Sales</option></select>
+      <label>Currency / Pair</label>
+      <select id="scanPair"><option>XAUUSD - Gold</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US30</option></select>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label>Actual</label><input id="scanActual" type="number" placeholder="e.g. 210" inputmode="decimal"></div>
+        <div style="flex:1"><label>Forecast</label><input id="scanForecast" type="number" placeholder="e.g. 180" inputmode="decimal"></div>
+        <div style="flex:1"><label>Previous</label><input id="scanPrev" type="number" placeholder="e.g. 170" inputmode="decimal"></div>
+      </div>
+      <button class="btnPrimary" onclick="runScanner()">Scan News</button>
+      <div class="resultBox" id="scanResult"></div>
+    </div>
+    <div class="sectionTitle" style="margin-top:22px">Risk Calculator</div>
+    <p class="sub">Enter your trade. Get lot size, risk and reward.</p>
+    <div class="card">
+      <label>Account Balance ($)</label><input id="calcBalance" type="number" value="1000" inputmode="decimal">
+      <label>Risk % (1% recommended)</label><input id="calcRiskPct" type="number" value="1" inputmode="decimal">
+      <label>Entry Price</label><input id="calcEntry" type="number" placeholder="e.g. 2640" inputmode="decimal">
+      <label>Stop Loss Price</label><input id="calcSL" type="number" placeholder="e.g. 2632" inputmode="decimal">
+      <label>Take Profit Price</label><input id="calcTP" type="number" placeholder="e.g. 2660" inputmode="decimal">
+      <label>Pair Type</label>
+      <select id="calcPairType"><option value="gold">Gold / XAUUSD - $100 per $1 per lot</option><option value="forex">Forex - $10 per pip per lot (approx)</option><option value="us30">US30 - $1 per point per lot</option></select>
+      <button class="btnPrimary" onclick="runCalculator()">Calculate</button>
+      <div class="resultBox" id="calcResult"></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+
   <div id="page-market" class="page"><div class="empty"><h3>Market</h3><p>Coming in Part 4<br>Live prices</p></div></div>
   <div id="page-profile" class="page"><div class="empty" id="profileBox"></div></div>
 </div>
@@ -118,6 +176,15 @@ let currentUser={username:'johnte',handle:'@johnte',tick:'gold',email:''};
 let posts=[
  {id:1,username:'kelvin_fx',handle:'@kelvin_fx',avatar:'K',color:'#22C55E',tick:'blue',text:'Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long SL 2632.',likes:43,replies:[{username:'amara_trades',text:'Agree, watching 2640 break'}]},
  {id:2,username:'amara_trades',handle:'@amara_trades',avatar:'A',color:'#F59E0B',tick:'blue',text:'Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.',likes:21,replies:[]},
+];
+let calFilter='all';
+let calEvents=[
+ {time:'10:00',cur:'USD',title:'NFP - Non Farm Payrolls',fc:'180K',prev:'170K',impact:'high',pair:'XAUUSD',note:'Biggest mover for Gold. Watch 2640 break.'},
+ {time:'11:30',cur:'USD',title:'CPI - Inflation',fc:'3.1%',prev:'3.0%',impact:'high',pair:'XAUUSD',note:'If CPI beats forecast, USD up, Gold down.'},
+ {time:'13:00',cur:'EUR',title:'ECB Interest Rate Decision',fc:'4.00%',prev:'4.00%',impact:'high',pair:'EURUSD',note:'Rate hike = EUR up.'},
+ {time:'15:00',cur:'USD',title:'Retail Sales',fc:'0.4%',prev:'0.2%',impact:'med',pair:'USDJPY',note:'Strong retail = USD strength.'},
+ {time:'16:30',cur:'GBP',title:'GDP - United Kingdom',fc:'0.2%',prev:'0.1%',impact:'med',pair:'GBPUSD',note:'GDP beat = GBP up.'},
+ {time:'18:00',cur:'USD',title:'Crude Oil Inventories',fc:'-1.2M',prev:'-0.8M',impact:'low',pair:'US30',note:'Low impact for Gold, watch Oil pairs.'},
 ];
 function switchTab(m){mode=m;document.getElementById('tabIn').classList.toggle('active',m==='in');document.getElementById('tabUp').classList.toggle('active',m==='up');document.getElementById('signupFields').style.display=m==='up'?'block':'none';document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
 function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.textContent=t;}
@@ -150,7 +217,8 @@ function enterApp(){
   document.getElementById('bottomNav').style.display='flex';
   document.getElementById('myAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
   document.getElementById('composerAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
-  renderFeed(); renderProfile();
+  renderFeed(); renderProfile(); renderCalendar();
+  let d=new Date(); document.getElementById('calDate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' - All times EAT (Nairobi)';
 }
 function showPage(p,btn){
   document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
@@ -159,6 +227,7 @@ function showPage(p,btn){
   if(btn) btn.classList.add('active'); else { let idx={home:0,calendar:1,scan:2,market:3,profile:4}[p]; document.querySelectorAll('.bottomNav button')[idx].classList.add('active'); }
   window.scrollTo(0,0);
   if(p==='profile') renderProfile();
+  if(p==='calendar') renderCalendar();
 }
 function flowerSVG(color,check){ return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+check+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg>'; }
 function tickHTML(tick){
@@ -177,18 +246,4 @@ function renderFeed(){
 function likePost(id,el){ let p=posts.find(x=>x.id===id); p.likes++; el.textContent='Like '+p.likes; }
 function toggleReply(id){ let b=document.getElementById('reply-'+id); b.classList.toggle('open'); }
 function sendReply(id){ let inp=document.getElementById('replyIn-'+id); let t=inp.value.trim(); if(!t) return; let p=posts.find(x=>x.id===id); p.replies.push({username:currentUser.username,text:t}); renderFeed(); document.getElementById('reply-'+id).classList.add('open'); }
-function addPost(){ let t=document.getElementById('composerText').value.trim(); if(!t) return showToast('Type a trade idea first'); posts.unshift({id:Date.now(),username:currentUser.username,handle:currentUser.handle,avatar:currentUser.username.charAt(0).toUpperCase(),color:'#A855F7',tick:'gold',text:t,likes:0,replies:[]}); document.getElementById('composerText').value=''; renderFeed(); showToast('Posted'); }
-function renderProfile(){
-  document.getElementById('profileBox').innerHTML='<div style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:0 auto">'+currentUser.username.charAt(0).toUpperCase()+'</div><h2 style="margin-top:12px">'+currentUser.username+' '+tickHTML('gold')+'</h2><p style="color:#94A3B8">'+currentUser.handle+'</p><p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified - Elite Trader</p><p style="margin-top:10px">Gold trader | Sharing real signals | Risk first</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+posts.filter(p=>p.username===currentUser.username).length+'</b><div style="color:#94A3B8;font-size:12px">Posts</div></div><div><b>124</b><div style="color:#94A3B8;font-size:12px">Followers</div></div><div><b>86</b><div style="color:#94A3B8;font-size:12px">Following</div></div></div><p style="color:#94A3B8;font-size:11px;margin-top:14px">Email is private - not shown to anyone</p><button class="scanBtn" style="margin-top:14px" onclick="localStorage.removeItem(\'nh_user\');location.reload()">Log Out</button>';
-}
-function showToast(msg){ let old=document.getElementById('toastEl'); if(old) old.remove(); let d=document.createElement('div'); d.id='toastEl'; d.textContent=msg; d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-size:14px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90%;text-align:center'; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
-window.onload=function(){
-  setTimeout(()=>{
-    document.getElementById('splash').style.display='none';
-    let saved=null; try{saved=JSON.parse(localStorage.getItem('nh_user')||'null');}catch(e){}
-    if(saved){ currentUser=saved; enterApp(); } else { document.getElementById('auth').style.display='block'; }
-  },1500);
-};
-</script>
-</body>
-</html>
+function addPost(){ let t=document.getElementById('composerText').value.trim(); if(!t) return showToast('Type a trad
