@@ -61,4 +61,161 @@ function renderReqs(){var el=$('reqList');if(!req.length){el.innerHTML='No reque
 function approveReq(i){var r=req[i];req.splice(i,1);renderReqs();goldVerified[r.name]=true;try{localStorage.setItem('nh_gold',JSON.stringify(goldVerified));}catch(e){}if(r.name===curName){$('verifyName').innerHTML='@'+r.name+goldSVG();$('myStatus').innerHTML='Verified '+goldSVG();}toast('@'+r.name+' got GOLDEN TICK');}
 renderScan();buildCalendar();refreshProfile();
 try{var s=localStorage.getItem('nh_session');if(s&&s!=='admin'){var f=findUser(s);if(f)loginOk(f.email,f.entry.name);}}catch(e){}
+</script><style>.photoBtn{display:flex;gap:8px;margin-top:10px}.photoBtn button{flex:1;background:#1A2030;border:1px solid #232B3D;color:#fff;padding:10px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}.photoBtn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}.postImg{width:100%;border-radius:14px;margin-top:10px;max-height:320px;object-fit:cover;display:block}.moodBar{height:10px;background:#DC2626;border-radius:10px;overflow:hidden;display:flex;margin-top:10px}.moodBar div:first-child{background:#22C55E}.replyBox{display:none;margin-top:10px}.replyBox input{margin-top:0}.reply{margin-left:44px;padding:8px 0;border-top:1px solid #232B3D;font-size:13px;line-height:1.4}.likeOn{color:#F43F5E !important}.likeOn svg{stroke:#F43F5E !important;fill:#F43F5E !important}</style>
+<script>
+// HOME UPGRADE - Photo + Real Likes + Replies + Market Mood
+var postState={};
+try{postState=JSON.parse(localStorage.getItem('nh_likes')||'{}');}catch(e){}
+var selectedPhoto='';
+function buildHomeUpgrade(){
+  var feed=document.getElementById('p-forums');
+  if(!feed||document.getElementById('homeUpgrade')) return;
+  var card=feed.querySelector('.card');
+  if(!card) return;
+  // 1. Add Market Mood + Trade of Day at top of Home
+  var top=document.createElement('div');
+  top.id='homeUpgrade';
+  top.innerHTML='<div class="card"><h3>Market Mood Today</h3><p class="mut">What do traders think? Vote - results update live</p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0;background:#22C55E" onclick="voteMood(\'bull\')">Bullish - BUY</button><button class="btn" style="margin:0;background:#DC2626" onclick="voteMood(\'bear\')">Bearish - SELL</button></div><div class="moodBar"><div id="bullBar" style="width:64%"></div><div id="bearBar" style="width:36%"></div></div><p class="mut" id="moodText" style="margin-top:8px">64% Bullish (1,284 votes) - 36% Bearish (723 votes)</p></div><div class="card" style="background:linear-gradient(135deg,#1A1033,#0F1320)"><h3>Trade of the Day</h3><p style="margin-top:6px;line-height:1.5;font-size:14px"><b>XAU/USD - Gold</b><br>Buy above 2640 - TP 2660 - SL 2632<br>Reason: NFP beat + Dollar weak</p><button class="btn" style="margin-top:10px" onclick="go(\'scan\')">Scan This Trade</button></div>';
+  feed.insertBefore(top, card);
+  // 2. Add Photo button under Post box
+  var postBtn=card.querySelector('button');
+  if(postBtn){
+    var div=document.createElement('div');
+    div.className='photoBtn';
+    div.innerHTML='<button onclick="document.getElementById(\'photoInput\').click()"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo</button><button onclick="addPollPost()">Add Poll</button><input type="file" id="photoInput" accept="image/*" style="display:none" onchange="previewPhoto(this)"><div id="photoPreview"></div>';
+    postBtn.parentNode.insertBefore(div, postBtn.nextSibling);
+  }
+  // 3. Fix existing posts to have real likes + replies
+  var posts=document.querySelectorAll('#p-forums .post');
+  posts.forEach(function(p,idx){
+    var act=p.querySelector('.act');
+    if(!act) return;
+    var key='post'+idx;
+    var likes=postState[key+'_likes']|| (idx===0?42:96);
+    var liked=postState[key+'_liked']?true:false;
+    var replies=postState[key+'_replies']|| (idx===0?18:0);
+    var replyList=postState[key+'_list']||[];
+    act.innerHTML='<span onclick="toggleLike(this,\''+key+'\')" class="'+(liked?'likeOn':'')+'"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>'+likes+'</b></span><span onclick="toggleReply(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><b>'+replies+'</b> Reply</span><span onclick="toast(\'Shared\')"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/></svg>Share</span>';
+    var rdiv=document.createElement('div');
+    rdiv.className='replyBox';
+    rdiv.id='reply_'+key;
+    rdiv.innerHTML='<input placeholder="Write a reply..." id="replyIn_'+key+'"><button class="btn" style="padding:10px" onclick="sendReply(\''+key+'\')">Send Reply</button><div id="replyList_'+key+'"></div>';
+    p.appendChild(rdiv);
+    replyList.forEach(function(r){ var el=document.createElement('div'); el.className='reply'; el.innerHTML='<b>@'+r.user+'</b> '+r.text; document.getElementById('replyList_'+key).appendChild(el); });
+  });
+}
+function previewPhoto(inp){
+  var f=inp.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(e){ selectedPhoto=e.target.result; document.getElementById('photoPreview').innerHTML='<img src="'+selectedPhoto+'" class="postImg" style="max-height:160px"><p class="mut" onclick="selectedPhoto=\'\';this.parentNode.innerHTML=\'\'" style="cursor:pointer">Remove photo</p>'; toast('Photo added - Tap Post'); };
+  r.readAsDataURL(f);
+}
+function addPollPost(){
+  var t=document.getElementById('postInput').value.trim();
+  if(!t) t='Will Gold go UP or DOWN today?';
+  var d=document.createElement('div'); d.className='post';
+  d.innerHTML='<div class="av2">'+(curName?curName.charAt(0).toUpperCase():'Y')+'</div><div style="flex:1"><b>@'+(curName||'You')+'</b><p style="margin-top:6px">'+t+'</p><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="margin:0;background:#22C55E;padding:9px" onclick="toast(\'Voted UP\')">UP - BUY</button><button class="btn" style="margin:0;background:#DC2626;padding:9px" onclick="toast(\'Voted DOWN\')">DOWN - SELL</button></div></div>';
+  document.getElementById('newPosts').prepend(d); document.getElementById('postInput').value=''; toast('Poll posted!');
+}
+function toggleLike(el,key){
+  var b=el.querySelector('b'); var n=parseInt(b.textContent)||0;
+  if(el.classList.contains('likeOn')){ el.classList.remove('likeOn'); n--; postState[key+'_liked']=false; } else { el.classList.add('likeOn'); n++; postState[key+'_liked']=true; }
+  b.textContent=n; postState[key+'_likes']=n;
+  try{localStorage.setItem('nh_likes',JSON.stringify(postState));}catch(e){}
+}
+function toggleReply(el){
+  var post=el.closest('.post'); var box=post.querySelector('.replyBox'); if(box) box.style.display=box.style.display==='block'?'none':'block';
+}
+function sendReply(key){
+  var inp=document.getElementById('replyIn_'+key); var txt=inp.value.trim(); if(!txt) return toast('Type a reply first');
+  if(!postState[key+'_list']) postState[key+'_list']=[];
+  postState[key+'_list'].push({user:curName||'You',text:txt});
+  postState[key+'_replies']=(postState[key+'_replies']||0)+1;
+  try{localStorage.setItem('nh_likes',JSON.stringify(postState));}catch(e){}
+  var list=document.getElementById('replyList_'+key);
+  var d=document.createElement('div'); d.className='reply'; d.innerHTML='<b>@'+(curName||'You')+'</b> '+txt; list.appendChild(d);
+  inp.value=''; toast('Reply posted!');
+}
+function voteMood(type){
+  var bull=document.getElementById('bullBar'); var txt=document.getElementById('moodText');
+  if(!bull) return;
+  var curW=parseInt(bull.style.width)||64;
+  if(type==='bull') curW=Math.min(90,curW+2); else curW=Math.max(10,curW-2);
+  bull.style.width=curW+'%';
+  txt.textContent=curW+'% Bullish - '+(100-curW)+'% Bearish - You voted';
+  toast('Vote counted!');
+}
+// Override addPost to include photo + real likes/replies
+var oldAddPostHome=addPost;
+addPost=function(){
+  var v=document.getElementById('postInput').value.trim(); if(!v&&!selectedPhoto) return toast('Type text or add photo first');
+  var key='user'+Date.now();
+  var d=document.createElement('div'); d.className='post';
+  d.innerHTML='<div class="av2">'+(curName?curName.charAt(0).toUpperCase():'Y')+'</div><div style="flex:1"><b>@'+(curName||'You')+'</b><p style="margin-top:6px">'+v+'</p>'+(selectedPhoto?'<img src="'+selectedPhoto+'" class="postImg">':'')+'<div class="act"><span onclick="toggleLike(this,\''+key+'\')"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>0</b></span><span onclick="toggleReply(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><b>0</b> Reply</span></div><div class="replyBox" id="reply_'+key+'"><input placeholder="Write a reply..." id="replyIn_'+key+'"><button class="btn" style="padding:10px" onclick="sendReply(\''+key+'\')">Send Reply</button><div id="replyList_'+key+'"></div></div></div>';
+  document.getElementById('newPosts').prepend(d);
+  document.getElementById('postInput').value=''; selectedPhoto=''; var pv=document.getElementById('photoPreview'); if(pv)pv.innerHTML='';
+  profData.posts++; try{localStorage.setItem('nh_profile',JSON.stringify(profData));}catch(e){} refreshProfile();
+  toast('Posted with photo!');
+};
+setTimeout(buildHomeUpgrade,600);
+</script><style>.goldTick{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#FFE55C 0%,#FFD700 35%,#FFA500 70%,#B8860B 100%);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px;box-shadow:0 2px 6px rgba(255,215,0,.5),inset 0 1px 1px rgba(255,255,255,.7);border:1px solid #FFF8DC}.goldTick svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.5;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}.goldTick.big{width:26px;height:26px}.goldTick.big svg{width:16px;height:16px}.badge{display:none !important}.verifiedName{display:inline-flex;align-items:center}</style>
+<script>
+// PROFESSIONAL GOLDEN TICK - Replaces all VERIFIED text badges
+function goldSVGPro(big){
+  return '<span class="goldTick '+(big?'big':'')+'" title="Verified"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>';
+}
+function applyGoldTicks(){
+  // 1. Replace any VERIFIED badge text with gold tick
+  var badges=document.querySelectorAll('.badge');
+  badges.forEach(function(b){
+    var parent=b.parentNode;
+    if(!parent) return;
+    // Only replace if not already has gold tick
+    if(parent.querySelector('.goldTick')){ b.style.display='none'; return; }
+    var span=document.createElement('span');
+    span.innerHTML=goldSVGPro(false);
+    parent.replaceChild(span.firstChild, b);
+  });
+  // 2. Make Kelvin and Amara show gold tick properly - Kelvin is verified
+  var posts=document.querySelectorAll('#p-forums .post b, #p-traders .post b');
+  posts.forEach(function(b){
+    if(b.textContent.indexOf('Kelvin')!==-1 && !b.querySelector('.goldTick')){
+      b.innerHTML='Kelvin Fx '+goldSVGPro(false);
+    }
+  });
+  // 3. Fix profile name to use professional gold tick
+  var vn=document.getElementById('verifyName');
+  if(vn && curName && goldVerified[curName] && !vn.querySelector('.goldTick')){
+    vn.innerHTML='@'+curName+' '+goldSVGPro(true);
+  }
+  // 4. Fix myStatus
+  var st=document.getElementById('myStatus');
+  if(st && curName && goldVerified[curName] && st.textContent.indexOf('Verified')!==-1){
+    st.innerHTML='Verified '+goldSVGPro(false)+' - Golden Tick Active';
+  }
+}
+// Override goldSVG to use professional version
+goldSVG=function(){ return goldSVGPro(false); };
+// Override approveReq to use professional tick
+var oldApprove=approveReq;
+approveReq=function(i){
+  var r=req[i]; if(!r) return;
+  oldApprove(i);
+  // After approve, ensure gold tick shows professionally
+  setTimeout(function(){
+    if(r.name===curName){
+      var vn=document.getElementById('verifyName');
+      if(vn) vn.innerHTML='@'+r.name+' '+goldSVGPro(true);
+    }
+    applyGoldTicks();
+    toast('@'+r.name+' got GOLDEN TICK');
+  },100);
+};
+// Override loginOk to apply professional ticks on login
+var oldLoginGold=loginOk;
+loginOk=function(email,name){
+  oldLoginGold(email,name);
+  setTimeout(applyGoldTicks,200);
+};
+setTimeout(applyGoldTicks,800);
 </script></body></html>
