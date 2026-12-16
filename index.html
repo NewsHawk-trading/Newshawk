@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:#0B0E17;color:#fff;min-height:100vh}
 button{cursor:pointer;border:none;background:none;color:#fff}
-input{outline:none}
+input,textarea{outline:none}
 #splash{position:fixed;inset:0;background:#0B0E17;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
 #splash h1{font-size:42px} #splash h1 span{color:#A855F7}
 #splash p{color:#94A3B8;margin-top:8px;font-size:14px}
@@ -26,6 +26,33 @@ input:focus{border-color:#A855F7}
 .mut{color:#94A3B8;font-size:12px;text-align:center;margin-top:12px} .mut a{color:#A855F7;text-decoration:none;font-weight:700}
 #msg{display:none;margin-top:12px;background:#22C55E22;border:1px solid #22C55E;color:#86EFAC;padding:10px;border-radius:10px;font-size:13px;text-align:center}
 .footer{text-align:center;margin-top:24px;padding-bottom:20px} .footer p{font-size:11px;color:#94A3B8;margin-top:4px;line-height:1.5}
+#app{display:none;max-width:520px;margin:0 auto;padding:0 14px 90px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;position:sticky;top:0;background:#0B0E17;z-index:10}
+.topbar h1{font-size:22px} .topbar h1 span{color:#A855F7}
+.iconBtn{height:38px;padding:0 12px;border-radius:20px;background:#131827;border:1px solid #232B3D;font-size:13px;font-weight:600}
+.avatar{width:38px;height:38px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.scanBtn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;font-size:15px}
+.postBox{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
+.postBox textarea{width:100%;background:transparent;border:none;color:#fff;font-size:15px;resize:none;min-height:40px}
+.row{display:flex;gap:8px;margin-top:10px} .miniBtn{flex:1;background:#0B0E17;border:1px solid #232B3D;padding:10px;border-radius:12px;font-size:13px;color:#CBD5E1}
+.postBtn{background:#A855F7;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700}
+.post{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
+.postHeader{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.postAvatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0}
+.postText{font-size:14px;line-height:1.5;margin-top:8px;color:#E2E8F0}
+.postActions{display:flex;gap:18px;margin-top:12px;color:#94A3B8;font-size:13px}
+.postActions span{cursor:pointer}
+.replyBox{display:none;margin-top:12px;background:#0B0E17;border:1px solid #232B3D;border-radius:12px;padding:10px}
+.replyBox.open{display:block}
+.replyInput{width:100%;background:#131827;border:1px solid #232B3D;color:#fff;padding:11px;border-radius:10px}
+.replyItem{background:#131827;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
+.flower{width:18px;height:18px;display:inline-block;vertical-align:middle;margin-left:4px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:flex;z-index:20}
+.bottomNav button{flex:1;padding:14px 0 16px;font-size:13px;color:#94A3B8;font-weight:600}
+.bottomNav button.active{color:#fff;font-weight:700}
+.bottomNav button.active::after{content:'';display:block;width:30px;height:3px;background:#A855F7;border-radius:10px;margin:4px auto 0}
+.page{display:none} .page.active{display:block}
+.empty{text-align:center;color:#94A3B8;padding:40px 10px;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -51,15 +78,48 @@ input:focus{border-color:#A855F7}
   <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
 </div>
 
+<div id="app">
+  <div class="topbar">
+    <h1>News <span>Hawk</span> <span style="font-size:11px;background:#A855F7;padding:3px 7px;border-radius:20px;vertical-align:middle">+400</span></h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="iconBtn" onclick="showToast('Search - Coming in Part 4')">Search</button>
+      <button class="iconBtn" onclick="showToast('Alerts - Coming in Part 4')">Alerts</button>
+      <div class="avatar" id="myAvatar" onclick="showPage('profile')">J</div>
+    </div>
+  </div>
+
+  <div id="page-home" class="page active">
+    <button class="scanBtn" onclick="showToast('Scanner - Coming in Part 3')">Scan This Trade</button>
+    <div class="postBox">
+      <div style="display:flex;gap:10px"><div class="avatar" id="composerAvatar">J</div><textarea id="composerText" placeholder="Share a trade idea..."></textarea></div>
+      <div class="row"><button class="miniBtn" onclick="showToast('Add Photo - Coming soon')">Add Photo</button><button class="miniBtn" onclick="showToast('Add Poll - Coming in Part 5')">Add Poll</button><button class="postBtn" onclick="addPost()">Post</button></div>
+    </div>
+    <div id="feed"></div>
+    <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
+  </div>
+
+  <div id="page-calendar" class="page"><div class="empty"><h3>Calendar</h3><p>Coming in Part 3<br>News events, NFP, CPI</p></div></div>
+  <div id="page-scan" class="page"><div class="empty"><h3>Scan</h3><p>Coming in Part 3<br>Smart Scanner + Calculator</p></div></div>
+  <div id="page-market" class="page"><div class="empty"><h3>Market</h3><p>Coming in Part 4<br>Live prices</p></div></div>
+  <div id="page-profile" class="page"><div class="empty" id="profileBox"></div></div>
+</div>
+
+<div class="bottomNav" id="bottomNav" style="display:none">
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('calendar',this)">Calendar</button>
+  <button onclick="showPage('scan',this)">Scan</button>
+  <button onclick="showPage('market',this)">Market</button>
+  <button onclick="showPage('profile',this)">Profile</button>
+</div>
+
 <script>
 let mode='in';
-function switchTab(m){
-  mode=m;
-  document.getElementById('tabIn').classList.toggle('active',m==='in');
-  document.getElementById('tabUp').classList.toggle('active',m==='up');
-  document.getElementById('signupFields').style.display=m==='up'?'block':'none';
-  document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';
-}
+let currentUser={username:'johnte',handle:'@johnte',tick:'gold',email:''};
+let posts=[
+ {id:1,username:'kelvin_fx',handle:'@kelvin_fx',avatar:'K',color:'#22C55E',tick:'blue',text:'Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long SL 2632.',likes:43,replies:[{username:'amara_trades',text:'Agree, watching 2640 break'}]},
+ {id:2,username:'amara_trades',handle:'@amara_trades',avatar:'A',color:'#F59E0B',tick:'blue',text:'Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.',likes:21,replies:[]},
+];
+function switchTab(m){mode=m;document.getElementById('tabIn').classList.toggle('active',m==='in');document.getElementById('tabUp').classList.toggle('active',m==='up');document.getElementById('signupFields').style.display=m==='up'?'block':'none';document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
 function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.textContent=t;}
 function forgotPass(){showMsg('Reset link sent to your private email (demo)');}
 function doAuth(){
@@ -78,17 +138,55 @@ function doAuth(){
     if(loginVal.includes('@')){ email=loginVal; username=loginVal.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'_'); }
     else { username=loginVal.toLowerCase().replace('@',''); email=''; }
   }
-  // Save: username is public, email is private and never displayed
-  let user={username:username,handle:'@'+username,tick:'gold',email:email};
-  localStorage.setItem('nh_user',JSON.stringify(user));
+  currentUser={username:username,handle:'@'+username,tick:'gold',email:email};
+  localStorage.setItem('nh_user',JSON.stringify(currentUser));
   if(email) localStorage.setItem('nh_user_email_private',email);
-  showMsg('Signed in as @'+username);
-  setTimeout(()=>{ alert('Part 1 Done. Next: Part 2 - Home'); },600);
+  enterApp();
 }
+function enterApp(){
+  document.getElementById('splash').style.display='none';
+  document.getElementById('auth').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('bottomNav').style.display='flex';
+  document.getElementById('myAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
+  document.getElementById('composerAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
+  renderFeed(); renderProfile();
+}
+function showPage(p,btn){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active'); else { let idx={home:0,calendar:1,scan:2,market:3,profile:4}[p]; document.querySelectorAll('.bottomNav button')[idx].classList.add('active'); }
+  window.scrollTo(0,0);
+  if(p==='profile') renderProfile();
+}
+function flowerSVG(color,check){ return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+check+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg>'; }
+function tickHTML(tick){
+  if(tick==='gold') return flowerSVG('#FACC15','#000')+'<span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle;background:#FACC1522;color:#FACC15;border:1px solid #FACC15">GOLD</span>';
+  if(tick==='blue') return flowerSVG('#1D9BF0','#fff');
+  return '';
+}
+function renderFeed(){
+  let f=document.getElementById('feed'); f.innerHTML='';
+  posts.forEach(p=>{
+    let div=document.createElement('div'); div.className='post';
+    div.innerHTML='<div class="postHeader" onclick="showToast(\''+p.username+' profile - Coming in Part 5\')"><div class="postAvatar" style="background:'+p.color+'">'+p.avatar+'</div><div><div><b>'+p.username+'</b>'+tickHTML(p.tick)+' <span style="color:#94A3B8;font-size:13px">'+p.handle+'</span></div></div></div><div class="postText">'+p.text+'</div><div class="postActions"><span onclick="likePost('+p.id+',this)">Like '+p.likes+'</span><span onclick="toggleReply('+p.id+')">Reply '+p.replies.length+'</span><span onclick="showToast(\'Shared\')">Share</span></div><div class="replyBox" id="reply-'+p.id+'"><div id="replies-'+p.id+'">'+p.replies.map(r=>'<div class="replyItem"><b>@'+r.username+'</b> '+r.text+'</div>').join('')+'</div><input class="replyInput" id="replyIn-'+p.id+'" placeholder="Reply..."><button class="postBtn" style="margin-top:8px;width:100%" onclick="sendReply('+p.id+')">Send Reply</button><div style="text-align:right;color:#94A3B8;font-size:12px;margin-top:8px;cursor:pointer" onclick="toggleReply('+p.id+')">Close replies</div></div>';
+    f.appendChild(div);
+  });
+}
+function likePost(id,el){ let p=posts.find(x=>x.id===id); p.likes++; el.textContent='Like '+p.likes; }
+function toggleReply(id){ let b=document.getElementById('reply-'+id); b.classList.toggle('open'); }
+function sendReply(id){ let inp=document.getElementById('replyIn-'+id); let t=inp.value.trim(); if(!t) return; let p=posts.find(x=>x.id===id); p.replies.push({username:currentUser.username,text:t}); renderFeed(); document.getElementById('reply-'+id).classList.add('open'); }
+function addPost(){ let t=document.getElementById('composerText').value.trim(); if(!t) return showToast('Type a trade idea first'); posts.unshift({id:Date.now(),username:currentUser.username,handle:currentUser.handle,avatar:currentUser.username.charAt(0).toUpperCase(),color:'#A855F7',tick:'gold',text:t,likes:0,replies:[]}); document.getElementById('composerText').value=''; renderFeed(); showToast('Posted'); }
+function renderProfile(){
+  document.getElementById('profileBox').innerHTML='<div style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:0 auto">'+currentUser.username.charAt(0).toUpperCase()+'</div><h2 style="margin-top:12px">'+currentUser.username+' '+tickHTML('gold')+'</h2><p style="color:#94A3B8">'+currentUser.handle+'</p><p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified - Elite Trader</p><p style="margin-top:10px">Gold trader | Sharing real signals | Risk first</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+posts.filter(p=>p.username===currentUser.username).length+'</b><div style="color:#94A3B8;font-size:12px">Posts</div></div><div><b>124</b><div style="color:#94A3B8;font-size:12px">Followers</div></div><div><b>86</b><div style="color:#94A3B8;font-size:12px">Following</div></div></div><p style="color:#94A3B8;font-size:11px;margin-top:14px">Email is private - not shown to anyone</p><button class="scanBtn" style="margin-top:14px" onclick="localStorage.removeItem(\'nh_user\');location.reload()">Log Out</button>';
+}
+function showToast(msg){ let old=document.getElementById('toastEl'); if(old) old.remove(); let d=document.createElement('div'); d.id='toastEl'; d.textContent=msg; d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-size:14px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90%;text-align:center'; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
 window.onload=function(){
   setTimeout(()=>{
     document.getElementById('splash').style.display='none';
-    document.getElementById('auth').style.display='block';
+    let saved=null; try{saved=JSON.parse(localStorage.getItem('nh_user')||'null');}catch(e){}
+    if(saved){ currentUser=saved; enterApp(); } else { document.getElementById('auth').style.display='block'; }
   },1500);
 };
 </script>
