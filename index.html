@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:#0B0E17;color:#fff;min-height:100vh}
 button{cursor:pointer;border:none;background:none;color:#fff}
-input,textarea,select{outline:none}
+input{outline:none}
 #splash{position:fixed;inset:0;background:#0B0E17;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
 #splash h1{font-size:42px} #splash h1 span{color:#A855F7}
 #splash p{color:#94A3B8;margin-top:8px;font-size:14px}
@@ -20,54 +20,12 @@ input,textarea,select{outline:none}
 .card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:18px;margin-top:16px}
 .tabs{display:flex;gap:8px} .tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700} .tab.active{background:#A855F7;color:#fff}
 label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
-input,select{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:15px}
-input:focus,select:focus{border-color:#A855F7}
+input{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px}
+input:focus{border-color:#A855F7}
 .btnPrimary{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700;margin-top:18px}
 .mut{color:#94A3B8;font-size:12px;text-align:center;margin-top:12px} .mut a{color:#A855F7;text-decoration:none;font-weight:700}
 #msg{display:none;margin-top:12px;background:#22C55E22;border:1px solid #22C55E;color:#86EFAC;padding:10px;border-radius:10px;font-size:13px;text-align:center}
 .footer{text-align:center;margin-top:24px;padding-bottom:20px} .footer p{font-size:11px;color:#94A3B8;margin-top:4px;line-height:1.5}
-#app{display:none;max-width:520px;margin:0 auto;padding:0 14px 90px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;position:sticky;top:0;background:#0B0E17;z-index:10}
-.topbar h1{font-size:22px} .topbar h1 span{color:#A855F7}
-.iconBtn{height:38px;padding:0 12px;border-radius:20px;background:#131827;border:1px solid #232B3D;font-size:13px;font-weight:600}
-.avatar{width:38px;height:38px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
-.scanBtn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;font-size:15px}
-.postBox{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
-.postBox textarea{width:100%;background:transparent;border:none;color:#fff;font-size:15px;resize:none;min-height:40px}
-.row{display:flex;gap:8px;margin-top:10px} .miniBtn{flex:1;background:#0B0E17;border:1px solid #232B3D;padding:10px;border-radius:12px;font-size:13px;color:#CBD5E1}
-.postBtn{background:#A855F7;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700}
-.post{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
-.postHeader{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.postAvatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0}
-.postText{font-size:14px;line-height:1.5;margin-top:8px;color:#E2E8F0}
-.postActions{display:flex;gap:18px;margin-top:12px;color:#94A3B8;font-size:13px}
-.postActions span{cursor:pointer}
-.replyBox{display:none;margin-top:12px;background:#0B0E17;border:1px solid #232B3D;border-radius:12px;padding:10px}
-.replyBox.open{display:block}
-.replyInput{width:100%;background:#131827;border:1px solid #232B3D;color:#fff;padding:11px;border-radius:10px}
-.replyItem{background:#131827;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
-.flower{width:18px;height:18px;display:inline-block;vertical-align:middle;margin-left:4px}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:flex;z-index:20}
-.bottomNav button{flex:1;padding:14px 0 16px;font-size:13px;color:#94A3B8;font-weight:600}
-.bottomNav button.active{color:#fff;font-weight:700}
-.bottomNav button.active::after{content:'';display:block;width:30px;height:3px;background:#A855F7;border-radius:10px;margin:4px auto 0}
-.page{display:none} .page.active{display:block}
-.empty{text-align:center;color:#94A3B8;padding:40px 10px;font-size:14px;line-height:1.6}
-.sectionTitle{font-size:18px;font-weight:700;margin:14px 0 6px}
-.sub{color:#94A3B8;font-size:13px;line-height:1.5}
-.filterRow{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
-.filterBtn{padding:9px 14px;border-radius:20px;background:#131827;border:1px solid #232B3D;font-size:13px;color:#CBD5E1}
-.filterBtn.active{background:#A855F7;color:#fff;border-color:#A855F7}
-.calCard{background:#131827;border:1px solid #232B3D;border-radius:16px;padding:14px;margin-top:10px}
-.impact{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;display:inline-block}
-.impact-high{background:#EF444422;color:#F87171;border:1px solid #EF4444}
-.impact-med{background:#F59E0B22;color:#FBBF24;border:1px solid #F59E0B}
-.impact-low{background:#94A3B822;color:#94A3B8;border:1px solid #334155}
-.resultBox{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:14px;margin-top:12px;display:none}
-.resultBox.show{display:block}
-.statRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E293B;font-size:14px}
-.statRow:last-child{border-bottom:none}
-.verdict{padding:12px;border-radius:12px;text-align:center;font-weight:700;margin-top:12px}
 </style>
 </head>
 <body>
@@ -78,11 +36,11 @@ input:focus,select:focus{border-color:#A855F7}
   <div class="card">
     <h3>Welcome back</h3><p style="color:#94A3B8;font-size:13px;margin-top:4px">Sign in to join 12,400+ traders</p>
     <div class="tabs" style="margin-top:14px"><button class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button><button class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button></div>
-    <label>Email or Username</label><input id="email" placeholder="john@gmail.com or johnte">
+    <label>Email or Username</label><input id="loginVal" placeholder="john@gmail.com or johnte">
     <div id="signupFields" style="display:none">
-      <label>Username - This is what everyone sees</label><input id="username" placeholder="e.g. johnte" autocomplete="username">
+      <label>Username - This is what everyone sees</label><input id="username" placeholder="e.g. johnte">
       <p style="color:#94A3B8;font-size:11px;margin-top:6px">Username will be shown as @johnte. Your email stays private.</p>
-      <label>Email - Private, only for sign in</label><input id="signupEmail" placeholder="john@gmail.com" autocomplete="email">
+      <label>Email - Private, only for sign in</label><input id="signupEmail" placeholder="john@gmail.com">
       <p style="color:#94A3B8;font-size:11px;margin-top:6px">Email is private. No one can see it, not even in your profile.</p>
     </div>
     <label>Password</label><input id="password" type="password" placeholder="Password">
@@ -93,107 +51,19 @@ input:focus,select:focus{border-color:#A855F7}
   <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
 </div>
 
-<div id="app">
-  <div class="topbar">
-    <h1>News <span>Hawk</span> <span style="font-size:11px;background:#A855F7;padding:3px 7px;border-radius:20px;vertical-align:middle">+400</span></h1>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="iconBtn" onclick="showToast('Search - Coming in Step 4')">Search</button>
-      <button class="iconBtn" onclick="showToast('Notifications - Coming in Step 4')">Alerts</button>
-      <div class="avatar" id="myAvatar" onclick="showPage('profile')">J</div>
-    </div>
-  </div>
-
-  <div id="page-home" class="page active">
-    <button class="scanBtn" onclick="showPage('scan')">Scan This Trade</button>
-    <div class="postBox">
-      <div style="display:flex;gap:10px"><div class="avatar" id="composerAvatar">J</div><textarea id="composerText" placeholder="Share a trade idea..."></textarea></div>
-      <div class="row"><button class="miniBtn" onclick="showToast('Add Photo - Coming soon')">Add Photo</button><button class="miniBtn" onclick="showToast('Add Poll - Coming in Step 5')">Add Poll</button><button class="postBtn" onclick="addPost()">Post</button></div>
-    </div>
-    <div id="feed"></div>
-    <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
-  </div>
-
-  <!-- CALENDAR - STEP 3 -->
-  <div id="page-calendar" class="page">
-    <div class="sectionTitle">Economic Calendar</div>
-    <p class="sub" id="calDate">Today - All times EAT (Nairobi)</p>
-    <div class="filterRow">
-      <button class="filterBtn active" id="f-all" onclick="setCalFilter('all')">All</button>
-      <button class="filterBtn" id="f-high" onclick="setCalFilter('high')">High Impact Only</button>
-      <button class="filterBtn" id="f-usd" onclick="setCalFilter('USD')">USD</button>
-      <button class="filterBtn" id="f-gold" onclick="setCalFilter('XAU')">Gold / XAU</button>
-    </div>
-    <div id="calList"></div>
-    <p class="sub" style="margin-top:14px">Rule: Only trade news where Actual beats BOTH Forecast and Previous. That is the NewsHawk edge.</p>
-  </div>
-
-  <!-- SCAN - STEP 3 -->
-  <div id="page-scan" class="page">
-    <div class="sectionTitle">Smart Scanner</div>
-    <p class="sub">Enter news numbers. Scanner tells you if it is a valid trade or skip.</p>
-    <div class="card">
-      <label>News Event</label>
-      <select id="scanEvent"><option>NFP - Non Farm Payrolls</option><option>CPI - Inflation</option><option>Interest Rate Decision</option><option>GDP</option><option>Retail Sales</option></select>
-      <label>Currency / Pair</label>
-      <select id="scanPair"><option>XAUUSD - Gold</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US30</option></select>
-      <div style="display:flex;gap:10px">
-        <div style="flex:1"><label>Actual</label><input id="scanActual" type="number" placeholder="e.g. 210" inputmode="decimal"></div>
-        <div style="flex:1"><label>Forecast</label><input id="scanForecast" type="number" placeholder="e.g. 180" inputmode="decimal"></div>
-        <div style="flex:1"><label>Previous</label><input id="scanPrev" type="number" placeholder="e.g. 170" inputmode="decimal"></div>
-      </div>
-      <button class="btnPrimary" onclick="runScanner()">Scan News</button>
-      <div class="resultBox" id="scanResult"></div>
-    </div>
-
-    <div class="sectionTitle" style="margin-top:22px">Risk Calculator</div>
-    <p class="sub">Enter your trade. Get lot size, risk and reward.</p>
-    <div class="card">
-      <label>Account Balance ($)</label><input id="calcBalance" type="number" value="1000" inputmode="decimal">
-      <label>Risk % (1% recommended)</label><input id="calcRiskPct" type="number" value="1" inputmode="decimal">
-      <label>Entry Price</label><input id="calcEntry" type="number" placeholder="e.g. 2640" inputmode="decimal">
-      <label>Stop Loss Price</label><input id="calcSL" type="number" placeholder="e.g. 2632" inputmode="decimal">
-      <label>Take Profit Price</label><input id="calcTP" type="number" placeholder="e.g. 2660" inputmode="decimal">
-      <label>Pair Type</label>
-      <select id="calcPairType"><option value="gold">Gold / XAUUSD - $100 per $1 per lot</option><option value="forex">Forex - $10 per pip per lot (approx)</option><option value="us30">US30 - $1 per point per lot</option></select>
-      <button class="btnPrimary" onclick="runCalculator()">Calculate</button>
-      <div class="resultBox" id="calcResult"></div>
-    </div>
-    <div style="height:20px"></div>
-  </div>
-
-  <div id="page-market" class="page"><div class="empty"><h3>Market</h3><p>Coming in Step 4<br>Live prices, TradingView feed</p></div></div>
-  <div id="page-profile" class="page"><div class="empty" id="profileBox"></div></div>
-</div>
-
-<div class="bottomNav" id="bottomNav" style="display:none">
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('calendar',this)">Calendar</button>
-  <button onclick="showPage('scan',this)">Scan</button>
-  <button onclick="showPage('market',this)">Market</button>
-  <button onclick="showPage('profile',this)">Profile</button>
-</div>
-
 <script>
 let mode='in';
-let currentUser={username:'johnte',handle:'@johnte',tick:'gold',email:''};
-let posts=[
- {id:1,username:'kelvin_fx',handle:'@kelvin_fx',avatar:'K',color:'#22C55E',tick:'blue',text:'Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long SL 2632.',likes:43,replies:[{username:'amara_trades',text:'Agree, watching 2640 break'}]},
- {id:2,username:'amara_trades',handle:'@amara_trades',avatar:'A',color:'#F59E0B',tick:'blue',text:'Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.',likes:21,replies:[]},
-];
-let calFilter='all';
-let calEvents=[
- {time:'10:00',cur:'USD',title:'NFP - Non Farm Payrolls',fc:'180K',prev:'170K',impact:'high',pair:'XAUUSD',note:'Biggest mover for Gold. Watch 2640 break.'},
- {time:'11:30',cur:'USD',title:'CPI - Inflation',fc:'3.1%',prev:'3.0%',impact:'high',pair:'XAUUSD',note:'If CPI beats forecast, USD up, Gold down.'},
- {time:'13:00',cur:'EUR',title:'ECB Interest Rate Decision',fc:'4.00%',prev:'4.00%',impact:'high',pair:'EURUSD',note:'Rate hike = EUR up.'},
- {time:'15:00',cur:'USD',title:'Retail Sales',fc:'0.4%',prev:'0.2%',impact:'med',pair:'USDJPY',note:'Strong retail = USD strength.'},
- {time:'16:30',cur:'GBP',title:'GDP - United Kingdom',fc:'0.2%',prev:'0.1%',impact:'med',pair:'GBPUSD',note:'GDP beat = GBP up.'},
- {time:'18:00',cur:'USD',title:'Crude Oil Inventories',fc:'-1.2M',prev:'-0.8M',impact:'low',pair:'US30',note:'Low impact for Gold, watch Oil pairs.'},
-];
-function switchTab(m){mode=m;document.getElementById('tabIn').classList.toggle('active',m==='in');document.getElementById('tabUp').classList.toggle('active',m==='up');document.getElementById('signupFields').style.display=m==='up'?'block':'none';document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
+function switchTab(m){
+  mode=m;
+  document.getElementById('tabIn').classList.toggle('active',m==='in');
+  document.getElementById('tabUp').classList.toggle('active',m==='up');
+  document.getElementById('signupFields').style.display=m==='up'?'block':'none';
+  document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';
+}
 function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.textContent=t;}
 function forgotPass(){showMsg('Reset link sent to your private email (demo)');}
 function doAuth(){
-  let loginVal=document.getElementById('email').value.trim();
+  let loginVal=document.getElementById('loginVal').value.trim();
   let pass=document.getElementById('password').value.trim();
   if(!loginVal||!pass){showMsg('Please fill all fields');return;}
   if(pass.length<4){showMsg('Password too short');return;}
@@ -202,50 +72,25 @@ function doAuth(){
     username=document.getElementById('username').value.trim().toLowerCase().replace(/\s/g,'_').replace('@','');
     email=document.getElementById('signupEmail').value.trim();
     if(!username){showMsg('Please choose a username');return;}
-    if(!email||!email.includes('@')){showMsg('Please enter a valid private email');return;}
     if(username.length<3){showMsg('Username must be 3+ letters');return;}
+    if(!email||!email.includes('@')){showMsg('Please enter a valid private email');return;}
   } else {
     if(loginVal.includes('@')){ email=loginVal; username=loginVal.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'_'); }
     else { username=loginVal.toLowerCase().replace('@',''); email=''; }
   }
-  currentUser={username:username,handle:'@'+username,tick:'gold',email:email};
-  localStorage.setItem('nh_user',JSON.stringify(currentUser));
+  // Save: username is public, email is private and never displayed
+  let user={username:username,handle:'@'+username,tick:'gold',email:email};
+  localStorage.setItem('nh_user',JSON.stringify(user));
   if(email) localStorage.setItem('nh_user_email_private',email);
-  enterApp();
+  showMsg('Signed in as @'+username);
+  setTimeout(()=>{ alert('Part 1 Done. Next: Part 2 - Home'); },600);
 }
-function enterApp(){
-  document.getElementById('splash').style.display='none';
-  document.getElementById('auth').style.display='none';
-  document.getElementById('app').style.display='block';
-  document.getElementById('bottomNav').style.display='flex';
-  document.getElementById('myAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
-  document.getElementById('composerAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
-  renderFeed(); renderProfile(); renderCalendar();
-  let d=new Date(); document.getElementById('calDate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' - All times EAT (Nairobi)';
-}
-function showPage(p,btn){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active'); else { let idx={home:0,calendar:1,scan:2,market:3,profile:4}[p]; document.querySelectorAll('.bottomNav button')[idx].classList.add('active'); }
-  window.scrollTo(0,0);
-  if(p==='profile') renderProfile();
-  if(p==='calendar') renderCalendar();
-}
-function flowerSVG(color,check){ return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+check+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg>'; }
-function tickHTML(tick){
-  if(tick==='gold') return flowerSVG('#FACC15','#000')+'<span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle;background:#FACC1522;color:#FACC15;border:1px solid #FACC15">GOLD</span>';
-  if(tick==='blue') return flowerSVG('#1D9BF0','#fff');
-  return '';
-}
-function renderFeed(){
-  let f=document.getElementById('feed'); f.innerHTML='';
-  posts.forEach(p=>{
-    let div=document.createElement('div'); div.className='post';
-    div.innerHTML='<div class="postHeader" onclick="showToast(\''+p.username+' profile - Coming in Step 5\')"><div class="postAvatar" style="background:'+p.color+'">'+p.avatar+'</div><div><div><b>'+p.username+'</b>'+tickHTML(p.tick)+' <span style="color:#94A3B8;font-size:13px">'+p.handle+'</span></div></div></div><div class="postText">'+p.text+'</div><div class="postActions"><span onclick="likePost('+p.id+',this)">Like '+p.likes+'</span><span onclick="toggleReply('+p.id+')">Reply '+p.replies.length+'</span><span onclick="showToast(\'Shared\')">Share</span></div><div class="replyBox" id="reply-'+p.id+'"><div id="replies-'+p.id+'">'+p.replies.map(r=>'<div class="replyItem"><b>@'+r.username+'</b> '+r.text+'</div>').join('')+'</div><input class="replyInput" id="replyIn-'+p.id+'" placeholder="Reply..."><button class="postBtn" style="margin-top:8px;width:100%" onclick="sendReply('+p.id+')">Send Reply</button><div style="text-align:right;color:#94A3B8;font-size:12px;margin-top:8px;cursor:pointer" onclick="toggleReply('+p.id+')">Close replies</div></div>';
-    f.appendChild(div);
-  });
-}
-function likePost(id,el){ let p=posts.find(x=>x.id===id); p.likes++; el.textContent='Like '+p.likes; }
-function toggleReply(id){ let b=document.getElementById('reply-'+id); b.classList.toggle('open'); }
-function sendReply(id){ let inp=document.getElementById('replyIn-'+id); let t=inp.value.trim(); if(!t) return; let p=posts.find(x=>x.id===id); p.replies.push({username:currentUser.username,text:t}); renderFeed(); document.getElementById('reply-'+id).classList.add('open');
+window.onload=function(){
+  setTimeout(()=>{
+    document.getElementById('splash').style.display='none';
+    document.getElementById('auth').style.display='block';
+  },1500);
+};
+</script>
+</body>
+</html>
