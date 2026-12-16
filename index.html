@@ -29,7 +29,7 @@ input:focus{border-color:#A855F7}
 #app{display:none;max-width:520px;margin:0 auto;padding:0 14px 90px}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;position:sticky;top:0;background:#0B0E17;z-index:10}
 .topbar h1{font-size:22px} .topbar h1 span{color:#A855F7}
-.iconBtn{width:38px;height:38px;border-radius:50%;background:#131827;border:1px solid #232B3D;font-size:16px}
+.iconBtn{height:38px;padding:0 12px;border-radius:20px;background:#131827;border:1px solid #232B3D;font-size:13px;font-weight:600}
 .avatar{width:38px;height:38px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
 .scanBtn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;font-size:15px}
 .postBox{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
@@ -48,7 +48,7 @@ input:focus{border-color:#A855F7}
 .replyItem{background:#131827;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
 .flower{width:18px;height:18px;display:inline-block;vertical-align:middle;margin-left:4px}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:flex;z-index:20}
-.bottomNav button{flex:1;padding:12px 0 14px;font-size:12px;color:#94A3B8}
+.bottomNav button{flex:1;padding:14px 0 16px;font-size:13px;color:#94A3B8;font-weight:600}
 .bottomNav button.active{color:#fff;font-weight:700}
 .bottomNav button.active::after{content:'';display:block;width:30px;height:3px;background:#A855F7;border-radius:10px;margin:4px auto 0}
 .page{display:none} .page.active{display:block}
@@ -56,36 +56,34 @@ input:focus{border-color:#A855F7}
 </style>
 </head>
 <body>
-<div id="splash"><h1>News<span>Hawk</span></h1><p>Trade Smarter - News, Signals & Community</p><div class="loader"></div></div>
+<div id="splash"><h1>News<span>Hawk</span></h1><p>Trade Smarter - News, Signals and Community</p><div class="loader"></div></div>
 
 <div id="auth">
   <div class="hero"><h2>Trade smarter with news,<br>signals and community</h2><p>Calendar - Smart Scanner - Calculators - Verified Traders</p></div>
   <div class="card">
     <h3>Welcome back</h3><p style="color:#94A3B8;font-size:13px;margin-top:4px">Sign in to join 12,400+ traders</p>
     <div class="tabs" style="margin-top:14px"><button class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button><button class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button></div>
-    <!-- SIGN IN: Email OR Username - private, never shown -->
     <label>Email or Username</label><input id="email" placeholder="john@gmail.com or johnte">
-    <!-- SIGN UP ONLY: Username + Email (both private except Username is public) -->
     <div id="signupFields" style="display:none">
       <label>Username - This is what everyone sees</label><input id="username" placeholder="e.g. johnte" autocomplete="username">
       <p style="color:#94A3B8;font-size:11px;margin-top:6px">Username will be shown as @johnte. Your email stays private.</p>
       <label>Email - Private, only for sign in</label><input id="signupEmail" placeholder="john@gmail.com" autocomplete="email">
-      <p style="color:#94A3B8;font-size:11px;margin-top:6px">🔒 Email is private. No one can see it, not even in your profile.</p>
+      <p style="color:#94A3B8;font-size:11px;margin-top:6px">Email is private. No one can see it, not even in your profile.</p>
     </div>
     <label>Password</label><input id="password" type="password" placeholder="Password">
     <div id="msg"></div>
-    <button class="btnPrimary" onclick="doAuth()" id="authBtn">Sign In →</button>
+    <button class="btnPrimary" onclick="doAuth()" id="authBtn">Sign In</button>
     <p class="mut"><a href="#" onclick="forgotPass();return false;">Forgot?</a></p>
   </div>
-  <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals & Community<br>© 2027 NewsHawk. All rights reserved.</p></div>
+  <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
 </div>
 
 <div id="app">
   <div class="topbar">
     <h1>News <span>Hawk</span> <span style="font-size:11px;background:#A855F7;padding:3px 7px;border-radius:20px;vertical-align:middle">+400</span></h1>
     <div style="display:flex;gap:8px;align-items:center">
-      <button class="iconBtn" onclick="showToast('Search - Coming in Step 4')">🔍</button>
-      <button class="iconBtn" onclick="showToast('Notifications - Coming in Step 4')">🔔</button>
+      <button class="iconBtn" onclick="showToast('Search - Coming in Step 4')">Search</button>
+      <button class="iconBtn" onclick="showToast('Notifications - Coming in Step 4')">Alerts</button>
       <div class="avatar" id="myAvatar" onclick="showPage('profile')">J</div>
     </div>
   </div>
@@ -93,35 +91,33 @@ input:focus{border-color:#A855F7}
     <button class="scanBtn" onclick="showToast('Scanner - Coming in Step 3')">Scan This Trade</button>
     <div class="postBox">
       <div style="display:flex;gap:10px"><div class="avatar" id="composerAvatar">J</div><textarea id="composerText" placeholder="Share a trade idea..."></textarea></div>
-      <div class="row"><button class="miniBtn" onclick="showToast('Add Photo - Coming soon')">🖼️ Add Photo</button><button class="miniBtn" onclick="showToast('Add Poll - 24hrs only, coming in Step 5')">📊 Add Poll</button><button class="postBtn" onclick="addPost()">Post</button></div>
+      <div class="row"><button class="miniBtn" onclick="showToast('Add Photo - Coming soon')">Add Photo</button><button class="miniBtn" onclick="showToast('Add Poll - Coming in Step 5')">Add Poll</button><button class="postBtn" onclick="addPost()">Post</button></div>
     </div>
     <div id="feed"></div>
-    <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals & Community<br>© 2027 NewsHawk. All rights reserved.</p></div>
+    <div class="footer"><b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</p></div>
   </div>
-  <div id="page-calendar" class="page"><div class="empty"><h3>📅 Calendar</h3><p>Coming in Step 3<br>News events, NFP, CPI</p></div></div>
-  <div id="page-scan" class="page"><div class="empty"><h3>🔍 Scan</h3><p>Coming in Step 3<br>Smart Scanner + Calculator</p></div></div>
-  <div id="page-market" class="page"><div class="empty"><h3>📈 Market</h3><p>Coming in Step 4<br>Live prices, TradingView feed</p></div></div>
+  <div id="page-calendar" class="page"><div class="empty"><h3>Calendar</h3><p>Coming in Step 3<br>News events, NFP, CPI</p></div></div>
+  <div id="page-scan" class="page"><div class="empty"><h3>Scan</h3><p>Coming in Step 3<br>Smart Scanner + Calculator</p></div></div>
+  <div id="page-market" class="page"><div class="empty"><h3>Market</h3><p>Coming in Step 4<br>Live prices, TradingView feed</p></div></div>
   <div id="page-profile" class="page"><div class="empty" id="profileBox"></div></div>
 </div>
 
 <div class="bottomNav" id="bottomNav" style="display:none">
-  <button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
-  <button onclick="showPage('calendar',this)">📅<br>Calendar</button>
-  <button onclick="showPage('scan',this)">🔍<br>Scan</button>
-  <button onclick="showPage('market',this)">📈<br>Market</button>
-  <button onclick="showPage('profile',this)">👤<br>Profile</button>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('calendar',this)">Calendar</button>
+  <button onclick="showPage('scan',this)">Scan</button>
+  <button onclick="showPage('market',this)">Market</button>
+  <button onclick="showPage('profile',this)">Profile</button>
 </div>
 
 <script>
 let mode='in';
-// USER OBJECT: {username, handle, email (private, never rendered), tick}
-// Email is stored but NEVER used in renderFeed / renderProfile
 let currentUser={username:'johnte',handle:'@johnte',tick:'gold',email:''};
 let posts=[
  {id:1,username:'kelvin_fx',handle:'@kelvin_fx',avatar:'K',color:'#22C55E',tick:'blue',text:'Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long SL 2632.',likes:43,replies:[{username:'amara_trades',text:'Agree, watching 2640 break'}]},
  {id:2,username:'amara_trades',handle:'@amara_trades',avatar:'A',color:'#F59E0B',tick:'blue',text:'Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.',likes:21,replies:[]},
 ];
-function switchTab(m){mode=m;document.getElementById('tabIn').classList.toggle('active',m==='in');document.getElementById('tabUp').classList.toggle('active',m==='up');document.getElementById('signupFields').style.display=m==='up'?'block':'none';document.getElementById('authBtn').textContent=m==='in'?'Sign In →':'Create Account →';}
+function switchTab(m){mode=m;document.getElementById('tabIn').classList.toggle('active',m==='in');document.getElementById('tabUp').classList.toggle('active',m==='up');document.getElementById('signupFields').style.display=m==='up'?'block':'none';document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
 function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.textContent=t;}
 function forgotPass(){showMsg('Reset link sent to your private email (demo)');}
 function doAuth(){
@@ -137,14 +133,11 @@ function doAuth(){
     if(!email||!email.includes('@')){showMsg('Please enter a valid private email');return;}
     if(username.length<3){showMsg('Username must be 3+ letters');return;}
   } else {
-    // Sign In: if contains @, it's email -> derive username from email for demo, real app would lookup username from DB
     if(loginVal.includes('@')){ email=loginVal; username=loginVal.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'_'); }
     else { username=loginVal.toLowerCase().replace('@',''); email=''; }
   }
-  // Save: email stored but NEVER displayed
   currentUser={username:username,handle:'@'+username,tick:'gold',email:email};
   localStorage.setItem('nh_user',JSON.stringify(currentUser));
-  // Also save private email separately, never rendered
   if(email) localStorage.setItem('nh_user_email_private',email);
   enterApp();
 }
@@ -175,18 +168,16 @@ function renderFeed(){
   let f=document.getElementById('feed'); f.innerHTML='';
   posts.forEach(p=>{
     let div=document.createElement('div'); div.className='post';
-    // Shows ONLY username/handle, never email
-    div.innerHTML='<div class="postHeader" onclick="showToast(\''+p.username+' profile - Coming in Step 5\')"><div class="postAvatar" style="background:'+p.color+'">'+p.avatar+'</div><div><div><b>'+p.username+'</b>'+tickHTML(p.tick)+' <span style="color:#94A3B8;font-size:13px">'+p.handle+'</span></div></div></div><div class="postText">'+p.text+'</div><div class="postActions"><span onclick="likePost('+p.id+',this)">❤️ '+p.likes+'</span><span onclick="toggleReply('+p.id+')">💬 '+p.replies.length+' Reply</span><span onclick="showToast(\'Shared\')">↗ Share</span></div><div class="replyBox" id="reply-'+p.id+'"><div id="replies-'+p.id+'">'+p.replies.map(r=>'<div class="replyItem"><b>@'+r.username+'</b> '+r.text+'</div>').join('')+'</div><input class="replyInput" id="replyIn-'+p.id+'" placeholder="Reply..."><button class="postBtn" style="margin-top:8px;width:100%" onclick="sendReply('+p.id+')">Send Reply</button><div style="text-align:right;color:#94A3B8;font-size:12px;margin-top:8px;cursor:pointer" onclick="toggleReply('+p.id+')">Close replies</div></div>';
+    div.innerHTML='<div class="postHeader" onclick="showToast(\''+p.username+' profile - Coming in Step 5\')"><div class="postAvatar" style="background:'+p.color+'">'+p.avatar+'</div><div><div><b>'+p.username+'</b>'+tickHTML(p.tick)+' <span style="color:#94A3B8;font-size:13px">'+p.handle+'</span></div></div></div><div class="postText">'+p.text+'</div><div class="postActions"><span onclick="likePost('+p.id+',this)">Like '+p.likes+'</span><span onclick="toggleReply('+p.id+')">Reply '+p.replies.length+'</span><span onclick="showToast(\'Shared\')">Share</span></div><div class="replyBox" id="reply-'+p.id+'"><div id="replies-'+p.id+'">'+p.replies.map(r=>'<div class="replyItem"><b>@'+r.username+'</b> '+r.text+'</div>').join('')+'</div><input class="replyInput" id="replyIn-'+p.id+'" placeholder="Reply..."><button class="postBtn" style="margin-top:8px;width:100%" onclick="sendReply('+p.id+')">Send Reply</button><div style="text-align:right;color:#94A3B8;font-size:12px;margin-top:8px;cursor:pointer" onclick="toggleReply('+p.id+')">Close replies</div></div>';
     f.appendChild(div);
   });
 }
-function likePost(id,el){ let p=posts.find(x=>x.id===id); p.likes++; el.textContent='❤️ '+p.likes; }
+function likePost(id,el){ let p=posts.find(x=>x.id===id); p.likes++; el.textContent='Like '+p.likes; }
 function toggleReply(id){ let b=document.getElementById('reply-'+id); b.classList.toggle('open'); }
 function sendReply(id){ let inp=document.getElementById('replyIn-'+id); let t=inp.value.trim(); if(!t) return; let p=posts.find(x=>x.id===id); p.replies.push({username:currentUser.username,text:t}); renderFeed(); document.getElementById('reply-'+id).classList.add('open'); }
-function addPost(){ let t=document.getElementById('composerText').value.trim(); if(!t) return showToast('Type a trade idea first'); posts.unshift({id:Date.now(),username:currentUser.username,handle:currentUser.handle,avatar:currentUser.username.charAt(0).toUpperCase(),color:'#A855F7',tick:'gold',text:t,likes:0,replies:[]}); document.getElementById('composerText').value=''; renderFeed(); showToast('Posted ✓'); }
+function addPost(){ let t=document.getElementById('composerText').value.trim(); if(!t) return showToast('Type a trade idea first'); posts.unshift({id:Date.now(),username:currentUser.username,handle:currentUser.handle,avatar:currentUser.username.charAt(0).toUpperCase(),color:'#A855F7',tick:'gold',text:t,likes:0,replies:[]}); document.getElementById('composerText').value=''; renderFeed(); showToast('Posted'); }
 function renderProfile(){
-  // Profile shows ONLY username, never email
-  document.getElementById('profileBox').innerHTML='<div style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:0 auto">'+currentUser.username.charAt(0).toUpperCase()+'</div><h2 style="margin-top:12px">'+currentUser.username+' '+tickHTML('gold')+'</h2><p style="color:#94A3B8">'+currentUser.handle+'</p><p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified - Elite Trader</p><p style="margin-top:10px">Gold trader | Sharing real signals | Risk first</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+posts.filter(p=>p.username===currentUser.username).length+'</b><div style="color:#94A3B8;font-size:12px">Posts</div></div><div><b>124</b><div style="color:#94A3B8;font-size:12px">Followers</div></div><div><b>86</b><div style="color:#94A3B8;font-size:12px">Following</div></div></div><p style="color:#94A3B8;font-size:11px;margin-top:14px">🔒 Email is private - not shown to anyone</p><button class="scanBtn" style="margin-top:14px" onclick="localStorage.removeItem(\'nh_user\');location.reload()">Log Out</button>';
+  document.getElementById('profileBox').innerHTML='<div style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:0 auto">'+currentUser.username.charAt(0).toUpperCase()+'</div><h2 style="margin-top:12px">'+currentUser.username+' '+tickHTML('gold')+'</h2><p style="color:#94A3B8">'+currentUser.handle+'</p><p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified - Elite Trader</p><p style="margin-top:10px">Gold trader | Sharing real signals | Risk first</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+posts.filter(p=>p.username===currentUser.username).length+'</b><div style="color:#94A3B8;font-size:12px">Posts</div></div><div><b>124</b><div style="color:#94A3B8;font-size:12px">Followers</div></div><div><b>86</b><div style="color:#94A3B8;font-size:12px">Following</div></div></div><p style="color:#94A3B8;font-size:11px;margin-top:14px">Email is private - not shown to anyone</p><button class="scanBtn" style="margin-top:14px" onclick="localStorage.removeItem(\'nh_user\');location.reload()">Log Out</button>';
 }
 function showToast(msg){ let old=document.getElementById('toastEl'); if(old) old.remove(); let d=document.createElement('div'); d.id='toastEl'; d.textContent=msg; d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-size:14px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90%;text-align:center'; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
 window.onload=function(){
