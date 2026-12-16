@@ -218,4 +218,72 @@ loginOk=function(email,name){
   setTimeout(applyGoldTicks,200);
 };
 setTimeout(applyGoldTicks,800);
+</script><style>
+/* X-STYLE GOLD TICK - Like X Verified Organizations */
+.goldTick{width:20px;height:20px;min-width:20px;border-radius:50%;background:#FFD700;display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-left:6px;border:1px solid #E6B800;box-shadow:none}.goldTick svg{width:13px;height:13px;stroke:#000;fill:none;stroke-width:3.2}.goldTick.big{width:24px;height:24px;min-width:24px}.goldTick.big svg{width:15px;height:15px}
+/* FIX REPLY - Must be at bottom, full width, below likes */
+.post{flex-direction:column !important}.post>div:last-child{width:100%}.act{width:100%;margin-top:10px;padding-top:10px;border-top:1px solid #232B3D}.replyBox{display:none;width:100%;margin-top:12px;padding:12px;background:#0B0E17;border:1px solid #232B3D;border-radius:14px;clear:both}.replyBox.show{display:block}.reply{width:100%;margin-left:0 !important;padding:12px 0;border-top:1px solid #232B3D;display:flex;gap:10px}.reply .rText{flex:1}.replyActions{display:flex;gap:14px;margin-top:6px;color:#94A3B8;font-size:12px}.replyActions span{cursor:pointer;display:flex;align-items:center;gap:4px}.replyActions svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}.replyActions span.liked{color:#F43F5E}.replyActions span.liked svg{fill:#F43F5E;stroke:#F43F5E}
+</style>
+<script>
+// FIX REPLY POSITION + REACT ON REPLY + X GOLD TICK
+function fixReplyLayout(){
+  var posts=document.querySelectorAll('#p-forums .post');
+  posts.forEach(function(p){
+    var act=p.querySelector('.act');
+    var box=p.querySelector('.replyBox');
+    if(act&&box){
+      // Move reply box to very bottom of post, after actions
+      p.appendChild(box);
+      box.classList.remove('show');
+    }
+    // Fix any reply that is floating
+    var replies=p.querySelectorAll('.reply');
+    replies.forEach(function(r){
+      if(!r.querySelector('.replyActions')){
+        var actions=document.createElement('div');
+        actions.className='replyActions';
+        actions.innerHTML='<span onclick="likeReply(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>0</b></span><span onclick="toast(\'Reply thread\')">Reply</span>';
+        r.appendChild(actions);
+      }
+    });
+  });
+}
+function likeReply(el){
+  var b=el.querySelector('b'); var n=parseInt(b.textContent)||0;
+  if(el.classList.contains('liked')){ el.classList.remove('liked'); n--; } else { el.classList.add('liked'); n++; }
+  b.textContent=n;
+  try{ var k='replyLikes'; var s=JSON.parse(localStorage.getItem('nh_replyLikes')||'{}'); s[el.parentNode.parentNode.textContent]=n; localStorage.setItem('nh_replyLikes',JSON.stringify(s)); }catch(e){}
+}
+// Override toggleReply to use show class and be at bottom
+var oldToggleReply=toggleReply;
+toggleReply=function(el){
+  var post=el.closest('.post'); var box=post.querySelector('.replyBox');
+  if(box){ box.classList.toggle('show'); if(box.classList.contains('show')){ box.scrollIntoView({behavior:'smooth',block:'nearest'}); } }
+};
+// Override sendReply to create proper bottom reply with reactions
+var oldSendReply=sendReply;
+sendReply=function(key){
+  var inp=document.getElementById('replyIn_'+key); if(!inp) return oldSendReply(key);
+  var txt=inp.value.trim(); if(!txt) return toast('Type a reply first');
+  // Use original logic to save, but fix display
+  oldSendReply(key);
+  // After original adds reply, fix its layout
+  setTimeout(function(){
+    var list=document.getElementById('replyList_'+key);
+    if(!list) return;
+    var last=list.lastChild;
+    if(last && !last.querySelector('.replyActions')){
+      // Rebuild last reply with proper structure
+      var user=curName||'You';
+      last.innerHTML='<div class="av2" style="width:32px;height:32px;font-size:13px">'+user.charAt(0).toUpperCase()+'</div><div class="rText"><b>@'+user+'</b><p style="margin-top:4px">'+txt+'</p><div class="replyActions"><span onclick="likeReply(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>0</b></span><span onclick="toggleReply(this)">Reply</span><span onclick="toast(\'Shared\')">Share</span></div></div>';
+      last.classList.add('reply');
+    }
+    fixReplyLayout();
+  },100);
+};
+// X-style gold tick - black check on gold, like X
+function goldSVGProX(){ return '<span class="goldTick" title="Verified Organization"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>'; }
+goldSVG=function(){ return goldSVGProX(); };
+setTimeout(function(){ fixReplyLayout(); applyGoldTicks(); },800);
+setInterval(fixReplyLayout,2000);
 </script></body></html>
