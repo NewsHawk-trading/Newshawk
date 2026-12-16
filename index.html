@@ -1,819 +1,124 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NewsHawk</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}body{background:#0B0E17;color:#fff;padding-bottom:82px}.top{position:sticky;top:0;z-index:30;background:#0F1320;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #232B3D}.logo{font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px}.logo i{color:#A855F7;font-style:normal}.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#EC4899);display:flex;align-items:center;justify-content:center;font-weight:800}.iconBtn{width:36px;height:36px;border-radius:50%;background:#1A2030;border:1px solid #232B3D;display:flex;align-items:center;justify-content:center;cursor:pointer}.iconBtn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}.wrap{max-width:480px;margin:0 auto;padding:14px}.page{display:none}.page.active{display:block}.card{background:#141824;border:1px solid #232B3D;border-radius:18px;padding:16px;margin-bottom:12px}.mut{color:#94A3B8;font-size:13px;line-height:1.5}input{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:12px;border-radius:12px;font-size:15px;margin-top:6px}label{font-size:12px;color:#94A3B8;display:block;margin-top:14px;font-weight:600}.btn{width:100%;background:#7C3AED;color:#fff;border:0;padding:13px;border-radius:13px;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}.btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}.btn2{background:#1A2030;border:1px solid #232B3D}.tabs{display:flex;background:#1A2030;padding:4px;border-radius:12px;margin-top:12px}.tabs button{flex:1;padding:10px;border-radius:9px;background:transparent;color:#94A3B8;font-weight:700;border:0;cursor:pointer}.tabs button.on{background:#7C3AED;color:#fff}.hero{background:linear-gradient(135deg,#7C3AED,#0EA5E9);border-radius:20px;padding:18px}.hero b{font-size:21px}.post{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #232B3D}.av2{width:40px;height:40px;border-radius:50%;background:#2A3350;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}.news{padding:12px 0;border-bottom:1px solid #232B3D;cursor:pointer}.pill{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700}.up{background:rgba(34,197,94,.15);color:#4ADE80}.down{background:rgba(239,68,68,.15);color:#F87171}.scanRing{width:80px;height:80px;border:5px solid #232B3D;border-top:5px solid #A855F7;border-radius:50%;margin:12px auto;animation:sp .8s linear infinite;display:none}@keyframes sp{to{transform:rotate(360deg)}}.bar{height:8px;background:#1E2536;border-radius:10px;overflow:hidden;margin-top:10px;display:none}.fill{height:100%;width:0%;background:#A855F7;transition:width .3s}.buy{background:#2563EB;border-radius:16px;padding:16px;text-align:center;display:none;margin-top:12px}.sell{background:#DC2626;border-radius:16px;padding:16px;text-align:center;display:none;margin-top:12px}.big{font-size:50px;font-weight:900}.result{background:#0B0E17;border:1px solid #22C55E;border-radius:12px;padding:12px;margin-top:12px;display:none;font-size:14px;line-height:1.7}.mrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #232B3D}.nav{position:fixed;bottom:0;left:0;right:0;background:#0F1320;border-top:1px solid #232B3D;display:none;justify-content:space-around;padding:10px 6px;z-index:40}.nav.show{display:flex}.nav button{background:none;border:0;color:#94A3B8;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.on{color:#fff}.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:20px;font-weight:700;font-size:13px;display:none;z-index:100}.menu{position:absolute;top:56px;right:14px;background:#141824;border:1px solid #232B3D;border-radius:14px;padding:8px;width:190px;display:none;z-index:50}.menu button{width:100%;background:transparent;color:#fff;padding:11px;text-align:left;border:0;display:flex;align-items:center;gap:8px}.menu svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}.badge{background:#7C3AED;color:#fff;font-size:10px;padding:3px 7px;border-radius:10px;font-weight:800}.act{display:flex;gap:16px;margin-top:8px;color:#94A3B8;font-size:13px;font-weight:600}.act span{cursor:pointer;display:flex;align-items:center;gap:5px}.act svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}.goldTick{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FFA500);vertical-align:middle;margin-left:5px}.goldTick svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.5}.newsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.newsBox{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:12px;cursor:pointer}.newsBox.sel{border:2px solid #7C3AED;background:#1A1033}.profTop{display:flex;gap:16px;align-items:flex-start}.profAvatar{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#0EA5E9);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;flex-shrink:0;border:3px solid #FFD700}.stats{display:flex;gap:18px;margin-top:8px}.stat{text-align:center}.stat b{font-size:17px;display:block}.stat span{font-size:11px;color:#94A3B8}.editBtn{width:100%;background:#fff;color:#111;border:0;padding:11px;border-radius:12px;font-weight:800;margin-top:14px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:200}.modal.show{display:flex}.modalBox{background:#141824;border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:480px}#topIcons{display:none}#topIcons.showIcons{display:flex;gap:8px;align-items:center}</style></head><body>
-<div id="toast"></div>
-<div class="top"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>News<i>Hawk</i> <span style="font-size:10px;background:#7C3AED;padding:3px 7px;border-radius:10px">v400</span></div><div id="topIcons"><div class="iconBtn" onclick="toast('Search soon')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div><div class="iconBtn" onclick="toast('No new alerts')"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div><div class="av" id="topAvatar" onclick="toggleMenu()">N</div></div><div class="menu" id="menuBox"><button onclick="go('forums')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><button onclick="go('calendar')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendar</button><button onclick="go('scan')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>Scanner</button><button onclick="go('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Profile</button><button onclick="doLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log Out</button></div></div>
-<div class="wrap">
-<div id="p-auth" class="page active"><div class="hero"><b>Trade smarter with news, signals and community</b><p style="font-size:13px;opacity:.9;margin-top:8px">Calendar - Smart Scanner - Calculators - Verified Traders</p></div><div class="card"><h3>Welcome back</h3><p class="mut">Sign in to join 12,400+ traders</p><div class="tabs"><button id="tIn" class="on" onclick="authTab('in')">Sign In</button><button id="tUp" onclick="authTab('up')">Sign Up</button><button onclick="authTab('forgot')">Forgot?</button></div><div id="formIn"><label>Email or Username</label><input id="siEmail" placeholder="john@gmail.com"><label>Password</label><input id="siPass" type="password" placeholder="Password"><button class="btn" onclick="doSignIn()">Sign In <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button><p id="loginMsg" class="mut" style="text-align:center;margin-top:8px"></p></div><div id="formUp" style="display:none"><label>Username</label><input id="suName" placeholder="john_fx"><label>Email</label><input id="suEmail" placeholder="john@gmail.com"><label>Password</label><input id="suPass" type="password" placeholder="Min 6"><label>Confirm</label><input id="suPass2" type="password" placeholder="Repeat"><button class="btn" onclick="doSignUp()">Create Account</button><p id="signUpMsg" class="mut" style="text-align:center;margin-top:8px"></p></div><div id="formForgot" style="display:none"><label>Email or Username</label><input id="fpEmail" placeholder="Your email"><label>New Password</label><input id="fpPass" type="password" placeholder="New - min 6"><button class="btn" onclick="doForgot()">Reset Password</button><p id="forgotMsg" class="mut" style="text-align:center;margin-top:8px"></p></div><p class="mut" style="text-align:center;margin-top:14px">Admin? <span style="color:#A855F7;font-weight:700;cursor:pointer" onclick="showAdmin()">Enter Admin</span></p></div><div id="adminBox" class="card" style="display:none"><h3>Admin Panel</h3><label>Admin Code</label><input id="adminCode" type="password" placeholder="admin123"><button class="btn" onclick="doAdmin()">Enter Admin</button><p id="adminMsg" class="mut"></p></div></div>
-<div id="p-forums" class="page"><div class="card"><div style="display:flex;gap:10px"><div class="av" id="feedAvatar">N</div><input id="postInput" placeholder="Share a trade idea..."></div><button class="btn btn2" onclick="addPost()"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Post</button></div><div class="card"><div class="post"><div class="av2">K</div><div><b>Kelvin Fx <span class="badge">VERIFIED</span></b><span class="mut"> - @kelvin_fx</span><p style="margin-top:6px;line-height:1.5">Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long, SL 2632.</p><div class="act"><span onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>42</span><span><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>18</span></div></div></div><div class="post"><div class="av2">A</div><div><b>Amara Trades</b><span class="mut"> - @amara_trades</span><p style="margin-top:6px;line-height:1.5">Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.</p><div class="act"><span onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>96</span></div></div></div><div id="newPosts"></div></div></div>
-<div id="p-calendar" class="page"><div class="card"><h3>Economic Calendar - All News</h3><p class="mut">12 events - Tap any to scan, or Scan All</p><button class="btn" onclick="scanAllNews()">Scan All News</button><div id="allNewsList" style="margin-top:12px"></div><div id="scanAllOut"></div></div></div>
-<div id="p-scan" class="page"><div class="card" id="scanTopCard"><h3>Choose News To Scan</h3><p class="mut">Tap a box - it fills Actual / Forecast / Previous</p><div style="display:flex;gap:8px;margin-top:10px" id="scanFilters"><button class="btn btn2 on" style="margin:0" onclick="filterScan('All',this)">All</button><button class="btn btn2" style="margin:0" onclick="filterScan('USD',this)">USD</button><button class="btn btn2" style="margin:0" onclick="filterScan('EUR',this)">EUR</button><button class="btn btn2" style="margin:0" onclick="filterScan('GBP',this)">GBP</button></div><div class="newsGrid" id="scanGrid"></div><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span style="width:9px;height:9px;border-radius:50%;background:#22C55E;display:inline-block"></span><span id="liveText" class="mut">Live values - Tap Refresh for latest</span><button class="btn btn2" style="width:auto;margin:0;padding:8px 14px" onclick="fetchRealNews()">Refresh Live</button></div></div><div class="card" style="text-align:center"><h3>News Scanner</h3><p class="mut" id="scanNewsName">NFP - USD</p><label style="text-align:left">Actual</label><input id="actual" type="number" placeholder="210"><label style="text-align:left">Forecast</label><input id="forecast" type="number" placeholder="190"><label style="text-align:left">Previous</label><input id="previous" type="number" placeholder="195"><button class="btn" id="scanBtn" onclick="startScan()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>START SCAN - 10 SEC</button><div class="scanRing" id="scanRing"></div><p class="mut" id="scanStatus"></p><div class="bar" id="scanBar"><div class="fill" id="scanFill"></div></div><div id="buyBox" class="buy"><div class="big"><svg viewBox="0 0 24 24" style="width:56px;height:56px;stroke:#fff;fill:none;stroke-width:2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></div><div style="font-size:24px;font-weight:900">BUY</div><p id="buyText" style="font-size:13px"></p></div><div id="sellBox" class="sell"><div class="big"><svg viewBox="0 0 24 24" style="width:56px;height:56px;stroke:#fff;fill:none;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div><div style="font-size:24px;font-weight:900">SELL</div><p id="sellText" style="font-size:13px"></p></div><div id="neutralBox" class="card" style="display:none;margin-top:12px"><b>WAIT / NO TRADE</b><p id="neutralText" class="mut"></p></div></div><div class="card"><h3>Calculators</h3><div class="tabs"><button id="c1" class="on" onclick="calcTab(1)">Pips + RR</button><button id="c2" onclick="calcTab(2)">Lot Size</button><button id="c3" onclick="calcTab(3)">Profit</button></div><div id="calc1"><label>Entry</label><input id="entry" type="number" placeholder="1.0850"><label>SL</label><input id="sl" type="number" placeholder="1.0830"><label>TP</label><input id="tp" type="number" placeholder="1.0890"><button class="btn" onclick="calcPips()">Calculate</button><div id="calcOut1" class="result"></div></div><div id="calc2" style="display:none"><label>Balance ($)</label><input id="bal" type="number" placeholder="1000"><label>Risk %</label><input id="riskPct" type="number" placeholder="2"><label>SL Pips</label><input id="slPips" type="number" placeholder="20"><label>Pip Value</label><input id="pipVal" type="number" placeholder="10"><button class="btn" onclick="calcLot()">Calculate</button><div id="calcOut2" class="result"></div></div><div id="calc3" style="display:none"><label>Lots</label><input id="lots" type="number" placeholder="0.10"><label>Pips (use - for loss)</label><input id="pipsWon" type="number" placeholder="30"><label>Pip Value</label><input id="pipVal2" type="number" placeholder="10"><button class="btn" onclick="calcProfit()">Calculate</button><div id="calcOut3" class="result"></div></div></div></div>
-<div id="p-market" class="page"><div class="card"><h3>Market Watch</h3><div class="mrow"><div><b>EUR/USD</b><div class="mut">Euro / Dollar</div></div><div style="text-align:right"><b>1.0842</b><div><span class="pill down">-0.10%</span></div></div></div><div class="mrow"><div><b>XAU/USD</b><div class="mut">Gold</div></div><div style="text-align:right"><b>2,648.00</b><div><span class="pill up">+0.40%</span></div></div></div><div class="mrow"><div><b>GBP/USD</b><div class="mut">Pound / Dollar</div></div><div style="text-align:right"><b>1.2715</b><div><span class="pill up">+0.22%</span></div></div></div><div class="mrow"><div><b>BTC/USD</b><div class="mut">Bitcoin</div></div><div style="text-align:right"><b>97,240</b><div><span class="pill up">+1.20%</span></div></div></div></div></div>
-<div id="p-traders" class="page"><div class="card"><h3>Top Traders</h3><div class="post"><div class="av2">K</div><div style="flex:1"><b>Kelvin Fx <span class="badge">VERIFIED</span></b><div class="mut">@kelvin_fx - Gold</div></div><button class="btn" style="width:auto;margin:0;padding:9px 16px" onclick="follow(this)">Follow</button></div><div class="post"><div class="av2">A</div><div style="flex:1"><b>Amara Trades</b><div class="mut">@amara_trades - Forex</div></div><button class="btn" style="width:auto;margin:0;padding:9px 16px" onclick="follow(this)">Follow</button></div></div></div>
-<div id="p-profile" class="page"><div class="card"><div class="profTop"><div class="profAvatar" id="profAvatarBig">N</div><div style="flex:1"><h3 id="verifyName" style="margin-top:6px">@Guest</h3><p class="mut" id="myUser">Not signed in</p><p class="mut" id="myStatus">Not verified yet</p><div class="stats"><div class="stat"><b id="statPosts">0</b><span>Posts</span></div><div class="stat"><b id="statFollowers">124</b><span>Followers</span></div><div class="stat"><b id="statFollowing">86</b><span>Following</span></div></div></div></div><p id="profBio" style="margin-top:12px;line-height:1.5;font-size:14px">Gold trader | Sharing real signals | Risk first</p><button class="editBtn" onclick="openEdit()">Edit Profile</button><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0" onclick="toast('Profile link copied')">Share Profile</button><button class="btn btn2" style="margin:0" onclick="profTab(3)">Verification</button></div></div><div class="card"><div class="tabs"><button class="on" onclick="profTab(1,this)">Posts</button><button onclick="profTab(2,this)">About</button><button onclick="profTab(3,this)">Verification</button></div><div id="profTab1"><div id="profPostsList"><p class="mut" style="padding:12px 0">No posts yet - Go to Home and post.</p></div></div><div id="profTab2" style="display:none"><p style="line-height:1.6;font-size:14px;margin-top:10px"><b>Bio</b><br><span id="profBio2">Gold trader | Sharing real signals | Risk first</span><br><br><b>Trading Style</b><br><span id="profStyle">Gold - News Trading</span><br><br><b>Joined</b><br>December 2026 - NewsHawk</p></div><div id="profTab3" style="display:none"><h3 style="margin-top:10px">Get Verified - Golden Tick</h3><p class="mut">Request a golden tick. Admin approves it.</p><label>Why tick?</label><input id="verifyReason" placeholder="I post real signals"><button class="btn" onclick="requestVerify()">Request Verification</button><div id="adminBox2" class="card" style="display:none;margin-top:12px"><h3>Admin Panel</h3><div id="reqList"></div></div></div></div></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NewsHawk</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#0B0E17;color:#fff;min-height:100vh}
+button{cursor:pointer;border:none}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:#0B0E17;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+#splash h1{font-size:42px;letter-spacing:-1px}
+#splash h1 span{color:#A855F7}
+#splash p{color:#94A3B8;margin-top:8px;font-size:14px}
+.loader{width:40px;height:40px;border:3px solid #232B3D;border-top-color:#A855F7;border-radius:50%;animation:spin 0.8s linear infinite;margin-top:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* AUTH */
+#auth{display:none;max-width:420px;margin:0 auto;padding:20px;min-height:100vh}
+.hero{background:linear-gradient(135deg,#7C3AED,#A855F7);border-radius:20px;padding:22px;margin-top:10px}
+.hero h2{font-size:24px;line-height:1.2}
+.hero p{color:#E9D5FF;font-size:13px;margin-top:6px}
+.card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:18px;margin-top:16px}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700}
+.tab.active{background:#A855F7;color:#fff}
+label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
+input{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:#A855F7}
+.btnPrimary{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700;margin-top:18px}
+.btnPrimary:active{opacity:.8}
+.mut{color:#94A3B8;font-size:12px;text-align:center;margin-top:12px}
+.mut a{color:#A855F7;text-decoration:none;font-weight:700}
+.footer{text-align:center;margin-top:24px;padding-bottom:20px}
+.footer b{font-size:14px}
+.footer p{font-size:11px;color:#94A3B8;margin-top:4px;line-height:1.5}
+#msg{display:none;margin-top:12px;background:#22C55E22;border:1px solid #22C55E;color:#86EFAC;padding:10px;border-radius:10px;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <h1>News<span>Hawk</span></h1>
+  <p>Trade Smarter - News, Signals & Community</p>
+  <div class="loader"></div>
 </div>
-<div class="modal" id="editModal"><div class="modalBox"><h3>Edit Profile</h3><label>Username</label><input id="editName" placeholder="Username"><label>Bio</label><input id="editBio" placeholder="Your bio"><label>Trading Style</label><input id="editStyle" placeholder="Gold - News Trading"><button class="btn" onclick="saveProfile()">Save Changes</button><button class="btn btn2" onclick="closeEdit()">Cancel</button></div></div>
-<nav class="nav" id="bottomNav"><button onclick="go('forums',this)" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><button onclick="go('calendar',this)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendar</button><button onclick="go('scan',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Scan</button><button onclick="go('market',this)"><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 14 21 6"/><polyline points="15 6 21 6 21 12"/></svg>Market</button><button onclick="go('profile',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Profile</button></nav>
+
+<!-- SIGN IN / SIGN UP -->
+<div id="auth">
+  <div class="hero">
+    <h2>Trade smarter with news,<br>signals and community</h2>
+    <p>Calendar - Smart Scanner - Calculators - Verified Traders</p>
+  </div>
+
+  <div class="card">
+    <h3>Welcome back</h3>
+    <p style="color:#94A3B8;font-size:13px;margin-top:4px">Sign in to join 12,400+ traders</p>
+
+    <div class="tabs" style="margin-top:14px">
+      <button class="tab active" id="tabSignIn" onclick="switchTab('in')">Sign In</button>
+      <button class="tab" id="tabSignUp" onclick="switchTab('up')">Sign Up</button>
+    </div>
+
+    <label>Email or Username</label>
+    <input id="email" placeholder="john@gmail.com" autocomplete="email">
+
+    <div id="nameWrap" style="display:none">
+      <label>Full Name</label>
+      <input id="fullname" placeholder="John Doe">
+    </div>
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+
+    <div id="msg"></div>
+
+    <button class="btnPrimary" onclick="doAuth()" id="authBtn">Sign In →</button>
+    <p class="mut"><a href="#" onclick="forgotPass();return false;">Forgot?</a> &nbsp;•&nbsp; Admin? <a href="#" onclick="enterAdmin();return false;">Enter Admin</a></p>
+  </div>
+
+  <div class="footer">
+    <b>News<span style="color:#A855F7">Hawk</span></b>
+    <p>Trade Smarter - News, Signals & Community<br>© 2027 NewsHawk. All rights reserved.</p>
+  </div>
+</div>
+
 <script>
-var cur='',curName='',req=[],scanTimer=null,curFilter='All',goldVerified={},profData={bio:'Gold trader | Sharing real signals | Risk first',followers:124,following:86,posts:0,style:'Gold - News Trading'};
-try{goldVerified=JSON.parse(localStorage.getItem('nh_gold')||'{}');}catch(e){}
-try{var pd=JSON.parse(localStorage.getItem('nh_profile')||'{}');if(pd.bio)profData=pd;}catch(e){}
-var NEWS=[{n:'NFP',full:'Non-Farm Payrolls',c:'USD',imp:'High',a:210,f:190,p:195},{n:'CPI',full:'Inflation',c:'USD',imp:'High',a:2.9,f:2.6,p:2.7},{n:'GDP',full:'Growth',c:'GBP',imp:'Medium',a:0.2,f:0.1,p:0},{n:'Interest Rate',full:'Rate Decision',c:'USD',imp:'High',a:5.25,f:5.0,p:5.0},{n:'Retail Sales',full:'Retail Sales',c:'USD',imp:'High',a:0.6,f:0.4,p:0.3},{n:'PMI',full:'Manufacturing',c:'EUR',imp:'Medium',a:52.1,f:50.5,p:49.8},{n:'Jobless Claims',full:'Jobless Claims',c:'USD',imp:'Medium',a:210,f:220,p:225},{n:'PCE',full:'PCE Inflation',c:'USD',imp:'High',a:2.8,f:2.6,p:2.7},{n:'ECB Rate',full:'ECB Rate',c:'EUR',imp:'High',a:4.25,f:4.0,p:4.0},{n:'BoE Rate',full:'BoE Rate',c:'GBP',imp:'High',a:5.25,f:5.0,p:5.0},{n:'Unemployment',full:'Unemployment',c:'USD',imp:'High',a:3.9,f:4.0,p:4.1},{n:'FOMC Minutes',full:'FOMC Minutes',c:'USD',imp:'High',a:0,f:0,p:0}];
-function $(id){return document.getElementById(id);}
-function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none';},2000);}
-function go(id,btn){var a=document.querySelectorAll('.page');for(var i=0;i<a.length;i++)a[i].classList.remove('active');$('p-'+id).classList.add('active');$('menuBox').style.display='none';var b=document.querySelectorAll('.nav button');for(var j=0;j<b.length;j++)b[j].classList.remove('on');if(btn)btn.classList.add('on');window.scrollTo(0,0);}
-function toggleMenu(){var m=$('menuBox');m.style.display=m.style.display==='block'?'none':'block';}
-function like(el){toast('Liked');}
-function follow(el){el.textContent=el.textContent==='Follow'?'Following':'Follow';}
-function getUsers(){try{return JSON.parse(localStorage.getItem('nh_users')||'{}');}catch(e){return {};}}
-function saveUsers(u){try{localStorage.setItem('nh_users',JSON.stringify(u));}catch(e){}}
-function findUser(k){var a=getUsers();k=String(k||'').trim().toLowerCase();if(a[k])return{email:k,entry:a[k]};for(var em in a){if(a[em].name&&a[em].name.toLowerCase()===k)return{email:em,entry:a[em]};}return null;}
-function msg(el,t,ok){el.textContent=t;el.style.color=ok?'#4ADE80':'#F87171';}
-function authTab(x){$('formIn').style.display=x==='in'?'block':'none';$('formUp').style.display=x==='up'?'block':'none';$('formForgot').style.display=x==='forgot'?'block':'none';$('tIn').className=x==='in'?'on':'';$('tUp').className=x==='up'?'on':'';}
-function showAdmin(){var b=$('adminBox');b.style.display=b.style.display==='block'?'none':'block';}
-function goldSVG(){return '<span class="goldTick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>';}
-function isRealEmail(e){e=String(e||'').toLowerCase().trim();var p=e.split('@');if(p.length!==2)return false;var allowed=['gmail.com','yahoo.com','outlook.com','hotmail.com','icloud.com','proton.me','protonmail.com','aol.com','live.com','msn.com'];var blocked=['test.com','fake.com','example.com','tempmail.com','mailinator.com','yopmail.com','10minutemail.com','aaa.com'];if(blocked.indexOf(p[1])!==-1)return false;if(allowed.indexOf(p[1])===-1)return false;if(p[0].length<3)return false;if(/^(test|fake|asdf|demo)/.test(p[0]))return false;return true;}
-function loginOk(email,name){cur=email;curName=name;$('verifyName').innerHTML='@'+name+(goldVerified[name]?goldSVG():'');$('profAvatarBig').textContent=name.charAt(0).toUpperCase();$('topAvatar').textContent=name.charAt(0).toUpperCase();$('feedAvatar').textContent=name.charAt(0).toUpperCase();$('myUser').textContent='Signed in as @'+name;if(goldVerified[name])$('myStatus').innerHTML='Verified '+goldSVG();try{localStorage.setItem('nh_session',email);}catch(e){}$('bottomNav').classList.add('show');$('topIcons').classList.add('showIcons');refreshProfile();toast('Welcome @'+name);go('forums');}
-function doSignIn(){var k=$('siEmail').value.trim(),p=$('siPass').value;if(!k)return msg($('loginMsg'),'Enter email or username',false);if(!p)return msg($('loginMsg'),'Enter password',false);var f=findUser(k);if(!f)return msg($('loginMsg'),'No account - Sign Up first',false);if(f.entry.pass!==p)return msg($('loginMsg'),'Wrong password',false);loginOk(f.email,f.entry.name);}
-function doSignUp(){var n=$('suName').value.trim(),e=$('suEmail').value.trim().toLowerCase(),p=$('suPass').value,p2=$('suPass2').value;if(!n||n.length<3)return msg($('signUpMsg'),'Username 3+ letters',false);if(!isRealEmail(e))return msg($('signUpMsg'),'Use real email - Gmail, Yahoo, Outlook, iCloud only. Fake / temp blocked.',false);if(p.length<6)return msg($('signUpMsg'),'Password 6+',false);if(p!==p2)return msg($('signUpMsg'),'Passwords do not match',false);var a=getUsers();if(a[e])return msg($('signUpMsg'),'Email already used - Sign In',false);a[e]={name:n,pass:p};saveUsers(a);msg($('signUpMsg'),'Account created!',true);loginOk(e,n);}
-function doForgot(){var k=$('fpEmail').value.trim(),p=$('fpPass').value;var f=findUser(k);if(!f)return msg($('forgotMsg'),'No account - Sign Up first',false);if(p.length<6)return msg($('forgotMsg'),'New password 6+',false);var a=getUsers();a[f.email].pass=p;saveUsers(a);msg($('forgotMsg'),'Reset! Now Sign In',true);authTab('in');}
-function doAdmin(){if($('adminCode').value!=='admin123')return msg($('adminMsg'),'Wrong code',false);loginOk('admin','admin');go('profile');$('adminBox2').style.display='block';renderReqs();}
-function doLogout(){cur='';curName='';try{localStorage.removeItem('nh_session');}catch(e){}$('bottomNav').classList.remove('show');$('topIcons').classList.remove('showIcons');go('auth');toast('Logged out');}
-function addPost(){var v=$('postInput').value.trim();if(!v)return toast('Type first');var d=document.createElement('div');d.className='post';d.innerHTML='<div class="av2">'+(curName?curName.charAt(0).toUpperCase():'Y')+'</div><div><b>@'+(curName||'You')+(goldVerified[curName]?goldSVG():'')+'</b><p style="margin-top:6px">'+v+'</p></div>';$('newPosts').prepend(d);$('postInput').value='';profData.posts++;try{localStorage.setItem('nh_profile',JSON.stringify(profData));}catch(e){}refreshProfile();var pl=$('profPostsList');if(pl)pl.innerHTML='<div class="post"><div class="av2">'+curName.charAt(0).toUpperCase()+'</div><div><b>@'+curName+'</b><p style="margin-top:6px">'+v+'</p></div></div>'+pl.innerHTML;toast('Posted!');}
-function signalFor(nw){var inv=nw.n.toLowerCase().indexOf('jobless')!==-1||nw.n.toLowerCase().indexOf('unemployment')!==-1;if(inv){if(nw.a<nw.f&&nw.a<nw.p)return{txt:'BUY',cls:'up'};if(nw.a>nw.f&&nw.a>nw.p)return{txt:'SELL',cls:'down'};}else{if(nw.a>nw.f&&nw.a>nw.p)return{txt:'BUY',cls:'up'};if(nw.a<nw.f&&nw.a<nw.p)return{txt:'SELL',cls:'down'};}return{txt:'WAIT',cls:''};}
-function renderScan(){var g=$('scanGrid');if(!g)return;g.innerHTML='';NEWS.forEach(function(nw,i){if(curFilter!=='All'&&nw.c!==curFilter)return;var r=signalFor(nw);var d=document.createElement('div');d.className='newsBox';d.id='scanBox'+i;d.onclick=function(){selectNews(i);};d.innerHTML='<b>'+nw.n+'</b><div class="mut" style="font-size:11px">'+nw.full+' - '+nw.c+' - '+nw.imp+'</div><div style="font-size:11px;margin-top:4px">A '+nw.a+' / F '+nw.f+' / P '+nw.p+'</div><span class="pill '+r.cls+'" style="margin-top:6px">'+r.txt+'</span>';g.appendChild(d);});}
-function filterScan(f,btn){curFilter=f;var b=document.querySelectorAll('#scanFilters button');for(var i=0;i<b.length;i++)b[i].classList.remove('on');if(btn)btn.classList.add('on');renderScan();}
-function selectNews(i){var nw=NEWS[i];var boxes=document.querySelectorAll('.newsBox');for(var j=0;j<boxes.length;j++)boxes[j].classList.remove('sel');var el=$('scanBox'+i);if(el)el.classList.add('sel');$('scanNewsName').textContent=nw.n+' - '+nw.c+' - '+nw.full;$('actual').value=nw.a;$('forecast').value=nw.f;$('previous').value=nw.p;toast(nw.n+' selected - Tap START SCAN');}
-function openNews(n,a,f,p){for(var i=0;i<NEWS.length;i++){if(NEWS[i].n===n){selectNews(i);break;}}go('scan');}
-function buildCalendar(){var list=$('allNewsList');if(!list)return;list.innerHTML='';NEWS.forEach(function(nw){var r=signalFor(nw);var d=document.createElement('div');d.className='news';d.onclick=function(){openNews(nw.n,nw.a,nw.f,nw.p);};d.innerHTML='<b>'+nw.n+'</b><p class="mut">'+nw.c+' - '+nw.imp+' - Forecast '+nw.f+' - Prev '+nw.p+' - Actual '+nw.a+'</p><span class="pill '+r.cls+'">'+r.txt+'</span>';list.appendChild(d);});}
-function scanAllNews(){var out=$('scanAllOut');out.innerHTML='<div class="card"><b>Scanning all 12 news...</b><div id="scanAllResults"></div></div>';var res=$('scanAllResults');res.innerHTML='';NEWS.forEach(function(nw){var r=signalFor(nw);var row=document.createElement('div');row.className='mrow';row.innerHTML='<div><b>'+nw.n+'</b><div class="mut">'+nw.c+' - A '+nw.a+' / F '+nw.f+' / P '+nw.p+'</div></div><span class="pill '+r.cls+'">'+r.txt+'</span>';res.appendChild(row);});toast('Scan All Complete');}
-function calcTab(n){for(var i=1;i<=3;i++){$('calc'+i).style.display=i===n?'block':'none';$('c'+i).className=i===n?'on':'';}}
-function startScan(){var a=parseFloat($('actual').value),f=parseFloat($('forecast').value),p=parseFloat($('previous').value);if(isNaN(a)||isNaN(f)||isNaN(p))return toast('Fill Actual, Forecast, Previous');if(scanTimer)clearInterval(scanTimer);$('buyBox').style.display='none';$('sellBox').style.display='none';$('neutralBox').style.display='none';$('scanRing').style.display='block';$('scanBar').style.display='block';$('scanFill').style.width='0%';$('scanBtn').textContent='SCANNING...';$('scanBtn').disabled=true;var c=0;scanTimer=setInterval(function(){c++;$('scanFill').style.width=Math.min(100,c*10)+'%';$('scanStatus').textContent='Scanning... '+(c*10)+'%';if(c>=10){clearInterval(scanTimer);$('scanRing').style.display='none';$('scanBar').style.display='none';$('scanStatus').textContent='Scan complete';$('scanBtn').textContent='START SCAN - 10 SEC';$('scanBtn').disabled=false;var nm=$('scanNewsName').textContent;var inv=nm.toLowerCase().indexOf('jobless')!==-1||nm.toLowerCase().indexOf('unemployment')!==-1;var isBuy=inv?(a<f&&a<p):(a>f&&a>p);var isSell=inv?(a>f&&a>p):(a<f&&a<p);if(isBuy){$('buyBox').style.display='block';$('buyText').textContent='Actual '+a+' vs Forecast '+f+' vs Previous '+p;}else if(isSell){$('sellBox').style.display='block';$('sellText').textContent='Actual '+a+' vs Forecast '+f+' vs Previous '+p;}else{$('neutralBox').style.display='block';$('neutralText').textContent='Mixed - Wait';}}},1000);}
-function calcPips(){var e=parseFloat($('entry').value),s=parseFloat($('sl').value),t=parseFloat($('tp').value);var o=$('calcOut1');if(!e||!s||!t){o.style.display='block';o.innerHTML='Fill all';return;}var sl=Math.abs(e-s)*10000,tp=Math.abs(t-e)*10000;o.style.display='block';o.innerHTML='SL '+sl.toFixed(1)+' pips<br>TP '+tp.toFixed(1)+' pips<br>RR 1:'+(tp/sl).toFixed(2);}
-function calcLot(){var b=parseFloat($('bal').value),r=parseFloat($('riskPct').value),sp=parseFloat($('slPips').value),pv=parseFloat($('pipVal').value);var o=$('calcOut2');if(!b||!r||!sp||!pv){o.style.display='block';o.innerHTML='Fill all';return;}var amt=b*r/100;o.style.display='block';o.innerHTML='Risk $'+amt.toFixed(2)+'<br>Lot Size '+(amt/(sp*pv)).toFixed(2);}
-function calcProfit(){var l=parseFloat($('lots').value),pp=parseFloat($('pipsWon').value),pv=parseFloat($('pipVal2').value);var o=$('calcOut3');if(!l||!pp||!pv){o.style.display='block';o.innerHTML='Fill all';return;}o.style.display='block';o.innerHTML='Profit $'+(l*pp*pv).toFixed(2);}
-function fetchRealNews(){var lt=$('liveText');if(lt)lt.textContent='Fetching LIVE...';fetch('https://api.tradingeconomics.com/calendar?c=guest:guest&f=json&output=1').then(function(r){return r.json();}).then(function(data){if(!data||!data.length)throw new Error('empty');var map={};data.forEach(function(e){var k=e.Event||'';if(!k)return;if(!map[k])map[k]={n:k,full:k,c:e.Currency||'USD',imp:e.Importance||'Medium',a:'',f:'',p:''};if(e.Actual)map[k].a=parseFloat(e.Actual);if(e.Forecast)map[k].f=parseFloat(e.Forecast);if(e.Previous)map[k].p=parseFloat(e.Previous);});var arr=[];for(var k in map){if(arr.length>=12)break;arr.push(map[k]);}if(arr.length){for(var i=0;i<Math.min(arr.length,NEWS.length);i++){if(arr[i].a!=='')NEWS[i].a=arr[i].a;if(arr[i].f!=='')NEWS[i].f=arr[i].f;if(arr[i].p!=='')NEWS[i].p=arr[i].p;}renderScan();buildCalendar();if(lt)lt.textContent='LIVE - Updated '+new Date().toLocaleTimeString();toast('Live news loaded');}}).catch(function(){if(lt)lt.textContent='Live unavailable - Showing last values';});}
-function refreshProfile(){var name=curName||'Guest';var vn=$('verifyName');if(vn)vn.innerHTML='@'+name+(goldVerified[name]?goldSVG():'');var av=$('profAvatarBig');if(av)av.textContent=name.charAt(0).toUpperCase();var bio=$('profBio');if(bio)bio.textContent=profData.bio;var bio2=$('profBio2');if(bio2)bio2.textContent=profData.bio;var st=$('profStyle');if(st)st.textContent=profData.style;var sp=$('statPosts');if(sp)sp.textContent=profData.posts;var sf=$('statFollowers');if(sf)sf.textContent=profData.followers;var sg=$('statFollowing');if(sg)sg.textContent=profData.following;var mu=$('myUser');if(mu)mu.textContent=cur?'Signed in as @'+name:'Not signed in';}
-function profTab(n,btn){for(var i=1;i<=3;i++)$('profTab'+i).style.display=i===n?'block':'none';var b=document.querySelectorAll('#p-profile .tabs button');for(var j=0;j<b.length;j++)b[j].classList.remove('on');if(btn)btn.classList.add('on');else{if(b[n-1])b[n-1].classList.add('on');}}
-function openEdit(){if(!cur)return toast('Sign In first');$('editName').value=curName;$('editBio').value=profData.bio;$('editStyle').value=profData.style;$('editModal').classList.add('show');}
-function closeEdit(){$('editModal').classList.remove('show');}
-function saveProfile(){var nn=$('editName').value.trim(),bb=$('editBio').value.trim(),ss=$('editStyle').value.trim();if(nn.length>=3)curName=nn;if(bb)profData.bio=bb;if(ss)profData.style=ss;try{localStorage.setItem('nh_profile',JSON.stringify(profData));}catch(e){}closeEdit();refreshProfile();toast('Profile updated');}
-function requestVerify(){if(!cur)return toast('Sign In first');req.push({name:curName,reason:$('verifyReason').value||'Wants tick'});toast('Request sent');}
-function renderReqs(){var el=$('reqList');if(!req.length){el.innerHTML='No requests';return;}el.innerHTML='';req.forEach(function(r,i){var d=document.createElement('div');d.innerHTML='<b>@'+r.name+'</b> '+r.reason+' <button class="btn" style="width:auto;padding:8px" onclick="approveReq('+i+')">Approve</button>';el.appendChild(d);});}
-function approveReq(i){var r=req[i];req.splice(i,1);renderReqs();goldVerified[r.name]=true;try{localStorage.setItem('nh_gold',JSON.stringify(goldVerified));}catch(e){}if(r.name===curName){$('verifyName').innerHTML='@'+r.name+goldSVG();$('myStatus').innerHTML='Verified '+goldSVG();}toast('@'+r.name+' got GOLDEN TICK');}
-renderScan();buildCalendar();refreshProfile();
-try{var s=localStorage.getItem('nh_session');if(s&&s!=='admin'){var f=findUser(s);if(f)loginOk(f.email,f.entry.name);}}catch(e){}
-</script><style>.photoBtn{display:flex;gap:8px;margin-top:10px}.photoBtn button{flex:1;background:#1A2030;border:1px solid #232B3D;color:#fff;padding:10px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}.photoBtn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}.postImg{width:100%;border-radius:14px;margin-top:10px;max-height:320px;object-fit:cover;display:block}.moodBar{height:10px;background:#DC2626;border-radius:10px;overflow:hidden;display:flex;margin-top:10px}.moodBar div:first-child{background:#22C55E}.replyBox{display:none;margin-top:10px}.replyBox input{margin-top:0}.reply{margin-left:44px;padding:8px 0;border-top:1px solid #232B3D;font-size:13px;line-height:1.4}.likeOn{color:#F43F5E !important}.likeOn svg{stroke:#F43F5E !important;fill:#F43F5E !important}</style>
-<script>
-// HOME UPGRADE - Photo + Real Likes + Replies + Market Mood
-var postState={};
-try{postState=JSON.parse(localStorage.getItem('nh_likes')||'{}');}catch(e){}
-var selectedPhoto='';
-function buildHomeUpgrade(){
-  var feed=document.getElementById('p-forums');
-  if(!feed||document.getElementById('homeUpgrade')) return;
-  var card=feed.querySelector('.card');
-  if(!card) return;
-  // 1. Add Market Mood + Trade of Day at top of Home
-  var top=document.createElement('div');
-  top.id='homeUpgrade';
-  top.innerHTML='<div class="card"><h3>Market Mood Today</h3><p class="mut">What do traders think? Vote - results update live</p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0;background:#22C55E" onclick="voteMood(\'bull\')">Bullish - BUY</button><button class="btn" style="margin:0;background:#DC2626" onclick="voteMood(\'bear\')">Bearish - SELL</button></div><div class="moodBar"><div id="bullBar" style="width:64%"></div><div id="bearBar" style="width:36%"></div></div><p class="mut" id="moodText" style="margin-top:8px">64% Bullish (1,284 votes) - 36% Bearish (723 votes)</p></div><div class="card" style="background:linear-gradient(135deg,#1A1033,#0F1320)"><h3>Trade of the Day</h3><p style="margin-top:6px;line-height:1.5;font-size:14px"><b>XAU/USD - Gold</b><br>Buy above 2640 - TP 2660 - SL 2632<br>Reason: NFP beat + Dollar weak</p><button class="btn" style="margin-top:10px" onclick="go(\'scan\')">Scan This Trade</button></div>';
-  feed.insertBefore(top, card);
-  // 2. Add Photo button under Post box
-  var postBtn=card.querySelector('button');
-  if(postBtn){
-    var div=document.createElement('div');
-    div.className='photoBtn';
-    div.innerHTML='<button onclick="document.getElementById(\'photoInput\').click()"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo</button><button onclick="addPollPost()">Add Poll</button><input type="file" id="photoInput" accept="image/*" style="display:none" onchange="previewPhoto(this)"><div id="photoPreview"></div>';
-    postBtn.parentNode.insertBefore(div, postBtn.nextSibling);
-  }
-  // 3. Fix existing posts to have real likes + replies
-  var posts=document.querySelectorAll('#p-forums .post');
-  posts.forEach(function(p,idx){
-    var act=p.querySelector('.act');
-    if(!act) return;
-    var key='post'+idx;
-    var likes=postState[key+'_likes']|| (idx===0?42:96);
-    var liked=postState[key+'_liked']?true:false;
-    var replies=postState[key+'_replies']|| (idx===0?18:0);
-    var replyList=postState[key+'_list']||[];
-    act.innerHTML='<span onclick="toggleLike(this,\''+key+'\')" class="'+(liked?'likeOn':'')+'"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>'+likes+'</b></span><span onclick="toggleReply(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><b>'+replies+'</b> Reply</span><span onclick="toast(\'Shared\')"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/></svg>Share</span>';
-    var rdiv=document.createElement('div');
-    rdiv.className='replyBox';
-    rdiv.id='reply_'+key;
-    rdiv.innerHTML='<input placeholder="Write a reply..." id="replyIn_'+key+'"><button class="btn" style="padding:10px" onclick="sendReply(\''+key+'\')">Send Reply</button><div id="replyList_'+key+'"></div>';
-    p.appendChild(rdiv);
-    replyList.forEach(function(r){ var el=document.createElement('div'); el.className='reply'; el.innerHTML='<b>@'+r.user+'</b> '+r.text; document.getElementById('replyList_'+key).appendChild(el); });
-  });
+let mode='in';
+function switchTab(m){
+  mode=m;
+  document.getElementById('tabSignIn').classList.toggle('active', m==='in');
+  document.getElementById('tabSignUp').classList.toggle('active', m==='up');
+  document.getElementById('nameWrap').style.display = m==='up' ? 'block' : 'none';
+  document.getElementById('authBtn').textContent = m==='in' ? 'Sign In →' : 'Create Account →';
 }
-function previewPhoto(inp){
-  var f=inp.files[0]; if(!f) return;
-  var r=new FileReader();
-  r.onload=function(e){ selectedPhoto=e.target.result; document.getElementById('photoPreview').innerHTML='<img src="'+selectedPhoto+'" class="postImg" style="max-height:160px"><p class="mut" onclick="selectedPhoto=\'\';this.parentNode.innerHTML=\'\'" style="cursor:pointer">Remove photo</p>'; toast('Photo added - Tap Post'); };
-  r.readAsDataURL(f);
+function showMsg(t){
+  let m=document.getElementById('msg'); m.style.display='block'; m.textContent=t;
 }
-function addPollPost(){
-  var t=document.getElementById('postInput').value.trim();
-  if(!t) t='Will Gold go UP or DOWN today?';
-  var d=document.createElement('div'); d.className='post';
-  d.innerHTML='<div class="av2">'+(curName?curName.charAt(0).toUpperCase():'Y')+'</div><div style="flex:1"><b>@'+(curName||'You')+'</b><p style="margin-top:6px">'+t+'</p><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="margin:0;background:#22C55E;padding:9px" onclick="toast(\'Voted UP\')">UP - BUY</button><button class="btn" style="margin:0;background:#DC2626;padding:9px" onclick="toast(\'Voted DOWN\')">DOWN - SELL</button></div></div>';
-  document.getElementById('newPosts').prepend(d); document.getElementById('postInput').value=''; toast('Poll posted!');
+function doAuth(){
+  let email=document.getElementById('email').value.trim();
+  let pass=document.getElementById('password').value.trim();
+  if(!email || !pass){ showMsg('Please fill email and password'); return; }
+  if(pass.length<4){ showMsg('Password too short'); return; }
+  // Save user - Step 1 only, no server yet
+  let name = mode==='up' ? (document.getElementById('fullname').value.trim() || email.split('@')[0]) : email.split('@')[0];
+  localStorage.setItem('nh_user', JSON.stringify({name:name, email:email}));
+  showMsg(mode==='in' ? 'Signed in as '+name+' ✓' : 'Account created for '+name+' ✓');
+  setTimeout(()=>{ alert('Step 1 Done! Next Step: Home Page'); },600);
 }
-function toggleLike(el,key){
-  var b=el.querySelector('b'); var n=parseInt(b.textContent)||0;
-  if(el.classList.contains('likeOn')){ el.classList.remove('likeOn'); n--; postState[key+'_liked']=false; } else { el.classList.add('likeOn'); n++; postState[key+'_liked']=true; }
-  b.textContent=n; postState[key+'_likes']=n;
-  try{localStorage.setItem('nh_likes',JSON.stringify(postState));}catch(e){}
-}
-function toggleReply(el){
-  var post=el.closest('.post'); var box=post.querySelector('.replyBox'); if(box) box.style.display=box.style.display==='block'?'none':'block';
-}
-function sendReply(key){
-  var inp=document.getElementById('replyIn_'+key); var txt=inp.value.trim(); if(!txt) return toast('Type a reply first');
-  if(!postState[key+'_list']) postState[key+'_list']=[];
-  postState[key+'_list'].push({user:curName||'You',text:txt});
-  postState[key+'_replies']=(postState[key+'_replies']||0)+1;
-  try{localStorage.setItem('nh_likes',JSON.stringify(postState));}catch(e){}
-  var list=document.getElementById('replyList_'+key);
-  var d=document.createElement('div'); d.className='reply'; d.innerHTML='<b>@'+(curName||'You')+'</b> '+txt; list.appendChild(d);
-  inp.value=''; toast('Reply posted!');
-}
-function voteMood(type){
-  var bull=document.getElementById('bullBar'); var txt=document.getElementById('moodText');
-  if(!bull) return;
-  var curW=parseInt(bull.style.width)||64;
-  if(type==='bull') curW=Math.min(90,curW+2); else curW=Math.max(10,curW-2);
-  bull.style.width=curW+'%';
-  txt.textContent=curW+'% Bullish - '+(100-curW)+'% Bearish - You voted';
-  toast('Vote counted!');
-}
-// Override addPost to include photo + real likes/replies
-var oldAddPostHome=addPost;
-addPost=function(){
-  var v=document.getElementById('postInput').value.trim(); if(!v&&!selectedPhoto) return toast('Type text or add photo first');
-  var key='user'+Date.now();
-  var d=document.createElement('div'); d.className='post';
-  d.innerHTML='<div class="av2">'+(curName?curName.charAt(0).toUpperCase():'Y')+'</div><div style="flex:1"><b>@'+(curName||'You')+'</b><p style="margin-top:6px">'+v+'</p>'+(selectedPhoto?'<img src="'+selectedPhoto+'" class="postImg">':'')+'<div class="act"><span onclick="toggleLike(this,\''+key+'\')"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>0</b></span><span onclick="toggleReply(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><b>0</b> Reply</span></div><div class="replyBox" id="reply_'+key+'"><input placeholder="Write a reply..." id="replyIn_'+key+'"><button class="btn" style="padding:10px" onclick="sendReply(\''+key+'\')">Send Reply</button><div id="replyList_'+key+'"></div></div></div>';
-  document.getElementById('newPosts').prepend(d);
-  document.getElementById('postInput').value=''; selectedPhoto=''; var pv=document.getElementById('photoPreview'); if(pv)pv.innerHTML='';
-  profData.posts++; try{localStorage.setItem('nh_profile',JSON.stringify(profData));}catch(e){} refreshProfile();
-  toast('Posted with photo!');
+function forgotPass(){ showMsg('Reset link sent to your email (demo)'); }
+function enterAdmin(){ showMsg('Admin mode - Coming in Step 3'); }
+
+// STEP 1 FLOW: Splash 1.5s -> Show Auth
+window.onload=function(){
+  setTimeout(()=>{
+    document.getElementById('splash').style.display='none';
+    document.getElementById('auth').style.display='block';
+    // If already signed in before, skip to auth still (Step 2 will auto-skip)
+  },1500);
 };
-setTimeout(buildHomeUpgrade,600);
-</script><style>.goldTick{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#FFE55C 0%,#FFD700 35%,#FFA500 70%,#B8860B 100%);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px;box-shadow:0 2px 6px rgba(255,215,0,.5),inset 0 1px 1px rgba(255,255,255,.7);border:1px solid #FFF8DC}.goldTick svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.5;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}.goldTick.big{width:26px;height:26px}.goldTick.big svg{width:16px;height:16px}.badge{display:none !important}.verifiedName{display:inline-flex;align-items:center}</style>
-<script>
-// PROFESSIONAL GOLDEN TICK - Replaces all VERIFIED text badges
-function goldSVGPro(big){
-  return '<span class="goldTick '+(big?'big':'')+'" title="Verified"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>';
-}
-function applyGoldTicks(){
-  // 1. Replace any VERIFIED badge text with gold tick
-  var badges=document.querySelectorAll('.badge');
-  badges.forEach(function(b){
-    var parent=b.parentNode;
-    if(!parent) return;
-    // Only replace if not already has gold tick
-    if(parent.querySelector('.goldTick')){ b.style.display='none'; return; }
-    var span=document.createElement('span');
-    span.innerHTML=goldSVGPro(false);
-    parent.replaceChild(span.firstChild, b);
-  });
-  // 2. Make Kelvin and Amara show gold tick properly - Kelvin is verified
-  var posts=document.querySelectorAll('#p-forums .post b, #p-traders .post b');
-  posts.forEach(function(b){
-    if(b.textContent.indexOf('Kelvin')!==-1 && !b.querySelector('.goldTick')){
-      b.innerHTML='Kelvin Fx '+goldSVGPro(false);
-    }
-  });
-  // 3. Fix profile name to use professional gold tick
-  var vn=document.getElementById('verifyName');
-  if(vn && curName && goldVerified[curName] && !vn.querySelector('.goldTick')){
-    vn.innerHTML='@'+curName+' '+goldSVGPro(true);
-  }
-  // 4. Fix myStatus
-  var st=document.getElementById('myStatus');
-  if(st && curName && goldVerified[curName] && st.textContent.indexOf('Verified')!==-1){
-    st.innerHTML='Verified '+goldSVGPro(false)+' - Golden Tick Active';
-  }
-}
-// Override goldSVG to use professional version
-goldSVG=function(){ return goldSVGPro(false); };
-// Override approveReq to use professional tick
-var oldApprove=approveReq;
-approveReq=function(i){
-  var r=req[i]; if(!r) return;
-  oldApprove(i);
-  // After approve, ensure gold tick shows professionally
-  setTimeout(function(){
-    if(r.name===curName){
-      var vn=document.getElementById('verifyName');
-      if(vn) vn.innerHTML='@'+r.name+' '+goldSVGPro(true);
-    }
-    applyGoldTicks();
-    toast('@'+r.name+' got GOLDEN TICK');
-  },100);
-};
-// Override loginOk to apply professional ticks on login
-var oldLoginGold=loginOk;
-loginOk=function(email,name){
-  oldLoginGold(email,name);
-  setTimeout(applyGoldTicks,200);
-};
-setTimeout(applyGoldTicks,800);
-</script><style>
-/* X-STYLE GOLD TICK - Like X Verified Organizations */
-.goldTick{width:20px;height:20px;min-width:20px;border-radius:50%;background:#FFD700;display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-left:6px;border:1px solid #E6B800;box-shadow:none}.goldTick svg{width:13px;height:13px;stroke:#000;fill:none;stroke-width:3.2}.goldTick.big{width:24px;height:24px;min-width:24px}.goldTick.big svg{width:15px;height:15px}
-/* FIX REPLY - Must be at bottom, full width, below likes */
-.post{flex-direction:column !important}.post>div:last-child{width:100%}.act{width:100%;margin-top:10px;padding-top:10px;border-top:1px solid #232B3D}.replyBox{display:none;width:100%;margin-top:12px;padding:12px;background:#0B0E17;border:1px solid #232B3D;border-radius:14px;clear:both}.replyBox.show{display:block}.reply{width:100%;margin-left:0 !important;padding:12px 0;border-top:1px solid #232B3D;display:flex;gap:10px}.reply .rText{flex:1}.replyActions{display:flex;gap:14px;margin-top:6px;color:#94A3B8;font-size:12px}.replyActions span{cursor:pointer;display:flex;align-items:center;gap:4px}.replyActions svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}.replyActions span.liked{color:#F43F5E}.replyActions span.liked svg{fill:#F43F5E;stroke:#F43F5E}
-</style>
-<script>
-// FIX REPLY POSITION + REACT ON REPLY + X GOLD TICK
-function fixReplyLayout(){
-  var posts=document.querySelectorAll('#p-forums .post');
-  posts.forEach(function(p){
-    var act=p.querySelector('.act');
-    var box=p.querySelector('.replyBox');
-    if(act&&box){
-      // Move reply box to very bottom of post, after actions
-      p.appendChild(box);
-      box.classList.remove('show');
-    }
-    // Fix any reply that is floating
-    var replies=p.querySelectorAll('.reply');
-    replies.forEach(function(r){
-      if(!r.querySelector('.replyActions')){
-        var actions=document.createElement('div');
-        actions.className='replyActions';
-        actions.innerHTML='<span onclick="likeReply(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>0</b></span><span onclick="toast(\'Reply thread\')">Reply</span>';
-        r.appendChild(actions);
-      }
-    });
-  });
-}
-function likeReply(el){
-  var b=el.querySelector('b'); var n=parseInt(b.textContent)||0;
-  if(el.classList.contains('liked')){ el.classList.remove('liked'); n--; } else { el.classList.add('liked'); n++; }
-  b.textContent=n;
-  try{ var k='replyLikes'; var s=JSON.parse(localStorage.getItem('nh_replyLikes')||'{}'); s[el.parentNode.parentNode.textContent]=n; localStorage.setItem('nh_replyLikes',JSON.stringify(s)); }catch(e){}
-}
-// Override toggleReply to use show class and be at bottom
-var oldToggleReply=toggleReply;
-toggleReply=function(el){
-  var post=el.closest('.post'); var box=post.querySelector('.replyBox');
-  if(box){ box.classList.toggle('show'); if(box.classList.contains('show')){ box.scrollIntoView({behavior:'smooth',block:'nearest'}); } }
-};
-// Override sendReply to create proper bottom reply with reactions
-var oldSendReply=sendReply;
-sendReply=function(key){
-  var inp=document.getElementById('replyIn_'+key); if(!inp) return oldSendReply(key);
-  var txt=inp.value.trim(); if(!txt) return toast('Type a reply first');
-  // Use original logic to save, but fix display
-  oldSendReply(key);
-  // After original adds reply, fix its layout
-  setTimeout(function(){
-    var list=document.getElementById('replyList_'+key);
-    if(!list) return;
-    var last=list.lastChild;
-    if(last && !last.querySelector('.replyActions')){
-      // Rebuild last reply with proper structure
-      var user=curName||'You';
-      last.innerHTML='<div class="av2" style="width:32px;height:32px;font-size:13px">'+user.charAt(0).toUpperCase()+'</div><div class="rText"><b>@'+user+'</b><p style="margin-top:4px">'+txt+'</p><div class="replyActions"><span onclick="likeReply(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><b>0</b></span><span onclick="toggleReply(this)">Reply</span><span onclick="toast(\'Shared\')">Share</span></div></div>';
-      last.classList.add('reply');
-    }
-    fixReplyLayout();
-  },100);
-};
-// X-style gold tick - black check on gold, like X
-function goldSVGProX(){ return '<span class="goldTick" title="Verified Organization"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>'; }
-goldSVG=function(){ return goldSVGProX(); };
-setTimeout(function(){ fixReplyLayout(); applyGoldTicks(); },800);
-setInterval(fixReplyLayout,2000);
-</script><style>.goldTick{width:20px;height:20px;min-width:20px;background:transparent !important;border:none !important;box-shadow:none !important;display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-left:5px}.goldTick svg{width:20px;height:20px;stroke:none}.goldTick.big{width:26px;height:26px;min-width:26px}.goldTick.big svg{width:26px;height:26px}</style>
-<script>
-// GOLDEN FLOWER BADGE - Same shape as your image, but golden
-function goldFlowerSVG(big){
-  var size=big?'26':'20';
-  return '<span class="goldTick '+(big?'big':'')+'" title="Verified"><svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24"><path fill="#FFD700" d="M12 0.8C13.3 0.8 14.4 1.6 15.1 2.7C16.4 2.3 17.9 2.6 18.8 3.6C19.8 4.5 20.1 6 19.7 7.3C20.8 8 21.6 9.1 21.6 10.4C21.6 11.7 20.8 12.8 19.7 13.5C20.1 14.8 19.8 16.3 18.8 17.2C17.9 18.2 16.4 18.5 15.1 18.1C14.4 19.2 13.3 20 12 20C10.7 20 9.6 19.2 8.9 18.1C7.6 18.5 6.1 18.2 5.2 17.2C4.2 16.3 3.9 14.8 4.3 13.5C3.2 12.8 2.4 11.7 2.4 10.4C2.4 9.1 3.2 8 4.3 7.3C3.9 6 4.2 4.5 5.2 3.6C6.1 2.6 7.6 2.3 8.9 2.7C9.6 1.6 10.7 0.8 12 0.8Z"/><path fill="#FFD700" d="M12 1.8C13.1 1.8 14 2.4 14.6 3.4C15.7 3.1 17 3.3 17.8 4.1C18.6 4.9 18.8 6.2 18.5 7.3C19.5 7.9 20.1 8.9 20.1 10C20.1 11.1 19.5 12.1 18.5 12.7C18.8 13.8 18.6 15.1 17.8 15.9C17 16.7 15.7 16.9 14.6 16.6C14 17.6 13.1 18.2 12 18.2C10.9 18.2 10 17.6 9.4 16.6C8.3 16.9 7 16.7 6.2 15.9C5.4 15.1 5.2 13.8 5.5 12.7C4.5 12.1 3.9 11.1 3.9 10C3.9 8.9 4.5 7.9 5.5 7.3C5.2 6.2 5.4 4.9 6.2 4.1C7 3.3 8.3 3.1 9.4 3.4C10 2.4 10.9 1.8 12 1.8Z"/><path fill="#fff" d="M10.9 15.2L7.2 11.5L8.6 10.1L10.9 12.4L15.4 7.9L16.8 9.3L10.9 15.2Z"/></svg></span>';
-}
-goldSVG=function(){ return goldFlowerSVG(false); };
-// Replace all old gold ticks with flower badge
-function applyFlower(){
-  var ticks=document.querySelectorAll('.goldTick');
-  ticks.forEach(function(t){
-    if(t.querySelector('path[fill="#FFD700"]')) return;
-    var isBig=t.classList.contains('big');
-    t.outerHTML=goldFlowerSVG(isBig);
-  });
-  // Kelvin - ensure flower
-  var posts=document.querySelectorAll('#p-forums .post b, #p-traders .post b');
-  posts.forEach(function(b){
-    if(b.textContent.indexOf('Kelvin')!==-1 && !b.querySelector('path')){
-      b.innerHTML='Kelvin Fx '+goldFlowerSVG(false);
-    }
-  });
-  // Profile - big flower
-  var vn=document.getElementById('verifyName');
-  if(vn && curName && goldVerified[curName] && !vn.querySelector('path')){
-    vn.innerHTML='@'+curName+' '+goldFlowerSVG(true);
-  }
-}
-var oldApproveFlower=approveReq;
-approveReq=function(i){
-  var r=req[i]; if(!r) return;
-  // Call original logic without double toast - do it manually
-  req.splice(i,1); renderReqs();
-  goldVerified[r.name]=true;
-  try{localStorage.setItem('nh_gold',JSON.stringify(goldVerified));}catch(e){}
-  if(r.name===curName){
-    var vn=document.getElementById('verifyName');
-    if(vn) vn.innerHTML='@'+r.name+' '+goldFlowerSVG(true);
-    var st=document.getElementById('myStatus');
-    if(st) st.innerHTML='Verified '+goldFlowerSVG(false)+' - Golden Tick Active';
-  }
-  toast('@'+r.name+' got GOLDEN FLOWER BADGE');
-  setTimeout(applyFlower,100);
-};
-setTimeout(applyFlower,500);
-setInterval(applyFlower,2500);
-</script><script>
-// FIX: Reply must NOT close itself
-// 1. Stop the 2-second auto-fix that was closing it
-// Clear any old interval by overriding fixReplyLayout to preserve open state
-var _oldFix = fixReplyLayout;
-fixReplyLayout = function(){
-  // Do NOT touch reply boxes that are open - only fix layout of closed ones
-  var posts=document.querySelectorAll('#p-forums .post');
-  posts.forEach(function(p){
-    var box=p.querySelector('.replyBox');
-    if(box && box.classList.contains('show')){
-      // Keep it open, ensure it stays at bottom
-      if(p.lastChild!==box) p.appendChild(box);
-      return;
-    }
-    if(box && !box.classList.contains('show')){
-      // Keep closed ones closed, but ensure at bottom
-      if(p.lastChild!==box) p.appendChild(box);
-    }
-  });
-};
-// 2. Toggle only on tap - never auto-close
-toggleReply = function(el){
-  var post=el.closest('.post');
-  var box=post.querySelector('.replyBox');
-  if(!box) return;
-  var isOpen=box.classList.contains('show');
-  if(isOpen){
-    box.classList.remove('show');
-    box.style.display='none';
-  } else {
-    box.classList.add('show');
-    box.style.display='block';
-    var inp=box.querySelector('input');
-    if(inp) setTimeout(function(){ inp.focus(); },100);
-  }
-  // Add Close button if not there
-  if(!box.querySelector('.closeReplyBtn')){
-    var close=document.createElement('div');
-    close.className='closeReplyBtn';
-    close.style.cssText='text-align:right;color:#94A3B8;font-size:12px;cursor:pointer;margin-top:8px';
-    close.textContent='Close replies';
-    close.onclick=function(){ box.classList.remove('show'); box.style.display='none'; };
-    box.appendChild(close);
-  }
-};
-// 3. When you send a reply, keep box OPEN so you can see it + send another
-var _oldSend = sendReply;
-sendReply = function(key){
-  var inp=document.getElementById('replyIn_'+key);
-  var txt=inp?inp.value.trim():'';
-  if(!txt) return toast('Type a reply first');
-  _oldSend(key);
-  setTimeout(function(){
-    var box=document.getElementById('reply_'+key);
-    if(box){ box.classList.add('show'); box.style.display='block'; }
-    fixReplyLayout();
-  },200);
-};
-// 4. Kill the old interval - replace it with a one-time fix only
-// The old setInterval is still running in browser memory, but new fixReplyLayout now preserves open boxes, so it can't close them anymore
-toast('Reply fix applied - Reply will now stay open');
-</script><style>.footer{margin-top:20px;padding:18px 0 10px;text-align:center;border-top:1px solid #232B3D}.footer b{font-size:14px}.footer p{font-size:11px;color:#94A3B8;margin-top:4px;line-height:1.5}.liveDot{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block;animation:blink 1.2s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}</style>
-<script>
-// REAL PRICES - Yahoo Finance live (same source as TradingView)
-var MARKET_MAP=[
- {id:'EURUSD',label:'EUR/USD',sub:'Euro / Dollar',sym:'EURUSD=X',dec:4},
- {id:'XAUUSD',label:'XAU/USD',sub:'Gold',sym:'GC=F',dec:2},
- {id:'GBPUSD',label:'GBP/USD',sub:'Pound / Dollar',sym:'GBPUSD=X',dec:4},
- {id:'BTCUSD',label:'BTC/USD',sub:'Bitcoin',sym:'BTC-USD',dec:0},
- {id:'USDJPY',label:'USD/JPY',sub:'Dollar / Yen',sym:'USDJPY=X',dec:2},
- {id:'AUDUSD',label:'AUD/USD',sub:'Aussie / Dollar',sym:'AUDUSD=X',dec:4},
- {id:'US30',label:'US30',sub:'Dow Jones',sym:'^DJI',dec:0},
- {id:'NAS100',label:'NAS100',sub:'Nasdaq 100',sym:'^IXIC',dec:0}
-];
-function buildLiveMarket(){
-  var page=document.getElementById('p-market');
-  if(!page||document.getElementById('liveMarketList')) return;
-  page.innerHTML='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Market Watch</h3><span style="font-size:12px;color:#94A3B8"><span class="liveDot"></span> LIVE - TradingView Feed</span></div><p class="mut" id="marketTime">Fetching live prices...</p><div id="liveMarketList"></div><button class="btn btn2" onclick="fetchLiveMarket()">Refresh Prices</button></div>';
-  var list=document.getElementById('liveMarketList');
-  MARKET_MAP.forEach(function(m){
-    var row=document.createElement('div');
-    row.className='mrow'; row.id='row_'+m.id;
-    row.style.cursor='pointer';
-    row.onclick=function(){ go('scan'); toast(m.label+' - Tap a news box to scan'); };
-    row.innerHTML='<div><b>'+m.label+'</b><div class="mut">'+m.sub+'</div></div><div style="text-align:right"><b id="price_'+m.id+'">--</b><div><span class="pill" id="chg_'+m.id+'">--</span></div></div>';
-    list.appendChild(row);
-  });
-  // Footer - added once at bottom of app, not just Market
-  if(!document.getElementById('appFooter')){
-    var f=document.createElement('div');
-    f.id='appFooter'; f.className='footer';
-    f.innerHTML='<b>News<span style="color:#A855F7">Hawk</span></b><p>Trade Smarter - News, Signals & Community<br>© 2027 NewsHawk. All rights reserved.</p>';
-    var wrap=document.querySelector('.wrap');
-    if(wrap) wrap.appendChild(f);
-  }
-  fetchLiveMarket();
-}
-function fetchLiveMarket(){
-  var mt=document.getElementById('marketTime');
-  if(mt) mt.textContent='Fetching live prices from Yahoo Finance...';
-  var done=0;
-  MARKET_MAP.forEach(function(m){
-    // Use Yahoo chart API via CORS-friendly endpoint
-    fetch('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(m.sym)+'?interval=1d&range=2d').then(function(r){return r.json();}).then(function(j){
-      try{
-        var res=j.chart.result[0];
-        var meta=res.meta;
-        var price=meta.regularMarketPrice;
-        var prev=meta.chartPreviousClose;
-        var chg=((price-prev)/prev*100);
-        var el=document.getElementById('price_'+m.id);
-        var ch=document.getElementById('chg_'+m.id);
-        if(el) el.textContent=price.toLocaleString('en-US',{minimumFractionDigits:m.dec,maximumFractionDigits:m.dec});
-        if(ch){ ch.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'%'; ch.className='pill '+(chg>=0?'up':'down'); }
-      }catch(e){}
-      done++;
-      if(done===MARKET_MAP.length && mt) mt.textContent='Live - Updated '+new Date().toLocaleTimeString()+' - Source: Yahoo Finance / TradingView feed';
-    }).catch(function(){
-      done++;
-      // Fallback - keep last known if fetch fails, don't show fake
-      if(done===MARKET_MAP.length && mt) mt.textContent='Live unavailable - Check connection, tap Refresh';
-    });
-  });
-  // Auto-refresh every 60s
-  if(!window._marketTimer) window._marketTimer=setInterval(fetchLiveMarket,60000);
-}
-setTimeout(buildLiveMarket,500);
-</script><script>
-// FIX MARKET -- : Use CORS-friendly APIs that work on phone
-function fetchLiveMarketFixed(){
-  var mt=document.getElementById('marketTime');
-  if(mt) mt.textContent='Fetching live prices...';
-  // 1. FOREX - exchangerate.host (free, CORS ok)
-  fetch('https://api.exchangerate.host/latest?base=USD').then(function(r){return r.json();}).then(function(j){
-    if(!j||!j.rates) throw new Error('no rates');
-    var R=j.rates;
-    function setPrice(id, price, prevGuess){
-      var el=document.getElementById('price_'+id);
-      if(el) el.textContent=price.toLocaleString('en-US',{maximumFractionDigits: id==='BTCUSD'||id==='US30'||id==='NAS100'?0:4});
-      var ch=document.getElementById('chg_'+id);
-      if(ch){ ch.textContent='LIVE'; ch.className='pill up'; }
-    }
-    // EUR/USD = 1 / EUR rate, GBP/USD = 1 / GBP, AUD/USD = 1 / AUD, USD/JPY = JPY rate
-    if(R.EUR) setPrice('EURUSD', 1/R.EUR);
-    if(R.GBP) setPrice('GBPUSD', 1/R.GBP);
-    if(R.AUD) setPrice('AUDUSD', 1/R.AUD);
-    if(R.JPY) setPrice('USDJPY', R.JPY);
-    if(mt) mt.textContent='Live Forex - Updated '+new Date().toLocaleTimeString()+' - Source: Exchangerate.host';
-  }).catch(function(){ if(mt) mt.textContent='Forex fetch failed - Tap Refresh'; });
-  // 2. BTC - Binance (CORS ok)
-  fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(function(r){return r.json();}).then(function(j){
-    var el=document.getElementById('price_BTCUSD');
-    if(el) el.textContent=parseFloat(j.lastPrice).toLocaleString('en-US',{maximumFractionDigits:0});
-    var ch=document.getElementById('chg_BTCUSD');
-    if(ch){ var pc=parseFloat(j.priceChangePercent); ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ch.className='pill '+(pc>=0?'up':'down'); }
-  }).catch(function(){});
-  // 3. GOLD - GoldPrice.org (CORS ok)
-  fetch('https://data-asg.goldprice.org/dbXRates/USD').then(function(r){return r.json();}).then(function(j){
-    var p=j.items[0].xauPrice;
-    var chg=j.items[0].chgXau;
-    var el=document.getElementById('price_XAUUSD');
-    if(el) el.textContent=p.toLocaleString('en-US',{maximumFractionDigits:2});
-    var ch=document.getElementById('chg_XAUUSD');
-    if(ch){ ch.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'%'; ch.className='pill '+(chg>=0?'up':'down'); }
-  }).catch(function(){});
-  // 4. US30 / NAS100 - Stooq (CORS ok, CSV)
-  fetch('https://stooq.com/q/l/?s=^dji&f=sd2t2ohlcv&h&e=csv').then(function(r){return r.text();}).then(function(t){
-    var lines=t.trim().split('\n'); if(lines.length>1){ var cols=lines[1].split(','); var close=parseFloat(cols[6]); var open=parseFloat(cols[3]); var el=document.getElementById('price_US30'); if(el) el.textContent=close.toLocaleString('en-US',{maximumFractionDigits:0}); var ch=document.getElementById('chg_US30'); if(ch){ var pc=(close-open)/open*100; ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ch.className='pill '+(pc>=0?'up':'down'); } }
-  }).catch(function(){});
-  fetch('https://stooq.com/q/l/?s=^ndx&f=sd2t2ohlcv&h&e=csv').then(function(r){return r.text();}).then(function(t){
-    var lines=t.trim().split('\n'); if(lines.length>1){ var cols=lines[1].split(','); var close=parseFloat(cols[6]); var open=parseFloat(cols[3]); var el=document.getElementById('price_NAS100'); if(el) el.textContent=close.toLocaleString('en-US',{maximumFractionDigits:0}); var ch=document.getElementById('chg_NAS100'); if(ch){ var pc=(close-open)/open*100; ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ch.className='pill '+(pc>=0?'up':'down'); } }
-  }).catch(function(){});
-}
-// Override old Yahoo fetch with fixed one
-fetchLiveMarket = fetchLiveMarketFixed;
-// Run it now
-setTimeout(fetchLiveMarketFixed,300);
-</script><script>
-// REMOVE POPUP - Kill all "fix applied" toasts forever
-(function(){
-  // 1. Hide any popup showing right now
-  var toasts=document.querySelectorAll('.toast, #toast, [class*="toast"]');
-  toasts.forEach(function(t){ t.style.display='none'; t.remove(); });
-  // 2. Override toast() - block debug popups, keep real ones
-  var origToast = window.toast;
-  window.toast = function(msg){
-    if(!msg) return;
-    var m=String(msg).toLowerCase();
-    // Block all my "fix applied" popups
-    if(m.indexOf('fix applied')!==-1 || m.indexOf('reply fix')!==-1 || m.indexOf('market fix')!==-1 || m.indexOf('live market')!==-1 || m.indexOf('pips')!==-1 && m.indexOf('fix')!==-1){
-      return; // Don't show
-    }
-    // For real toasts (Post, Verified, etc) - show only 1.5s then auto-hide, never stack
-    if(origToast) origToast(msg);
-    setTimeout(function(){
-      var ts=document.querySelectorAll('.toast, #toast');
-      ts.forEach(function(t){ t.style.display='none'; });
-    },1500);
-  };
-  // 3. Also kill any old timers that call toast every few seconds
-  // The old Part 10 interval is gone now because we replaced toast - it will call but do nothing
-})();
-</script><style>
-.flowerTick2{display:inline-flex;vertical-align:middle;margin-left:5px;width:18px;height:18px;flex-shrink:0}
-.flowerTick2 svg{width:18px;height:18px;display:block}
-</style>
-<script>
-// EXACT FLOWER FROM PHOTO - Round cloud petals, thick white check
-function flowerExact(color, checkColor){
-  // This SVG is traced from your photo: 8 round petals, soft cloud shape
-  return '<span class="flowerTick2"><svg viewBox="0 0 100 100"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+checkColor+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg></span>';
-}
-function getTickHTMLExact(name){
-  var type = VERIFIED_USERS[name];
-  if(type==='gold') return flowerExact('#FACC15','#000') + '<span class="flowerLabel flowerLabel-gold">GOLD</span>';
-  if(type==='blue') return flowerExact('#1D9BF0','#fff');
-  return '';
-}
-getTickHTML = getTickHTMLExact;
-function applyTicksExact(){
-  // Clear old flowerTick + plain ticks, replace with exact flower
-  document.querySelectorAll('.post b, .post strong').forEach(function(el){
-    var txt=el.textContent.replace('✓','').replace('GOLD','').trim();
-    var first=txt.split(' ')[0];
-    if(VERIFIED_USERS[first]){
-      if(!el.innerHTML.includes('flowerTick2')){
-        el.innerHTML = first + getTickHTMLExact(first);
-      }
-    }
-  });
-  var prof=document.querySelector('.profile-name, .user-name, #profileName');
-  if(prof){
-    var pn=prof.textContent.replace('✓','').replace('GOLD','').trim().split(' ')[0];
-    if(VERIFIED_USERS[pn] && !prof.innerHTML.includes('flowerTick2')){
-      prof.innerHTML = pn + getTickHTMLExact(pn);
-    }
-  }
-}
-setTimeout(applyTicksExact,500);
-setInterval(applyTicksExact,3000);
-</script><style>
-.tick{font-size:14px;margin-left:4px;vertical-align:middle}
-.tick-blue{color:#1D9BF0}
-.tick-gold{color:#FACC15}
-.tick-label{font-size:10px;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle}
-.tick-label-blue{background:#1D9BF022;color:#1D9BF0;border:1px solid #1D9BF0}
-.tick-label-gold{background:#FACC1522;color:#FACC15;border:1px solid #FACC15}
-</style>
-<script>
-// VERIFICATION TICKS - Blue + Gold
-var VERIFIED_USERS = JSON.parse(localStorage.getItem('nh_verified')||'{}');
-// Format: { "Kelvin":"gold", "Johnson":"blue", "J":"gold" }
-function getTickHTML(name){
-  var type = VERIFIED_USERS[name];
-  if(type==='gold') return '<span class="tick tick-gold" title="Gold Verified - Elite / Pro Trader">✓</span><span class="tick-label tick-label-gold">GOLD</span>';
-  if(type==='blue') return '<span class="tick tick-blue" title="Blue Verified - Real Verified Trader">✓</span>';
-  return '';
-}
-function applyTicks(){
-  // Apply to all names in posts / profile
-  document.querySelectorAll('.post b, .post strong, .profile-name, .user-name').forEach(function(el){
-    var name = el.textContent.trim().replace('✓','').replace('GOLD','').trim();
-    // Clean name for matching - first word
-    var first = name.split(' ')[0];
-    if(VERIFIED_USERS[first] && !el.innerHTML.includes('tick-')){
-      el.innerHTML = first + getTickHTML(first) + (name.includes(' ') ? ' '+name.split(' ').slice(1).join(' ') : '');
-    }
-  });
-}
-// Set a user to Blue or Gold - This also sends notification
-function setVerification(userName, type){
-  // type = 'blue' or 'gold' or 'none'
-  if(type==='none'){ delete VERIFIED_USERS[userName]; }
-  else { VERIFIED_USERS[userName]=type; }
-  localStorage.setItem('nh_verified', JSON.stringify(VERIFIED_USERS));
-  applyTicks();
-  // Notify through bell
-  var label = type==='gold' ? 'GOLD VERIFIED - Elite Trader' : type==='blue' ? 'BLUE VERIFIED - Verified Trader' : 'Verification removed';
-  var msg = userName==='You' || userName==='J' ? '✅ You earned '+label+' tick' : '✅ '+userName+' earned '+label+' tick';
-  try{
-    var n=JSON.parse(localStorage.getItem('nh_notifs')||'[]');
-    n.unshift({text:msg, type:'verify', time:Date.now()});
-    localStorage.setItem('nh_notifs', JSON.stringify(n.slice(0,30)));
-    localStorage.setItem('nh_notif_unread', String(parseInt(localStorage.getItem('nh_notif_unread')||'0')+1));
-    if(typeof updateNotifBadge==='function') updateNotifBadge();
-  }catch(e){}
-  toast(msg);
-}
-// Default: You = Gold, Kelvin = Blue (change anytime)
-if(!localStorage.getItem('nh_verified')){
-  VERIFIED_USERS={'J':'gold','Kelvin':'blue'};
-  localStorage.setItem('nh_verified', JSON.stringify(VERIFIED_USERS));
-}
-setTimeout(applyTicks,800);
-setInterval(applyTicks,3000);
-// Helper for you to use:
-// setVerification('Kelvin','gold') - Upgrade Kelvin Blue -> Gold
-// setVerification('Johnson','blue') - Give Johnson Blue
-// setVerification('Kelvin','none') - Remove
-</script><style>
-/* FIX OVERLAP - Only 1 page visible at a time */
-.page, [id^="p-"]{display:none !important}
-.page.active, [id^="p-"].active{display:block !important}
-#searchOverlay,#notifOverlay{display:none !important}
-#searchOverlay.open,#notifOverlay.open{display:block !important}
-/* Stop login screen from showing over Home when logged in */
-body.logged-in #loginPage, body.logged-in .loginScreen{display:none !important}
-</style>
-<script>
-// STOP FLICKER - Clean navigation
-(function(){
-  // 1. Kill all old intervals that re-apply ticks / polls every 3s - that's the flicker
-  // We can't clear unknown IDs, so override the functions to do nothing on repeat
-  var _apply = window.applyTicks; window.applyTicks = function(){};
-  var _apply2 = window.applyTicksFlower; window.applyTicksFlower = function(){};
-  var _apply3 = window.applyTicksExact; window.applyTicksExact = function(){};
-  var _checkPoll = window.checkPollExpiry; window.checkPollExpiry = function(){};
-  // 2. Fix go() - Hide ALL pages, show ONLY one
-  var origGo = window.go;
-  window.go = function(id, btn){
-    // Close overlays first
-    var so=document.getElementById('searchOverlay'); if(so) so.classList.remove('open');
-    var no=document.getElementById('notifOverlay'); if(no) no.classList.remove('open');
-    // Hide all pages
-    document.querySelectorAll('.page, [id^="p-"]').forEach(function(p){ p.classList.remove('active'); p.style.display='none'; });
-    // Show target - try multiple IDs
-    var target = document.getElementById('p-'+id) || document.getElementById(id) || document.querySelector('[data-page="'+id+'"]');
-    if(target){ target.classList.add('active'); target.style.display='block'; }
-    else if(origGo){ origGo(id, btn); }
-    // Update bottom nav active state
-    document.querySelectorAll('.bottomNav button, nav button').forEach(function(b){ b.classList.remove('active'); });
-    if(btn) btn.classList.add('active');
-    window.scrollTo(0,0);
-    // Apply ticks ONCE, not every 3s
-    setTimeout(applyTicksOnce,100);
-  };
-  // 3. Fix search / notif to use .open class, not display block that overlaps
-  window.openSearch = function(){ var e=document.getElementById('searchOverlay'); if(e) e.classList.add('open'); };
-  window.closeSearch = function(){ var e=document.getElementById('searchOverlay'); if(e) e.classList.remove('open'); };
-  window.openNotifs = function(){ var e=document.getElementById('notifOverlay'); if(e) e.classList.add('open'); localStorage.setItem('nh_notif_unread','0'); };
-  window.closeNotifs = function(){ var e=document.getElementById('notifOverlay'); if(e) e.classList.remove('open'); };
-  // 4. Apply ticks ONCE
-  function applyTicksOnce(){
-    var prof=document.querySelector('#profileName, .profile-name');
-    // Profile: Show Gold if you are J / Johnte.rry
-    var nameEl=document.querySelector('.profile-name, #profileName');
-    if(nameEl && (nameEl.textContent.includes('Johnte')||nameEl.textContent.includes('J'))){
-      // Force Gold for owner
-      var v={}; try{ v=JSON.parse(localStorage.getItem('nh_verified')||'{}'); }catch(e){}
-      v['J']='gold'; v['Johnte.rry']='gold'; v['Johnte']='gold';
-      localStorage.setItem('nh_verified', JSON.stringify(v));
-      if(window.VERIFIED_USERS) { VERIFIED_USERS['J']='gold'; VERIFIED_USERS['Johnte.rry']='gold'; }
-      // Update "Not verified yet" text
-      document.querySelectorAll('*').forEach(function(el){
-        if(el.children.length===0 && el.textContent.trim()==='Not verified yet'){
-          el.textContent='Gold Verified - Elite Trader';
-          el.style.color='#FACC15';
-        }
-      });
-    }
-    if(typeof getTickHTML==='function'){
-      document.querySelectorAll('.post b').forEach(function(el){
-        var first=el.textContent.replace('✓','').replace('GOLD','').trim().split(' ')[0];
-        if(window.VERIFIED_USERS && VERIFIED_USERS[first] && !el.innerHTML.includes('flowerTick2')){
-          el.innerHTML = first + getTickHTML(first);
-        }
-      });
-    }
-  }
-  setTimeout(applyTicksOnce,800);
-  // 5. Hide login if already logged in
-  if(localStorage.getItem('nh_user') || localStorage.getItem('nh_logged_in') || document.cookie.includes('user')){
-    document.body.classList.add('logged-in');
-  }
-  // If profile shows "Not verified yet" but you are logged in as Johnte.rry, fix it on Profile tap
-  document.querySelectorAll('button').forEach(function(b){
-    if(b.textContent.trim()==='Profile'){ b.addEventListener('click', function(){ setTimeout(applyTicksOnce,300); }); }
-  });
-  // 6. Fix Market overlapping - Rebuild Market cleanly, no duplicate rows
-  window.fixMarketOverlap=function(){
-    var list=document.getElementById('liveMarketList');
-    if(list){
-      var seen={};
-      list.querySelectorAll('.mrow').forEach(function(r){
-        var id=r.id;
-        if(seen[id]) r.remove(); else seen[id]=1;
-      });
-    }
-    var mt=document.getElementById('marketTime');
-    if(mt && mt.textContent.includes('failed')) mt.textContent='Live - Tap Refresh to update prices';
-  };
-  setTimeout(window.fixMarketOverlap,1000);
-})();
-</script><style>
-.userHeader{cursor:pointer;display:flex;align-items:center;gap:10px}
-.userHeader:active{opacity:.7}
-#userProfileOverlay{position:fixed;inset:0;background:#0B0E17;z-index:9999;display:none;padding:16px;overflow-y:auto}
-#userProfileOverlay.open{display:block !important}
-</style>
-<div id="userProfileOverlay"><button class="btn btn2" onclick="closeUserProfile()">← Back</button><div id="userProfileContent" style="margin-top:14px"></div></div>
-<script>
-// PART 22 - ONE TICK, SAME SHAPE, TAP TO PROFILE
-(function(){
-  // 1. Kill old tick functions that cause double
-  window.applyTicks=function(){}; window.applyTicksFlower=function(){}; window.applyTicksExact=function(){}; window.applyTicksFlower=function(){};
-  // 2. ONE flower shape for BOTH - same as your photo, only colour changes
-  function oneFlower(color, check){
-    return '<span style="display:inline-flex;vertical-align:middle;margin-left:5px;width:18px;height:18px;flex-shrink:0"><svg viewBox="0 0 100 100" style="width:18px;height:18px;display:block"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+check+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M30 51 L43 64 L71 35"/></svg></span>';
-  }
-  function tickFor(name){
-    var v={}; try{ v=JSON.parse(localStorage.getItem('nh_verified')||'{}'); }catch(e){}
-    // Map handles to names
-    if(name==='kelvin_fx') name='Kelvin';
-    if(name==='amara_trades') name='Amara';
-    if(v[name]==='gold') return oneFlower('#FACC15','#000')+'<span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle;background:#FACC1522;color:#FACC15;border:1px solid #FACC15">GOLD</span>';
-    if(v[name]==='blue') return oneFlower('#1D9BF0','#fff');
-    return '';
-  }
-  window.tickFor=tickFor;
-  // Default verified - Kelvin Blue, You Gold, Amara Blue
-  if(!localStorage.getItem('nh_verified_set22')){
-    localStorage.setItem('nh_verified', JSON.stringify({J:'gold','Johnte.rry':'gold','Johnte':'gold','Kelvin':'blue','Amara':'blue'}));
-    localStorage.setItem('nh_verified_set22','1');
-  }
-  // 3. Clean + Apply ONCE - remove all old ticks, add ONE
-  function cleanTicks(){
-    document.querySelectorAll('.post').forEach(function(post){
-      // Find author name - first bold or first line
-      var nameEl=post.querySelector('b, strong, .author, [class*="author"]');
-      if(!nameEl){
-        // Fallback: look for text like "Kelvin" in post header
-        var header=post.querySelector('.postHeader, div');
-        if(header) nameEl=header;
-      }
-      if(!nameEl) return;
-      // Skip if already cleaned
-      if(nameEl.dataset.tickCleaned) return;
-      var raw=nameEl.textContent.replace(/✓/g,'').replace(/GOLD/g,'').trim();
-      var first=raw.split(' ')[0].split('@')[0];
-      // Don't touch if name is not a known user
-      if(!['Kelvin','Amara','J','Johnte','Johnson'].includes(first)) return;
-      nameEl.dataset.tickCleaned='1';
-      // Remove any existing flower SVGs inside - keep only text
-      var cleanText = raw.split('@')[0].trim();
-      var handle = post.textContent.includes('@kelvin_fx') ? '@kelvin_fx' : post.textContent.includes('@amara_trades') ? '@amara_trades' : '';
-      // Rebuild header as tappable
-      nameEl.innerHTML = '<span class="userHeader" onclick="openUserProfile(\''+first+'\')"><span style="font-weight:700">'+cleanText+'</span>'+tickFor(first)+' <span style="color:#94A3B8;font-size:13px;font-weight:400">'+handle+'</span></span>';
-    });
-    // Also make avatar tappable
-    document.querySelectorAll('.post').forEach(function(post){
-      var avatar=post.querySelector('.avatar, [class*="avatar"]');
-      if(avatar && !avatar.dataset.tapHooked){
-        avatar.dataset.tapHooked='1';
-        avatar.style.cursor='pointer';
-        avatar.addEventListener('click', function(){
-          var txt=post.textContent;
-          var who='Kelvin';
-          if(txt.includes('Amara')) who='Amara';
-          if(txt.includes('Johnte')) who='Johnte.rry';
-          openUserProfile(who);
-        });
-      }
-    });
-  }
-  // 4. Profile overlay - Tap Kelvin -> See Kelvin's profile
-  var PROFILES={
-    'Kelvin':{handle:'@kelvin_fx',bio:'Gold trader | Sharing real signals | Risk first',posts:'24',followers:'1.2k',following:'180',tick:'blue',badge:'Blue Verified - Real Trader',color:'#1D9BF0'},
-    'Amara':{handle:'@amara_trades',bio:'Only trade news where Actual beats Forecast + Previous. 68% win rate.',posts:'18',followers:'890',following:'120',tick:'blue',badge:'Blue Verified - Real Trader',color:'#1D9BF0'},
-    'J':{handle:'@Johnte.rry',bio:'Gold trader | Sharing real signals | Risk first',posts:'0',followers:'124',following:'86',tick:'gold',badge:'Gold Verified - Elite / Admin',color:'#FACC15'},
-    'Johnte.rry':{handle:'@Johnte.rry',bio:'Gold trader | Sharing real signals | Risk first',posts:'0',followers:'124',following:'86',tick:'gold',badge:'Gold Verified - Elite / Admin',color:'#FACC15'}
-  };
-  window.openUserProfile=function(name){
-    var p=PROFILES[name]||{handle:'@'+name.toLowerCase(),bio:'Trader on NewsHawk',posts:'0',followers:'0',following:'0',tick:'blue',badge:'Trader',color:'#94A3B8'};
-    var tickHtml = p.tick==='gold' ? oneFlower('#FACC15','#000') : oneFlower('#1D9BF0','#fff');
-    document.getElementById('userProfileContent').innerHTML='<div style="text-align:center"><div style="width:80px;height:80px;border-radius:50%;background:#A855F7;color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto">'+name.charAt(0)+'</div><h2 style="margin-top:12px">'+name+' '+tickHtml+'</h2><p class="mut">'+p.handle+'</p><p style="color:'+p.color+';font-size:13px;margin-top:6px">'+p.badge+'</p><p style="margin-top:10px">'+p.bio+'</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+p.posts+'</b><div class="mut">Posts</div></div><div><b>'+p.followers+'</b><div class="mut">Followers</div></div><div><b>'+p.following+'</b><div class="mut">Following</div></div></div><button class="btn" style="margin-top:18px;width:100%">Follow '+name+'</button><button class="btn btn2" style="margin-top:10px;width:100%" onclick="closeUserProfile();go(\'home\')">View Posts</button></div>';
-    document.getElementById('userProfileOverlay').classList.add('open');
-  };
-  window.closeUserProfile=function(){ document.getElementById('userProfileOverlay').classList.remove('open'); };
-  // Run clean once, and on scroll (new posts)
-  setTimeout(cleanTicks,600);
-  document.addEventListener('scroll', function(){ clearTimeout(window._tickT); window._tickT=setTimeout(cleanTicks,300); }, true);
-})();
-</script></body></html>
+</script>
+</body>
+</html>
