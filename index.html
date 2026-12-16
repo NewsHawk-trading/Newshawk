@@ -42,7 +42,78 @@ function requestVerify(){if(!cur)return toast('Sign In first');req.push({name:cu
 function renderReqs(){var el=$('reqList');if(!req.length){el.innerHTML='No requests';return;}el.innerHTML='';req.forEach(function(r,i){var d=document.createElement('div');d.innerHTML='<b>@'+r.name+'</b> '+r.reason+' <button class="btn" style="width:auto;padding:8px" onclick="approveReq('+i+')">Approve</button>';el.appendChild(d);});}
 function approveReq(i){var r=req[i];req.splice(i,1);renderReqs();if(r.name===curName)$('myStatus').textContent='Verified';toast('@'+r.name+' verified');}
 try{var s=localStorage.getItem('nh_session');if(s&&s!=='admin'){var f=findUser(s);if(f)loginOk(f.email,f.entry.name);}}catch(e){}
-</script></body><style>#topIcons{display:none !important}#topIcons.showIcons{display:flex !important;gap:8px;align-items:center}</style>
+</script></body><script>
+// ALL NEWS - 12 events that all work with Scanner
+var ALL_NEWS=[
+ {n:'NFP - Non-Farm Payrolls',c:'USD',t:'Today 2:30 PM',imp:'High',a:210,f:190,p:195},
+ {n:'CPI - Inflation',c:'USD',t:'Today 2:30 PM',imp:'High',a:2.9,f:2.6,p:2.7},
+ {n:'GDP - Growth',c:'GBP',t:'Tomorrow 10:00 AM',imp:'Medium',a:0.2,f:0.1,p:0.0},
+ {n:'Interest Rate Decision',c:'USD',t:'Friday 8:00 PM',imp:'High',a:5.25,f:5.0,p:5.0},
+ {n:'Retail Sales',c:'USD',t:'Mon 2:30 PM',imp:'High',a:0.6,f:0.4,p:0.3},
+ {n:'PMI - Manufacturing',c:'EUR',t:'Tue 10:00 AM',imp:'Medium',a:52.1,f:50.5,p:49.8},
+ {n:'Jobless Claims',c:'USD',t:'Thu 2:30 PM',imp:'Medium',a:210,f:220,p:225},
+ {n:'PCE - Inflation',c:'USD',t:'Fri 2:30 PM',imp:'High',a:2.8,f:2.6,p:2.7},
+ {n:'FOMC Meeting Minutes',c:'USD',t:'Wed 8:00 PM',imp:'High',a:0,f:0,p:0},
+ {n:'ECB Interest Rate',c:'EUR',t:'Thu 2:15 PM',imp:'High',a:4.25,f:4.0,p:4.0},
+ {n:'BoE Interest Rate',c:'GBP',t:'Thu 1:00 PM',imp:'High',a:5.25,f:5.0,p:5.0},
+ {n:'Unemployment Rate',c:'USD',t:'Fri 2:30 PM',imp:'High',a:3.9,f:4.0,p:4.1}
+];
+function newsResult(a,f,p){
+  if(a>f&&a>p) return {txt:'BUY',cls:'up',arrow:'UP'};
+  if(a<f&&a<p) return {txt:'SELL',cls:'down',arrow:'DOWN'};
+  return {txt:'WAIT',cls:'',arrow:'WAIT'};
+}
+function buildCalendar(){
+  var page=document.getElementById('p-calendar');
+  if(!page) return;
+  var html='<div class="card"><h3>Economic Calendar - All News</h3><p class="mut">12 news events - Tap any to scan, or Scan All at once</p><button class="btn" onclick="scanAllNews()">SCAN ALL NEWS</button><div id="allNewsList" style="margin-top:12px"></div><div id="scanAllOut"></div></div>';
+  page.innerHTML=html;
+  var list=document.getElementById('allNewsList');
+  ALL_NEWS.forEach(function(nw,i){
+    var r=newsResult(nw.a,nw.f,nw.p);
+    var d=document.createElement('div');
+    d.className='news';
+    d.onclick=function(){openNews(nw.n,nw.a,nw.f,nw.p);};
+    d.innerHTML='<b>'+nw.n+'</b><p class="mut">'+nw.t+' - '+nw.c+' - '+nw.imp+' Impact - Forecast '+nw.f+' - Prev '+nw.p+' - Actual '+nw.a+'</p><span class="pill '+r.cls+'">'+r.txt+' '+r.arrow+'</span>';
+    list.appendChild(d);
+  });
+}
+function scanAllNews(){
+  var out=document.getElementById('scanAllOut');
+  if(!out) return;
+  out.innerHTML='<div class="card"><b>Scanning all 12 news...</b><p class="mut" id="scanAllStatus">Starting...</p><div id="scanAllResults"></div></div>';
+  var idx=0;
+  var res=document.getElementById('scanAllResults');
+  function next(){
+    if(idx>=ALL_NEWS.length){
+      document.getElementById('scanAllStatus').textContent='Scan All Complete - Tap any news to see full 10s scan';
+      toast('Scan All Complete');
+      return;
+    }
+    var nw=ALL_NEWS[idx];
+    var r=newsResult(nw.a,nw.f,nw.p);
+    document.getElementById('scanAllStatus').textContent='Scanning '+(idx+1)+'/12 - '+nw.n+'...';
+    var row=document.createElement('div');
+    row.className='mrow';
+    row.innerHTML='<div><b>'+nw.n+'</b><div class="mut">'+nw.c+' - Actual '+nw.a+' / Forecast '+nw.f+' / Prev '+nw.p+'</div></div><div><span class="pill '+r.cls+'">'+r.txt+' '+r.arrow+'</span></div>';
+    res.appendChild(row);
+    idx++;
+    setTimeout(next,400);
+  }
+  next();
+}
+// Build calendar after page loads
+setTimeout(buildCalendar,300);
+// Make single scan also show pair logic
+var oldStartScan=startScan;
+startScan=function(){
+  var a=parseFloat(document.getElementById('actual').value);
+  var f=parseFloat(document.getElementById('forecast').value);
+  var p=parseFloat(document.getElementById('previous').value);
+  if(isNaN(a)||isNaN(f)||isNaN(p)) return toast('Fill Actual, Forecast, Previous');
+  oldStartScan();
+};
+</script><style>#topIcons{display:none !important}#topIcons.showIcons{display:flex !important;gap:8px;align-items:center}</style>
 <script>
 // 1. HIDE TOP ICONS UNTIL SIGN IN
 (function(){
