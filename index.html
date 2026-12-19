@@ -11,7 +11,7 @@
 .tabs{display:flex;gap:8px;margin-top:14px}.tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700;border:none}.tab.active{background:#A855F7;color:#fff}
 label{display:block;color:#94A3B8;font-size:13px;margin:12px 0 6px}
 input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:13px;border-radius:12px;font-size:16px}
-.btn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;margin-top:16px;border:none}
+.btn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;margin-top:14px;border:none}
 .adminBtn{background:#FACC15;color:#000;padding:9px 12px;border-radius:20px;font-weight:700;border:none;font-size:12px}
 .menuBtn{background:#131827;color:#fff;border:1px solid #232B3D;padding:9px 12px;border-radius:20px;font-weight:700;font-size:12px}
 .sub{color:#94A3B8;font-size:13px}
@@ -22,12 +22,14 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 .removeBtn{flex:1;background:#131827;color:#F87171;border:1px solid #EF4444;padding:11px;border-radius:12px;font-weight:700}
 .flower{width:18px;height:18px;vertical-align:middle;margin-left:4px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:none;z-index:10}
-.nav button{flex:1;padding:14px 0 16px;background:none;border:none;color:#94A3B8;font-weight:700;font-size:12px}
-.nav button.active{color:#fff}
-.page{display:none;padding-bottom:80px}.page.active{display:block}
+.nav button{flex:1;padding:8px 0 10px;background:none;border:none;color:#94A3B8;font-weight:700;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button.active{color:#fff}.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button.active svg{stroke:#A855F7}
+.page{display:none;padding-bottom:90px}.page.active{display:block}
 .post{background:#131827;border:1px solid #232B3D;border-radius:16px;padding:14px;margin-top:12px}
 .result{display:none;background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:14px;margin-top:12px}.result.show{display:block}
-.sRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E293B;font-size:14px}
+.sRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E293B}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:16px;text-align:center}
 </style></head><body>
 
 <div id="auth" class="box">
@@ -63,65 +65,55 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 
 <div id="page-calendar" class="page"><h3 style="margin-top:14px">Economic Calendar</h3><div id="calList"></div></div>
 
-<!-- SCAN AS BEFORE -->
 <div id="page-scan" class="page">
-<h3 style="margin-top:14px">Smart Scanner</h3>
-<p class="sub">Enter news numbers. Scanner tells you valid or skip.</p>
+<h3 style="margin-top:14px">Smart Scanner</h3><p class="sub">Enter news numbers. Valid or skip.</p>
 <div class="card">
-<label>News Event</label>
-<select id="scanEvent">
-<option>NFP - Non Farm Payrolls</option>
-<option>CPI - Inflation</option>
-<option>Interest Rate Decision</option>
-<option>GDP</option>
-<option>Retail Sales</option>
-</select>
-<label>Pair</label>
-<select id="scanPair">
-<option>XAUUSD - Gold</option>
-<option>EURUSD</option>
-<option>GBPUSD</option>
-<option>USDJPY</option>
-<option>US30</option>
-</select>
+<label>News Event</label><select id="scanEvent"><option>NFP - Non Farm Payrolls</option><option>CPI - Inflation</option><option>Interest Rate Decision</option><option>GDP</option><option>Retail Sales</option></select>
+<label>Pair</label><select id="scanPair"><option>XAUUSD - Gold</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US30</option></select>
 <div style="display:flex;gap:8px">
 <div style="flex:1"><label>Actual</label><input id="scanA" type="number" placeholder="210"></div>
 <div style="flex:1"><label>Forecast</label><input id="scanF" type="number" placeholder="180"></div>
-<div style="flex:1"><label>Previous</label><input id="scanP" type="number" placeholder="170"></div>
-</div>
+<div style="flex:1"><label>Previous</label><input id="scanP" type="number" placeholder="170"></div></div>
 <button type="button" class="btn" onclick="runScanner()">Scan News</button>
-<div class="result" id="scanRes"></div>
-</div>
-
-<h3 style="margin-top:20px">Risk Calculator</h3>
-<p class="sub">Get lot size, risk and reward.</p>
+<div class="result" id="scanRes"></div></div>
+<h3 style="margin-top:20px">Risk Calculator</h3><p class="sub">Lot size, risk and reward.</p>
 <div class="card">
 <label>Account Balance ($)</label><input id="balInput" type="number" value="1000">
 <label>Risk %</label><input id="riskInput" type="number" value="1">
 <label>Entry Price</label><input id="entryInput" type="number" placeholder="2640">
 <label>Stop Loss Price</label><input id="slInput" type="number" placeholder="2632">
 <label>Take Profit Price</label><input id="tpInput" type="number" placeholder="2660">
-<label>Pair Type</label>
-<select id="pairType">
-<option value="gold">Gold / XAUUSD</option>
-<option value="forex">Forex</option>
-<option value="us30">US30</option>
-</select>
+<label>Pair Type</label><select id="pairType"><option value="gold">Gold / XAUUSD</option><option value="forex">Forex</option><option value="us30">US30</option></select>
 <button type="button" class="btn" onclick="runCalc()">Calculate</button>
-<div class="result" id="calcRes"></div>
-</div>
+<div class="result" id="calcRes"></div></div>
 </div>
 
 <div id="page-market" class="page"><h3 style="margin-top:14px">Market</h3><div id="marketList"></div></div>
 
+<!-- PROFILE AS BEFORE -->
 <div id="page-profile" class="page">
 <div class="card" style="text-align:center">
-<div id="homeAvatar" style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:auto">J</div>
+<div id="homeAvatar" style="width:84px;height:84px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin:auto">J</div>
 <h2 id="homeName" style="margin-top:12px">johnte</h2>
 <p class="sub" id="homeHandle">@johnte</p>
-<button type="button" class="btn" onclick="openMenu()">Menu - Verification / Suggestion</button>
-<button type="button" class="btn" style="background:#131827;border:1px solid #232B3D" onclick="logout()">Log Out</button>
-</div></div>
+<p id="verifyLabel" style="margin-top:6px;font-size:13px"></p>
+<p id="homeBio" style="margin-top:10px">Gold trader | Sharing real signals | Risk first</p>
+<div class="stats">
+<div><b id="statPosts">0</b><div class="sub">Posts</div></div>
+<div><b id="statFollowers">124</b><div class="sub">Followers</div></div>
+<div><b id="statFollowing">86</b><div class="sub">Following</div></div>
+</div>
+<button type="button" class="btn" onclick="toggleEdit()">Edit Profile</button>
+<div id="editBox" style="display:none;text-align:left">
+<label>Bio</label><textarea id="bioInput">Gold trader | Sharing real signals | Risk first</textarea>
+<button type="button" class="btn" onclick="saveBio()">Save Bio</button>
+</div>
+<button type="button" class="btn" style="background:#131827;border:1px solid #232B3D" onclick="openMenu()">Menu - Verification / Suggestion</button>
+<button type="button" class="btn" style="background:#450a0a;border:1px solid #EF4444" onclick="logout()">Log Out</button>
+</div>
+<h3 style="margin-top:18px">My Posts</h3>
+<div id="myPosts"></div>
+</div>
 </div>
 
 <div id="menuBox" class="box">
@@ -159,36 +151,35 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 </div></div>
 
 <div class="nav" id="navBar">
-<button type="button" class="active" onclick="showPage('home',this)">Home</button>
-<button type="button" onclick="showPage('calendar',this)">Calendar</button>
-<button type="button" onclick="showPage('scan',this)">Scan</button>
-<button type="button" onclick="showPage('market',this)">Market</button>
-<button type="button" onclick="showPage('profile',this)">Profile</button>
+<button type="button" class="active" onclick="showPage('home',this)"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
+<button type="button" onclick="showPage('calendar',this)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+<button type="button" onclick="showPage('scan',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Scan</span></button>
+<button type="button" onclick="showPage('market',this)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 14l6-6 4 4 6-7"/></svg><span>Market</span></button>
+<button type="button" onclick="showPage('profile',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
 </div>
 
 <script>
 function el(id){return document.getElementById(id);}
-var mode='in',me='johnte',fromApp=false;
-var users=[{username:'kelvin_fx',tick:'blue'},{username:'amara_trades',tick:'blue'},{username:'johnte',tick:'gold'}];
+var mode='in',me='johnte',fromApp=false,bio='Gold trader | Sharing real signals | Risk first';
+var users=[{username:'kelvin_fx',tick:'blue',followers:842,following:120},{username:'amara_trades',tick:'blue',followers:621,following:98},{username:'johnte',tick:'gold',followers:124,following:86}];
 var posts=[{username:'kelvin_fx',tick:'blue',text:'Gold above 2640. NFP beat = push to 2660.',likes:43},{username:'amara_trades',tick:'blue',text:'Only trade Actual beats BOTH Forecast + Previous.',likes:21}];
 var requests=[{username:'david_fx',want:'blue',text:'Please give me Blue'}];
 var suggestions=[{username:'kelvin_fx',text:'Add US30 scanner'}];
-var eventsData=[{t:'10:00 NFP - Non Farm Payrolls',d:'USD | XAUUSD | Forecast 180K | Previous 170K'},{t:'11:30 CPI - Inflation',d:'USD | XAUUSD | Forecast 3.1%'},{t:'13:00 ECB Rate',d:'EUR | EURUSD'}];
-var marketData=[{p:'XAUUSD Gold',v:'2642.50 +0.42%'},{p:'EURUSD',v:'1.0842 -0.12%'},{p:'GBPUSD',v:'1.2715 +0.18%'},{p:'US30',v:'39120 -0.31%'}];
+var eventsData=[{t:'10:00 NFP',d:'USD | XAUUSD | Forecast 180K'},{t:'11:30 CPI',d:'USD | XAUUSD'}];
+var marketData=[{p:'XAUUSD Gold',v:'2642.50 +0.42%'},{p:'EURUSD',v:'1.0842 -0.12%'},{p:'US30',v:'39120 -0.31%'}];
 
 function switchTab(m){mode=m;el('tabIn').className=m==='in'?'tab active':'tab';el('tabUp').className=m==='up'?'tab active':'tab';el('signinFields').style.display=m==='in'?'block':'none';el('signupFields').style.display=m==='up'?'block':'none';el('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
 function showMsg(t){var b=el('msgBox');b.style.display='block';b.textContent=t;b.style.background='#450a0a';b.style.color='#F87171';}
 function doAuth(){
  var pass=el('passwordInput').value.trim(),u='';
- if(pass.length<4){showMsg('Password 4+ e.g. 1234');return;}
+ if(pass.length<4){showMsg('Password 4+');return;}
  if(mode==='in'){
   var lv=el('loginVal').value.trim().toLowerCase();
   if(!lv){showMsg('Type username or email');return;}
   u=lv.indexOf('@')>-1?lv.split('@')[0]:lv.replace('@','');
  }else{
   u=el('usernameInput').value.trim().toLowerCase().replace('@','');
-  if(u.length<3){showMsg('Username 3+ letters');return;}
-  if(el('signupEmail').value.indexOf('@')===-1){showMsg('Type correct email');return;}
+  if(u.length<3||el('signupEmail').value.indexOf('@')===-1){showMsg('Check username and email');return;}
  }
  me=u;el('auth').style.display='none';el('appBox').style.display='block';el('navBar').style.display='flex';
  el('reqUser').value=u;renderAll();showPage('home');
@@ -202,15 +193,31 @@ function showPage(p,btn){
  for(var i=0;i<b.length;i++)b[i].className='';
  var map={home:0,calendar:1,scan:2,market:3,profile:4};
  if(btn)btn.className='active';else b[map[p]].className='active';
+ if(p==='profile')renderProfile();
  window.scrollTo(0,0);
 }
 function flower(c,ch){return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+c+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+ch+'" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>';}
 function tickHTML(t){
- if(t==='gold')return flower('#FACC15','#000')+' <span style="color:#FACC15;font-size:11px;font-weight:700">GOLDEN</span>';
- if(t==='blue')return flower('#1D9BF0','#fff')+' <span style="color:#1D9BF0;font-size:11px;font-weight:700">BLUE</span>';
+ if(t==='gold')return flower('#FACC15','#000');
+ if(t==='blue')return flower('#1D9BF0','#fff');
  return '';
 }
-function myTick(){for(var i=0;i<users.length;i++){if(users[i].username===me)return users[i].tick;}return 'none';}
+function myUser(){for(var i=0;i<users.length;i++){if(users[i].username===me)return users[i];}return {username:me,tick:'none',followers:0,following:0};}
+function renderProfile(){
+ var u=myUser(),count=0,h='';
+ for(var i=0;i<posts.length;i++){if(posts[i].username===me){count++;h+='<div class="post"><b>'+me+'</b>'+tickHTML(u.tick)+'<p style="margin-top:8px">'+posts[i].text+'</p><p class="sub">Like '+posts[i].likes+'</p></div>';}}
+ el('homeAvatar').textContent=me.charAt(0).toUpperCase();
+ el('homeName').innerHTML=me+tickHTML(u.tick);
+ el('homeHandle').textContent='@'+me;
+ el('verifyLabel').innerHTML=u.tick==='gold'?'<span style="color:#FACC15">Golden Verified - Elite Trader</span>':u.tick==='blue'?'<span style="color:#1D9BF0">Blue Verified Trader</span>':'<span class="sub">Not verified - Request in Menu</span>';
+ el('homeBio').textContent=bio;
+ el('statPosts').textContent=count;
+ el('statFollowers').textContent=u.followers;
+ el('statFollowing').textContent=u.following;
+ el('myPosts').innerHTML=h||'<p class="sub" style="margin-top:10px">No posts yet. Post from Home, it will show here.</p>';
+}
+function toggleEdit(){el('editBox').style.display=el('editBox').style.display==='none'?'block':'none';el('bioInput').value=bio;}
+function saveBio(){bio=el('bioInput').value.trim()||bio;el('editBox').style.display='none';renderProfile();}
 function renderAll(){
  var h='';
  for(var i=0;i<posts.length;i++)h+='<div class="post"><b>'+posts[i].username+'</b>'+tickHTML(posts[i].tick)+'<p style="margin-top:8px">'+posts[i].text+'</p><p class="sub">Like '+posts[i].likes+'</p></div>';
@@ -219,88 +226,32 @@ function renderAll(){
  el('calList').innerHTML=h;
  h='';for(var i=0;i<marketData.length;i++)h+='<div class="post"><b>'+marketData[i].p+'</b><p class="sub">'+marketData[i].v+'</p></div>';
  el('marketList').innerHTML=h;
- el('homeAvatar').textContent=me.charAt(0).toUpperCase();
- el('homeName').innerHTML=me+tickHTML(myTick());
- el('homeHandle').textContent='@'+me;
+ renderProfile();
 }
-function addPost(){var t=el('compText').value.trim();if(!t)return;posts.unshift({username:me,tick:myTick(),text:t,likes:0});el('compText').value='';renderAll();}
+function addPost(){var t=el('compText').value.trim();if(!t)return;posts.unshift({username:me,tick:myUser().tick,text:t,likes:0});el('compText').value='';renderAll();}
 function runScanner(){
  var A=parseFloat(el('scanA').value),F=parseFloat(el('scanF').value),P=parseFloat(el('scanP').value);
  var box=el('scanRes');box.className='result show';
  if(isNaN(A)||isNaN(F)||isNaN(P)){box.innerHTML='Fill Actual, Forecast and Previous';return;}
- var v,c,advice;
- if(A>F&&A>P){v='VALID TRADE - STRONG';c='#22C55E';advice='Actual beats BOTH Forecast and Previous. NewsHawk rule met.';}
- else if(A>F||A>P){v='WEAK - BE CAREFUL';c='#F59E0B';advice='Beats only one. Not clean.';}
- else{v='SKIP - NO TRADE';c='#EF4444';advice='Below Forecast and Previous. Skip.';}
- box.innerHTML='<div class="sRow"><span>Event</span><b>'+el('scanEvent').value+'</b></div>'
- +'<div class="sRow"><span>Pair</span><b>'+el('scanPair').value+'</b></div>'
- +'<div class="sRow"><span>Actual</span><b>'+A+'</b></div>'
- +'<div class="sRow"><span>Forecast</span><b>'+F+'</b></div>'
- +'<div class="sRow"><span>Previous</span><b>'+P+'</b></div>'
- +'<div style="border:1px solid '+c+';color:'+c+';padding:12px;border-radius:12px;text-align:center;font-weight:700;margin-top:12px">'+v+'</div>'
- +'<p class="sub" style="margin-top:10px">'+advice+'</p>';
+ var v=A>F&&A>P?'VALID TRADE - STRONG':A>F||A>P?'WEAK - BE CAREFUL':'SKIP - NO TRADE';
+ var c=A>F&&A>P?'#22C55E':A>F||A>P?'#F59E0B':'#EF4444';
+ box.innerHTML='<div class="sRow"><span>Event</span><b>'+el('scanEvent').value+'</b></div><div class="sRow"><span>Pair</span><b>'+el('scanPair').value+'</b></div><div class="sRow"><span>Actual</span><b>'+A+'</b></div><div class="sRow"><span>Forecast</span><b>'+F+'</b></div><div class="sRow"><span>Previous</span><b>'+P+'</b></div><div style="border:1px solid '+c+';color:'+c+';padding:12px;border-radius:12px;text-align:center;font-weight:700;margin-top:12px">'+v+'</div>';
 }
 function runCalc(){
- var bal=parseFloat(el('balInput').value),riskPct=parseFloat(el('riskInput').value);
- var entry=parseFloat(el('entryInput').value),sl=parseFloat(el('slInput').value),tp=parseFloat(el('tpInput').value);
+ var bal=parseFloat(el('balInput').value),rp=parseFloat(el('riskInput').value),en=parseFloat(el('entryInput').value),sl=parseFloat(el('slInput').value),tp=parseFloat(el('tpInput').value);
  var box=el('calcRes');box.className='result show';
- if(isNaN(bal)||isNaN(riskPct)||isNaN(entry)||isNaN(sl)||isNaN(tp)){box.innerHTML='Fill all fields';return;}
- var risk=bal*riskPct/100,sd=Math.abs(entry-sl),td=Math.abs(tp-entry);
- var rr=sd?td/sd:0,per=el('pairType').value==='gold'?100:el('pairType').value==='forex'?10:1;
- var lot=sd?risk/(sd*per):0;
- box.innerHTML='<div class="sRow"><span>Risk Amount</span><b>$'+risk.toFixed(2)+'</b></div>'
- +'<div class="sRow"><span>Stop Loss Distance</span><b>'+sd.toFixed(2)+'</b></div>'
- +'<div class="sRow"><span>Take Profit Distance</span><b>'+td.toFixed(2)+'</b></div>'
- +'<div class="sRow"><span>Risk Reward</span><b>1 : '+rr.toFixed(2)+'</b></div>'
- +'<div class="sRow"><span>Lot Size</span><b style="color:#A855F7">'+lot.toFixed(2)+' lots</b></div>'
- +'<div class="sRow"><span>Potential Profit</span><b style="color:#22C55E">$'+(risk*rr).toFixed(2)+'</b></div>'
- +'<div class="sRow"><span>Potential Loss</span><b style="color:#EF4444">-$'+risk.toFixed(2)+'</b></div>';
+ if(isNaN(bal)||isNaN(en)||isNaN(sl)||isNaN(tp)){box.innerHTML='Fill all fields';return;}
+ var risk=bal*rp/100,sd=Math.abs(en-sl),rr=sd?Math.abs(tp-en)/sd:0,lot=sd?risk/(sd*(el('pairType').value==='gold'?100:10)):0;
+ box.innerHTML='<div class="sRow"><span>Risk</span><b>$'+risk.toFixed(2)+'</b></div><div class="sRow"><span>RR</span><b>1:'+rr.toFixed(2)+'</b></div><div class="sRow"><span>Lot Size</span><b>'+lot.toFixed(2)+' lots</b></div><div class="sRow"><span>Profit</span><b style="color:#22C55E">$'+(risk*rr).toFixed(2)+'</b></div>';
 }
 function openMenu(){el('appBox').style.display='none';el('navBar').style.display='none';el('menuBox').style.display='block';}
 function closeMenu(){el('menuBox').style.display='none';el('appBox').style.display='block';el('navBar').style.display='flex';}
 function menuShow(t){var b=el('menuMsg');b.style.display='block';b.textContent=t;b.style.background='#14532D';b.style.color='#86EFAC';}
-function sendRequest(want){
- var t=el('reqText').value.trim();if(!t){menuShow('Type why');return;}
- requests.unshift({username:me,want:want,text:t});el('reqText').value='';menuShow('Request sent to Admin');
-}
-function sendSuggestion(){
- var t=el('sugText').value.trim();if(!t){menuShow('Type suggestion');return;}
- suggestions.unshift({username:me,text:t});el('sugText').value='';menuShow('Suggestion sent to Admin');
-}
-function openAdmin(){
- fromApp=el('appBox').style.display==='block'||el('menuBox').style.display==='block';
- el('auth').style.display='none';el('appBox').style.display='none';el('menuBox').style.display='none';el('navBar').style.display='none';
- el('adminBox').style.display='block';
-}
-function closeAdmin(){
- el('adminBox').style.display='none';el('adminPass').value='';
- if(fromApp){el('appBox').style.display='block';el('navBar').style.display='flex';renderAll();}
- else el('auth').style.display='block';
-}
-function doAdmin(){
- if(el('adminPass').value!=='admin'+'123'){el('adminMsg').textContent='Wrong password';return;}
- el('adminPass').value='';el('adminLogin').style.display='none';el('adminHome').style.display='block';renderAdmin();
-}
+function sendRequest(w){var t=el('reqText').value.trim();if(!t){menuShow('Type why');return;}requests.unshift({username:me,want:w,text:t});el('reqText').value='';menuShow('Request sent to Admin');}
+function sendSuggestion(){var t=el('sugText').value.trim();if(!t){menuShow('Type suggestion');return;}suggestions.unshift({username:me,text:t});el('sugText').value='';menuShow('Suggestion sent');}
+function openAdmin(){fromApp=el('appBox').style.display==='block'||el('menuBox').style.display==='block';el('auth').style.display='none';el('appBox').style.display='none';el('menuBox').style.display='none';el('navBar').style.display='none';el('adminBox').style.display='block';}
+function closeAdmin(){el('adminBox').style.display='none';el('adminPass').value='';if(fromApp){el('appBox').style.display='block';el('navBar').style.display='flex';renderAll();}else el('auth').style.display='block';}
+function doAdmin(){if(el('adminPass').value!=='admin'+'123'){el('adminMsg').textContent='Wrong password';return;}el('adminPass').value='';el('adminLogin').style.display='none';el('adminHome').style.display='block';renderAdmin();}
 function renderAdmin(){
  var h='';
- for(var i=0;i<requests.length;i++)h+='<div class="post"><b>@'+requests[i].username+'</b> wants '+requests[i].want+'<p>'+requests[i].text+'</p><div class="row"><button type="button" class="blueBtn" onclick="approveReq('+i+',\'blue\')">Approve Blue</button><button type="button" class="goldBtn" onclick="approveReq('+i+',\'gold\')">Approve Golden</button></div></div>';
- el('requestList').innerHTML=h||'<p class="sub">No requests</p>';
- h='';for(var i=0;i<suggestions.length;i++)h+='<div class="post"><b>@'+suggestions[i].username+'</b><p>'+suggestions[i].text+'</p></div>';
- el('suggestionList').innerHTML=h;
- h='';for(var i=0;i<users.length;i++)h+='<div class="post"><b>'+users[i].username+'</b>'+tickHTML(users[i].tick)+'<div class="row"><button type="button" class="blueBtn" onclick="setVerify('+i+',\'blue\')">Blue</button><button type="button" class="goldBtn" onclick="setVerify('+i+',\'gold\')">Golden</button><button type="button" class="removeBtn" onclick="setVerify('+i+',\'none\')">Remove</button></div></div>';
- el('userList').innerHTML=h;
-}
-function approveReq(i,t){
- var name=requests[i].username,found=false;
- for(var j=0;j<users.length;j++){if(users[j].username===name){users[j].tick=t;found=true;}}
- if(!found)users.push({username:name,tick:t});
- requests.splice(i,1);renderAdmin();
-}
-function setVerify(i,t){users[i].tick=t;renderAdmin();}
-function giveVerify(t){
- var name=el('verifyUser').value.trim().toLowerCase().replace('@','');if(!name)return;
- for(var i=0;i<users.length;i++){if(users[i].username===name){setVerify(i,t);return;}}
- users.push({username:name,tick:t});renderAdmin();
-}
-</script>
-</body></html>
+ for(var i=0;i<requests.length;i++)h+='<div class="post"><b>@'+requests[i].username+'</b> wants '+reques
