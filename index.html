@@ -1,257 +1,169 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NewsHawk</title>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NewsHawk</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}body{background:#0B0E17;color:#fff}
-.box{max-width:460px;margin:auto;padding:18px}
-#adminBox,#appBox,#menuBox{display:none}
-.hero{background:#A855F7;border-radius:20px;padding:22px;margin-top:14px}
+.box{max-width:460px;margin:auto;padding:18px}#appBox,#menuBox,#adminBox{display:none}
 .card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:16px;margin-top:14px}
-.tabs{display:flex;gap:8px;margin-top:14px}.tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700;border:none}.tab.active{background:#A855F7;color:#fff}
+.hero{background:#A855F7;border-radius:20px;padding:22px;margin-top:14px}
 label{display:block;color:#94A3B8;font-size:13px;margin:12px 0 6px}
 input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:13px;border-radius:12px;font-size:16px}
 .btn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;margin-top:14px;border:none}
-.adminBtn{background:#FACC15;color:#000;padding:9px 12px;border-radius:20px;font-weight:700;border:none;font-size:12px}
-.menuBtn{background:#131827;color:#fff;border:1px solid #232B3D;padding:9px 12px;border-radius:20px;font-weight:700;font-size:12px}
-.sub{color:#94A3B8;font-size:13px}
-#msgBox,#menuMsg{display:none;margin-top:10px;padding:10px;border-radius:10px;text-align:center;font-size:13px}
-.row{display:flex;gap:8px;margin-top:10px}
-.blueBtn{flex:1;background:#1D9BF0;color:#fff;padding:11px;border-radius:12px;font-weight:700;border:none}
-.goldBtn{flex:1;background:#FACC15;color:#000;padding:11px;border-radius:12px;font-weight:700;border:none}
-.removeBtn{flex:1;background:#131827;color:#F87171;border:1px solid #EF4444;padding:11px;border-radius:12px;font-weight:700}
-.flower{width:18px;height:18px;vertical-align:middle;margin-left:4px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:none;z-index:10}
-.nav button{flex:1;padding:8px 0 10px;background:none;border:none;color:#94A3B8;font-weight:700;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.nav button.active{color:#fff}.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sub{color:#94A3B8;font-size:13px}.row{display:flex;gap:8px;margin-top:10px}
+.blue{flex:1;background:#1D9BF0;color:#fff;padding:11px;border-radius:12px;font-weight:700;border:none}
+.gold{flex:1;background:#FACC15;color:#000;padding:11px;border-radius:12px;font-weight:700;border:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:none}
+.nav button{flex:1;padding:8px 0;background:none;border:none;color:#94A3B8;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button.active{color:#fff}.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .nav button.active svg{stroke:#A855F7}
 .page{display:none;padding-bottom:90px}.page.active{display:block}
 .post{background:#131827;border:1px solid #232B3D;border-radius:16px;padding:14px;margin-top:12px}
-.result{display:none;background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:14px;margin-top:12px}.result.show{display:block}
-.sRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E293B}
-.stats{display:flex;justify-content:center;gap:28px;margin-top:16px;text-align:center}
+.flower{width:18px;height:18px;vertical-align:middle}
 </style></head><body>
 
 <div id="auth" class="box">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div><h1>News<span style="color:#A855F7">Hawk</span></h1><p class="sub">Trade Smarter</p></div>
-<button type="button" class="adminBtn" onclick="openAdmin()">Admin Panel</button></div>
+<div style="display:flex;justify-content:space-between"><h1>News<span style="color:#A855F7">Hawk</span></h1>
+<button class="gold" style="flex:none;padding:9px 12px" onclick="openAdmin()">Admin Panel</button></div>
 <div class="hero"><h2>Trade smarter with news, signals and community</h2></div>
 <div class="card"><h3>Welcome back</h3>
-<div class="tabs">
-<button type="button" class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button>
-<button type="button" class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button></div>
-<div id="signinFields"><label>Email or Username</label><input id="loginVal" placeholder="johnte"></div>
-<div id="signupFields" style="display:none">
-<label>Username - Only this shows on profile</label><input id="usernameInput" placeholder="johnte">
-<label>Email - Only for sign in and sign up</label><input id="signupEmail" placeholder="john@gmail.com"></div>
-<label>Password</label><input id="passwordInput" type="password" placeholder="Password">
-<div id="msgBox"></div>
-<button type="button" class="btn" id="authBtn" onclick="doAuth()">Sign In</button>
-</div></div>
+<div class="row"><button class="btn" id="tabIn" onclick="switchTab('in')">Sign In</button>
+<button class="btn" id="tabUp" style="background:#0B0E17" onclick="switchTab('up')">Sign Up</button></div>
+<div id="inF"><label>Email or Username</label><input id="loginVal" placeholder="johnte"></div>
+<div id="upF" style="display:none"><label>Username only on profile</label><input id="userIn" placeholder="johnte">
+<label>Email only for sign in/up</label><input id="emailIn" placeholder="john@gmail.com"></div>
+<label>Password</label><input id="passIn" type="password">
+<p id="msg" style="color:#F87171;margin-top:10px"></p>
+<button class="btn" id="authBtn" onclick="doAuth()">Sign In</button></div></div>
 
 <div id="appBox" class="box">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2>News<span style="color:#A855F7">Hawk</span></h2>
-<div style="display:flex;gap:6px">
-<button type="button" class="menuBtn" onclick="openMenu()">Menu</button>
-<button type="button" class="adminBtn" onclick="openAdmin()">Admin</button></div></div>
+<div style="display:flex;justify-content:space-between"><h2>News<span style="color:#A855F7">Hawk</span></h2>
+<div><button class="btn" style="width:auto;padding:9px 12px;margin:0" onclick="openMenu()">Menu</button>
+<button class="gold" style="flex:none;padding:9px 12px" onclick="openAdmin()">Admin</button></div></div>
 
 <div id="page-home" class="page active">
-<button type="button" class="btn" onclick="showPage('scan')">Scan This Trade</button>
+<button class="btn" onclick="showPage('scan')">Scan This Trade</button>
 <div class="card"><textarea id="compText" placeholder="Share a trade idea..."></textarea>
-<button type="button" class="btn" onclick="addPost()">Post</button></div>
-<div id="feed"></div></div>
+<button class="btn" onclick="addPost()">Post</button></div><div id="feed"></div></div>
 
-<div id="page-calendar" class="page"><h3 style="margin-top:14px">Economic Calendar</h3><div id="calList"></div></div>
+<div id="page-calendar" class="page"><h3 style="margin-top:14px">Economic Calendar</h3>
+<div class="post"><b>10:00 NFP</b><p class="sub">USD | XAUUSD | Forecast 180K</p></div>
+<div class="post"><b>11:30 CPI</b><p class="sub">USD | XAUUSD | Forecast 3.1%</p></div></div>
 
-<div id="page-scan" class="page">
-<h3 style="margin-top:14px">Smart Scanner</h3><p class="sub">Enter news numbers. Valid or skip.</p>
-<div class="card">
-<label>News Event</label><select id="scanEvent"><option>NFP - Non Farm Payrolls</option><option>CPI - Inflation</option><option>Interest Rate Decision</option><option>GDP</option><option>Retail Sales</option></select>
-<label>Pair</label><select id="scanPair"><option>XAUUSD - Gold</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US30</option></select>
-<div style="display:flex;gap:8px">
-<div style="flex:1"><label>Actual</label><input id="scanA" type="number" placeholder="210"></div>
+<div id="page-scan" class="page"><h3 style="margin-top:14px">Smart Scanner</h3>
+<div class="card"><label>News Event</label>
+<select id="scanEvent"><option>NFP - Non Farm Payrolls</option><option>CPI - Inflation</option><option>Interest Rate Decision</option><option>GDP</option></select>
+<label>Pair</label><select id="scanPair"><option>XAUUSD - Gold</option><option>EURUSD</option><option>GBPUSD</option><option>US30</option></select>
+<div style="display:flex;gap:8px"><div style="flex:1"><label>Actual</label><input id="scanA" type="number" placeholder="210"></div>
 <div style="flex:1"><label>Forecast</label><input id="scanF" type="number" placeholder="180"></div>
 <div style="flex:1"><label>Previous</label><input id="scanP" type="number" placeholder="170"></div></div>
-<button type="button" class="btn" onclick="runScanner()">Scan News</button>
-<div class="result" id="scanRes"></div></div>
-<h3 style="margin-top:20px">Risk Calculator</h3><p class="sub">Lot size, risk and reward.</p>
-<div class="card">
-<label>Account Balance ($)</label><input id="balInput" type="number" value="1000">
-<label>Risk %</label><input id="riskInput" type="number" value="1">
-<label>Entry Price</label><input id="entryInput" type="number" placeholder="2640">
-<label>Stop Loss Price</label><input id="slInput" type="number" placeholder="2632">
-<label>Take Profit Price</label><input id="tpInput" type="number" placeholder="2660">
-<label>Pair Type</label><select id="pairType"><option value="gold">Gold / XAUUSD</option><option value="forex">Forex</option><option value="us30">US30</option></select>
-<button type="button" class="btn" onclick="runCalc()">Calculate</button>
-<div class="result" id="calcRes"></div></div>
+<button class="btn" onclick="runScanner()">Scan News</button><p id="scanRes" style="margin-top:12px;text-align:center;font-weight:700"></p></div>
+<h3 style="margin-top:18px">Risk Calculator</h3>
+<div class="card"><label>Account Balance ($)</label><input id="bal" type="number" value="1000">
+<label>Risk %</label><input id="risk" type="number" value="1">
+<label>Entry Price</label><input id="entry" type="number" placeholder="2640">
+<label>Stop Loss Price</label><input id="sl" type="number" placeholder="2632">
+<label>Take Profit Price</label><input id="tp" type="number" placeholder="2660">
+<label>Pair Type</label><select id="pairType"><option value="gold">Gold / XAUUSD</option><option value="forex">Forex</option></select>
+<button class="btn" onclick="runCalc()">Calculate</button><p id="calcRes" style="margin-top:12px;text-align:center"></p></div></div>
+
+<div id="page-market" class="page"><h3 style="margin-top:14px">Market</h3>
+<div class="post"><b>XAUUSD Gold</b><p class="sub">2642.50 +0.42%</p></div>
+<div class="post"><b>EURUSD</b><p class="sub">1.0842 -0.12%</p></div>
+<div class="post"><b>US30</b><p class="sub">39120 -0.31%</p></div></div>
+
+<div id="page-profile" class="page"><div class="card" style="text-align:center">
+<div id="avatar" style="width:84px;height:84px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin:auto">J</div>
+<h2 id="pName" style="margin-top:12px">johnte</h2><p class="sub" id="pHandle">@johnte</p>
+<p id="pVerify" style="margin-top:6px"></p><p id="pBio" style="margin-top:10px">Gold trader | Risk first</p>
+<div style="display:flex;justify-content:center;gap:28px;margin-top:16px">
+<div><b id="sPosts">0</b><div class="sub">Posts</div></div>
+<div><b id="sFol">124</b><div class="sub">Followers</div></div>
+<div><b id="sFing">86</b><div class="sub">Following</div></div></div>
+<button class="btn" onclick="toggleEdit()">Edit Profile</button>
+<div id="editBox" style="display:none"><label>Bio</label><textarea id="bioIn"></textarea>
+<button class="btn" onclick="saveBio()">Save Bio</button></div>
+<button class="btn" onclick="openMenu()">Menu - Verification / Suggestion</button>
+<button class="btn" style="background:#450a0a" onclick="logout()">Log Out</button></div>
+<h3 style="margin-top:16px">My Posts</h3><div id="myPosts"></div></div>
 </div>
 
-<div id="page-market" class="page"><h3 style="margin-top:14px">Market</h3><div id="marketList"></div></div>
+<div id="menuBox" class="box"><div style="display:flex;justify-content:space-between"><h2>Menu</h2>
+<button class="btn" style="width:auto;margin:0;padding:9px 12px" onclick="closeMenu()">Back</button></div>
+<div class="card"><h3>Request Verification</h3><label>Why?</label><textarea id="reqText"></textarea>
+<div class="row"><button class="blue" onclick="sendReq('blue')">Request Blue</button>
+<button class="gold" onclick="sendReq('gold')">Request Golden</button></div></div>
+<div class="card"><h3>Send Suggestion</h3><textarea id="sugText"></textarea>
+<button class="btn" onclick="sendSug()">Send Suggestion</button><p id="menuMsg" style="color:#86EFAC;margin-top:10px"></p></div></div>
 
-<!-- PROFILE AS BEFORE -->
-<div id="page-profile" class="page">
-<div class="card" style="text-align:center">
-<div id="homeAvatar" style="width:84px;height:84px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin:auto">J</div>
-<h2 id="homeName" style="margin-top:12px">johnte</h2>
-<p class="sub" id="homeHandle">@johnte</p>
-<p id="verifyLabel" style="margin-top:6px;font-size:13px"></p>
-<p id="homeBio" style="margin-top:10px">Gold trader | Sharing real signals | Risk first</p>
-<div class="stats">
-<div><b id="statPosts">0</b><div class="sub">Posts</div></div>
-<div><b id="statFollowers">124</b><div class="sub">Followers</div></div>
-<div><b id="statFollowing">86</b><div class="sub">Following</div></div>
-</div>
-<button type="button" class="btn" onclick="toggleEdit()">Edit Profile</button>
-<div id="editBox" style="display:none;text-align:left">
-<label>Bio</label><textarea id="bioInput">Gold trader | Sharing real signals | Risk first</textarea>
-<button type="button" class="btn" onclick="saveBio()">Save Bio</button>
-</div>
-<button type="button" class="btn" style="background:#131827;border:1px solid #232B3D" onclick="openMenu()">Menu - Verification / Suggestion</button>
-<button type="button" class="btn" style="background:#450a0a;border:1px solid #EF4444" onclick="logout()">Log Out</button>
-</div>
-<h3 style="margin-top:18px">My Posts</h3>
-<div id="myPosts"></div>
-</div>
-</div>
-
-<div id="menuBox" class="box">
-<div style="display:flex;justify-content:space-between"><h2>Menu</h2>
-<button type="button" class="menuBtn" onclick="closeMenu()">Back</button></div>
-<div class="card"><h3>Request Verification</h3>
-<label>Your Username</label><input id="reqUser">
-<label>Why?</label><textarea id="reqText"></textarea>
-<div class="row">
-<button type="button" class="blueBtn" onclick="sendRequest('blue')">Request Blue</button>
-<button type="button" class="goldBtn" onclick="sendRequest('gold')">Request Golden</button></div></div>
-<div class="card"><h3>Send Suggestion</h3>
-<textarea id="sugText" placeholder="Your idea"></textarea>
-<button type="button" class="btn" onclick="sendSuggestion()">Send Suggestion</button>
-<div id="menuMsg"></div></div>
-</div>
-
-<div id="adminBox" class="box">
-<div style="display:flex;justify-content:space-between"><h2>Admin <span style="color:#FACC15">Panel</span></h2>
-<button type="button" class="adminBtn" onclick="closeAdmin()">Close</button></div>
-<div class="card" id="adminLogin">
-<label>Admin Password</label><input id="adminPass" type="password" placeholder="Enter admin password">
-<div id="adminMsg" style="color:#F87171;margin-top:8px"></div>
-<button type="button" class="btn" style="background:#FACC15;color:#000" onclick="doAdmin()">Open Admin</button></div>
+<div id="adminBox" class="box"><div style="display:flex;justify-content:space-between"><h2>Admin Panel</h2>
+<button class="gold" style="flex:none;padding:9px 12px" onclick="closeAdmin()">Close</button></div>
+<div class="card" id="adminLogin"><label>Admin Password</label>
+<input id="adminPass" type="password" placeholder="Enter admin password">
+<p id="adminMsg" style="color:#F87171"></p>
+<button class="btn" style="background:#FACC15;color:#000" onclick="doAdmin()">Open Admin</button></div>
 <div id="adminHome" style="display:none">
-<div class="card"><h3>Verification Requests</h3><div id="requestList"></div></div>
-<div class="card"><h3>User Suggestions</h3><div id="suggestionList"></div></div>
-<div class="card"><h3>Give Verification</h3>
-<label>Username</label><input id="verifyUser">
-<div class="row">
-<button type="button" class="blueBtn" onclick="giveVerify('blue')">Give Blue</button>
-<button type="button" class="goldBtn" onclick="giveVerify('gold')">Give Golden</button></div>
-<div class="row"><button type="button" class="removeBtn" onclick="giveVerify('none')">Remove</button></div></div>
-<div class="card"><h3>Verified Users</h3><div id="userList"></div></div>
-</div></div>
+<div class="card"><h3>Verification Requests</h3><div id="reqList"></div></div>
+<div class="card"><h3>User Suggestions</h3><div id="sugList"></div></div>
+<div class="card"><h3>Give Verification</h3><label>Username</label><input id="verifyUser">
+<div class="row"><button class="blue" onclick="giveVerify('blue')">Give Blue</button>
+<button class="gold" onclick="giveVerify('gold')">Give Golden</button></div></div>
+<div class="card"><h3>Verified Users</h3><div id="userList"></div></div></div></div>
 
 <div class="nav" id="navBar">
-<button type="button" class="active" onclick="showPage('home',this)"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
-<button type="button" onclick="showPage('calendar',this)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
-<button type="button" onclick="showPage('scan',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Scan</span></button>
-<button type="button" onclick="showPage('market',this)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 14l6-6 4 4 6-7"/></svg><span>Market</span></button>
-<button type="button" onclick="showPage('profile',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
+<button class="active" onclick="showPage('home',this)"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-6h6v6"/></svg><span>Home</span></button>
+<button onclick="showPage('calendar',this)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+<button onclick="showPage('scan',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Scan</span></button>
+<button onclick="showPage('market',this)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M4 14l6-6 4 4 6-7"/></svg><span>Market</span></button>
+<button onclick="showPage('profile',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
 </div>
 
 <script>
-function el(id){return document.getElementById(id);}
-var mode='in',me='johnte',fromApp=false,bio='Gold trader | Sharing real signals | Risk first';
-var users=[{username:'kelvin_fx',tick:'blue',followers:842,following:120},{username:'amara_trades',tick:'blue',followers:621,following:98},{username:'johnte',tick:'gold',followers:124,following:86}];
-var posts=[{username:'kelvin_fx',tick:'blue',text:'Gold above 2640. NFP beat = push to 2660.',likes:43},{username:'amara_trades',tick:'blue',text:'Only trade Actual beats BOTH Forecast + Previous.',likes:21}];
-var requests=[{username:'david_fx',want:'blue',text:'Please give me Blue'}];
-var suggestions=[{username:'kelvin_fx',text:'Add US30 scanner'}];
-var eventsData=[{t:'10:00 NFP',d:'USD | XAUUSD | Forecast 180K'},{t:'11:30 CPI',d:'USD | XAUUSD'}];
-var marketData=[{p:'XAUUSD Gold',v:'2642.50 +0.42%'},{p:'EURUSD',v:'1.0842 -0.12%'},{p:'US30',v:'39120 -0.31%'}];
-
-function switchTab(m){mode=m;el('tabIn').className=m==='in'?'tab active':'tab';el('tabUp').className=m==='up'?'tab active':'tab';el('signinFields').style.display=m==='in'?'block':'none';el('signupFields').style.display=m==='up'?'block':'none';el('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
-function showMsg(t){var b=el('msgBox');b.style.display='block';b.textContent=t;b.style.background='#450a0a';b.style.color='#F87171';}
-function doAuth(){
- var pass=el('passwordInput').value.trim(),u='';
- if(pass.length<4){showMsg('Password 4+');return;}
- if(mode==='in'){
-  var lv=el('loginVal').value.trim().toLowerCase();
-  if(!lv){showMsg('Type username or email');return;}
-  u=lv.indexOf('@')>-1?lv.split('@')[0]:lv.replace('@','');
- }else{
-  u=el('usernameInput').value.trim().toLowerCase().replace('@','');
-  if(u.length<3||el('signupEmail').value.indexOf('@')===-1){showMsg('Check username and email');return;}
- }
- me=u;el('auth').style.display='none';el('appBox').style.display='block';el('navBar').style.display='flex';
- el('reqUser').value=u;renderAll();showPage('home');
-}
-function logout(){el('appBox').style.display='none';el('navBar').style.display='none';el('menuBox').style.display='none';el('auth').style.display='block';}
-function showPage(p,btn){
- var pages=document.querySelectorAll('.page');
- for(var i=0;i<pages.length;i++)pages[i].className='page';
- el('page-'+p).className='page active';
- var b=document.querySelectorAll('.nav button');
- for(var i=0;i<b.length;i++)b[i].className='';
- var map={home:0,calendar:1,scan:2,market:3,profile:4};
- if(btn)btn.className='active';else b[map[p]].className='active';
- if(p==='profile')renderProfile();
- window.scrollTo(0,0);
-}
-function flower(c,ch){return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+c+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+ch+'" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>';}
-function tickHTML(t){
- if(t==='gold')return flower('#FACC15','#000');
- if(t==='blue')return flower('#1D9BF0','#fff');
- return '';
-}
-function myUser(){for(var i=0;i<users.length;i++){if(users[i].username===me)return users[i];}return {username:me,tick:'none',followers:0,following:0};}
-function renderProfile(){
- var u=myUser(),count=0,h='';
- for(var i=0;i<posts.length;i++){if(posts[i].username===me){count++;h+='<div class="post"><b>'+me+'</b>'+tickHTML(u.tick)+'<p style="margin-top:8px">'+posts[i].text+'</p><p class="sub">Like '+posts[i].likes+'</p></div>';}}
- el('homeAvatar').textContent=me.charAt(0).toUpperCase();
- el('homeName').innerHTML=me+tickHTML(u.tick);
- el('homeHandle').textContent='@'+me;
- el('verifyLabel').innerHTML=u.tick==='gold'?'<span style="color:#FACC15">Golden Verified - Elite Trader</span>':u.tick==='blue'?'<span style="color:#1D9BF0">Blue Verified Trader</span>':'<span class="sub">Not verified - Request in Menu</span>';
- el('homeBio').textContent=bio;
- el('statPosts').textContent=count;
- el('statFollowers').textContent=u.followers;
- el('statFollowing').textContent=u.following;
- el('myPosts').innerHTML=h||'<p class="sub" style="margin-top:10px">No posts yet. Post from Home, it will show here.</p>';
-}
-function toggleEdit(){el('editBox').style.display=el('editBox').style.display==='none'?'block':'none';el('bioInput').value=bio;}
-function saveBio(){bio=el('bioInput').value.trim()||bio;el('editBox').style.display='none';renderProfile();}
-function renderAll(){
- var h='';
- for(var i=0;i<posts.length;i++)h+='<div class="post"><b>'+posts[i].username+'</b>'+tickHTML(posts[i].tick)+'<p style="margin-top:8px">'+posts[i].text+'</p><p class="sub">Like '+posts[i].likes+'</p></div>';
- el('feed').innerHTML=h;
- h='';for(var i=0;i<eventsData.length;i++)h+='<div class="post"><b>'+eventsData[i].t+'</b><p class="sub">'+eventsData[i].d+'</p></div>';
- el('calList').innerHTML=h;
- h='';for(var i=0;i<marketData.length;i++)h+='<div class="post"><b>'+marketData[i].p+'</b><p class="sub">'+marketData[i].v+'</p></div>';
- el('marketList').innerHTML=h;
- renderProfile();
-}
-function addPost(){var t=el('compText').value.trim();if(!t)return;posts.unshift({username:me,tick:myUser().tick,text:t,likes:0});el('compText').value='';renderAll();}
-function runScanner(){
- var A=parseFloat(el('scanA').value),F=parseFloat(el('scanF').value),P=parseFloat(el('scanP').value);
- var box=el('scanRes');box.className='result show';
- if(isNaN(A)||isNaN(F)||isNaN(P)){box.innerHTML='Fill Actual, Forecast and Previous';return;}
- var v=A>F&&A>P?'VALID TRADE - STRONG':A>F||A>P?'WEAK - BE CAREFUL':'SKIP - NO TRADE';
- var c=A>F&&A>P?'#22C55E':A>F||A>P?'#F59E0B':'#EF4444';
- box.innerHTML='<div class="sRow"><span>Event</span><b>'+el('scanEvent').value+'</b></div><div class="sRow"><span>Pair</span><b>'+el('scanPair').value+'</b></div><div class="sRow"><span>Actual</span><b>'+A+'</b></div><div class="sRow"><span>Forecast</span><b>'+F+'</b></div><div class="sRow"><span>Previous</span><b>'+P+'</b></div><div style="border:1px solid '+c+';color:'+c+';padding:12px;border-radius:12px;text-align:center;font-weight:700;margin-top:12px">'+v+'</div>';
-}
-function runCalc(){
- var bal=parseFloat(el('balInput').value),rp=parseFloat(el('riskInput').value),en=parseFloat(el('entryInput').value),sl=parseFloat(el('slInput').value),tp=parseFloat(el('tpInput').value);
- var box=el('calcRes');box.className='result show';
- if(isNaN(bal)||isNaN(en)||isNaN(sl)||isNaN(tp)){box.innerHTML='Fill all fields';return;}
- var risk=bal*rp/100,sd=Math.abs(en-sl),rr=sd?Math.abs(tp-en)/sd:0,lot=sd?risk/(sd*(el('pairType').value==='gold'?100:10)):0;
- box.innerHTML='<div class="sRow"><span>Risk</span><b>$'+risk.toFixed(2)+'</b></div><div class="sRow"><span>RR</span><b>1:'+rr.toFixed(2)+'</b></div><div class="sRow"><span>Lot Size</span><b>'+lot.toFixed(2)+' lots</b></div><div class="sRow"><span>Profit</span><b style="color:#22C55E">$'+(risk*rr).toFixed(2)+'</b></div>';
-}
-function openMenu(){el('appBox').style.display='none';el('navBar').style.display='none';el('menuBox').style.display='block';}
-function closeMenu(){el('menuBox').style.display='none';el('appBox').style.display='block';el('navBar').style.display='flex';}
-function menuShow(t){var b=el('menuMsg');b.style.display='block';b.textContent=t;b.style.background='#14532D';b.style.color='#86EFAC';}
-function sendRequest(w){var t=el('reqText').value.trim();if(!t){menuShow('Type why');return;}requests.unshift({username:me,want:w,text:t});el('reqText').value='';menuShow('Request sent to Admin');}
-function sendSuggestion(){var t=el('sugText').value.trim();if(!t){menuShow('Type suggestion');return;}suggestions.unshift({username:me,text:t});el('sugText').value='';menuShow('Suggestion sent');}
-function openAdmin(){fromApp=el('appBox').style.display==='block'||el('menuBox').style.display==='block';el('auth').style.display='none';el('appBox').style.display='none';el('menuBox').style.display='none';el('navBar').style.display='none';el('adminBox').style.display='block';}
-function closeAdmin(){el('adminBox').style.display='none';el('adminPass').value='';if(fromApp){el('appBox').style.display='block';el('navBar').style.display='flex';renderAll();}else el('auth').style.display='block';}
-function doAdmin(){if(el('adminPass').value!=='admin'+'123'){el('adminMsg').textContent='Wrong password';return;}el('adminPass').value='';el('adminLogin').style.display='none';el('adminHome').style.display='block';renderAdmin();}
-function renderAdmin(){
- var h='';
- for(var i=0;i<requests.length;i++)h+='<div class="post"><b>@'+requests[i].username+'</b> wants '+reques
+function e(id){return document.getElementById(id)}
+var mode='in',me='johnte',fromApp=false,bio='Gold trader | Risk first';
+var users=[{u:'kelvin_fx',t:'blue',f:842,g:120},{u:'amara_trades',t:'blue',f:621,g:98},{u:'johnte',t:'gold',f:124,g:86}];
+var posts=[{u:'kelvin_fx',t:'blue',x:'Gold above 2640. NFP beat = 2660.',l:43},{u:'amara_trades',t:'blue',x:'Actual beats BOTH Forecast + Previous.',l:21}];
+var reqs=[{u:'david_fx',w:'blue',x:'Please give me Blue'}],sugs=[{u:'kelvin_fx',x:'Add US30 scanner'}];
+function switchTab(m){mode=m;e('inF').style.display=m=='in'?'block':'none';e('upF').style.display=m=='up'?'block':'none';e('authBtn').textContent=m=='in'?'Sign In':'Create Account';e('tabIn').style.background=m=='in'?'#A855F7':'#0B0E17';e('tabUp').style.background=m=='up'?'#A855F7':'#0B0E17'}
+function doAuth(){var p=e('passIn').value.trim(),u='';
+if(p.length<4){e('msg').textContent='Password 4+';return}
+if(mode=='in'){var v=e('loginVal').value.trim().toLowerCase();if(!v){e('msg').textContent='Type username';return}u=v.indexOf('@')>-1?v.split('@')[0]:v}
+else{u=e('userIn').value.trim().toLowerCase();if(u.length<3||e('emailIn').value.indexOf('@')<0){e('msg').textContent='Check username/email';return}}
+me=u;e('auth').style.display='none';e('appBox').style.display='block';e('navBar').style.display='flex';render();showPage('home')}
+function logout(){e('appBox').style.display='none';e('navBar').style.display='none';e('auth').style.display='block'}
+function showPage(p,b){var a=document.querySelectorAll('.page');for(var i=0;i<a.length;i++)a[i].className='page';e('page-'+p).className='page active';
+var n=document.querySelectorAll('.nav button');for(var i=0;i<n.length;i++)n[i].className='';
+var m={home:0,calendar:1,scan:2,market:3,profile:4};if(b)b.className='active';else n[m[p]].className='active';if(p=='profile')render()}
+function flower(c){return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+c+'" d="M50 5 C65 0 80 10 85 25 C95 40 90 60 80 70 C75 88 55 95 42 88 C25 92 10 80 12 62 C2 48 8 28 24 22 C30 8 42 8 50 5Z"/><path fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>'}
+function tick(t){return t=='gold'?flower('#FACC15'):t=='blue'?flower('#1D9BF0'):''}
+function myU(){for(var i=0;i<users.length;i++)if(users[i].u==me)return users[i];return{u:me,t:'none',f:0,g:0}}
+function render(){var h='';for(var i=0;i<posts.length;i++)h+='<div class="post"><b>'+posts[i].u+'</b> '+tick(posts[i].t)+'<p style="margin-top:8px">'+posts[i].x+'</p><p class="sub">Like '+posts[i].l+'</p></div>';
+e('feed').innerHTML=h;var u=myU(),c=0;h='';
+for(var i=0;i<posts.length;i++)if(posts[i].u==me){c++;h+='<div class="post"><b>'+me+'</b> '+tick(u.t)+'<p>'+posts[i].x+'</p></div>'}
+e('avatar').textContent=me[0].toUpperCase();e('pName').innerHTML=me+' '+tick(u.t);e('pHandle').textContent='@'+me;
+e('pVerify').textContent=u.t=='gold'?'Golden Verified':u.t=='blue'?'Blue Verified':'Not verified - Menu';
+e('pBio').textContent=bio;e('sPosts').textContent=c;e('sFol').textContent=u.f;e('sFing').textContent=u.g;
+e('myPosts').innerHTML=h||'<p class="sub">No posts yet</p>'}
+function addPost(){var t=e('compText').value.trim();if(!t)return;posts.unshift({u:me,t:myU().t,x:t,l:0});e('compText').value='';render()}
+function toggleEdit(){e('editBox').style.display=e('editBox').style.display=='none'?'block':'none';e('bioIn').value=bio}
+function saveBio(){bio=e('bioIn').value||bio;e('editBox').style.display='none';render()}
+function runScanner(){var A=+e('scanA').value,F=+e('scanF').value,P=+e('scanP').value;
+e('scanRes').textContent=(!A||!F||!P)?'Fill all':A>F&&A>P?'VALID TRADE - STRONG':A>F||A>P?'WEAK':'SKIP - NO TRADE'}
+function runCalc(){var sd=Math.abs(e('entry').value-e('sl').value),rr=sd?Math.abs(e('tp').value-e('entry').value)/sd:0;
+var lot=sd?(e('bal').value*e('risk').value/100)/(sd*100):0;
+e('calcRes').textContent='Lot '+lot.toFixed(2)+' | RR 1:'+rr.toFixed(2)}
+function openMenu(){e('appBox').style.display='none';e('navBar').style.display='none';e('menuBox').style.display='block'}
+function closeMenu(){e('menuBox').style.display='none';e('appBox').style.display='block';e('navBar').style.display='flex'}
+function sendReq(w){if(!e('reqText').value)return;reqs.unshift({u:me,w:w,x:e('reqText').value});e('reqText').value='';e('menuMsg').textContent='Request sent to Admin'}
+function sendSug(){if(!e('sugText').value)return;sugs.unshift({u:me,x:e('sugText').value});e('sugText').value='';e('menuMsg').textContent='Suggestion sent'}
+function openAdmin(){fromApp=e('appBox').style.display=='block';e('auth').style.display='none';e('appBox').style.display='none';e('menuBox').style.display='none';e('navBar').style.display='none';e('adminBox').style.display='block'}
+function closeAdmin(){e('adminBox').style.display='none';if(fromApp){e('appBox').style.display='block';e('navBar').style.display='flex';render()}else e('auth').style.display='block'}
+function doAdmin(){if(e('adminPass').value!='admin'+'123'){e('adminMsg').textContent='Wrong password';return}
+e('adminLogin').style.display='none';e('adminHome').style.display='block';renderAdmin()}
+function renderAdmin(){var h='';for(var i=0;i<reqs.length;i++)h+='<div class="post"><b>@'+reqs[i].u+'</b> wants '+reqs[i].w+'<p>'+reqs[i].x+'</p><div class="row"><button class="blue" onclick="approve('+i+',\'blue\')">Approve Blue</button><button class="gold" onclick="approve('+i+',\'gold\')">Approve Golden</button></div></div>';
+e('reqList').innerHTML=h;h='';for(var i=0;i<sugs.length;i++)h+='<div class="post"><b>@'+sugs[i].u+'</b><p>'+sugs[i].x+'</p></div>';
+e('sugList').innerHTML=h;h='';for(var i=0;i<users.length;i++)h+='<div class="post"><b>'+users[i].u+'</b> '+tick(users[i].t)+'<div class="row"><button class="blue" onclick="setV('+i+',\'blue\')">Blue</button><button class="gold" onclick="setV('+i+',\'gold\')">Golden</button></div></div>';
+e('userList').innerHTML=h}
+function approve(i,t){var n=reqs[i].u,f=false;for(var j=0;j<users.length;j++)if(users[j].u==n){users[j].t=t;f=true}
+if(!f)users.push({u:n,t:t,f:0,g:0});reqs.splice(i,1);renderAdmin()}
+function setV(i,t){users[i].t=t;renderAdmin()}
+function giveVerify(t){var n=e('verifyUser').value.trim().toLowerCase();if(!n)return;
+for(var i=0;i<users.length;i++)if(users[i].u==n){setV(i,t);return}users.push({u:n,t:t,f:0,g:0});renderAdmin()}
+</script></body></html>
