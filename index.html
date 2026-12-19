@@ -4,8 +4,8 @@
 <title>NewsHawk</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}body{background:#0B0E17;color:#fff}
-#auth,#adminBox{max-width:420px;margin:auto;padding:20px}
-#adminBox{display:none}
+#auth,#adminBox,#homeBox,#menuBox{max-width:420px;margin:auto;padding:20px}
+#adminBox,#homeBox,#menuBox{display:none}
 .hero{background:#A855F7;border-radius:20px;padding:22px;margin-top:14px}
 .card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:18px;margin-top:16px}
 .tabs{display:flex;gap:8px;margin-top:14px}.tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700;border:none}.tab.active{background:#A855F7;color:#fff}
@@ -13,8 +13,9 @@ label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
 input,textarea{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px}
 .btn{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-weight:700;margin-top:18px;border:none}
 .adminBtn{background:#FACC15;color:#000;padding:10px 14px;border-radius:20px;font-weight:700;border:none}
+.menuBtn{background:#131827;color:#fff;border:1px solid #232B3D;padding:10px 14px;border-radius:20px;font-weight:700}
 .sub{color:#94A3B8;font-size:13px}
-#msgBox{display:none;margin-top:12px;background:#14532D;color:#86EFAC;padding:10px;border-radius:10px;text-align:center;font-size:13px}
+#msgBox,#menuMsg{display:none;margin-top:12px;padding:10px;border-radius:10px;text-align:center;font-size:13px}
 .userCard{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:12px;margin-top:10px}
 .row{display:flex;gap:8px;margin-top:10px}
 .blueBtn{flex:1;background:#1D9BF0;color:#fff;padding:11px;border-radius:12px;font-weight:700;border:none}
@@ -23,6 +24,7 @@ input,textarea{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff
 .flower{width:20px;height:20px;vertical-align:middle;margin-left:4px}
 </style></head><body>
 
+<!-- SIGN IN ONLY -->
 <div id="auth">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div><h1>News<span style="color:#A855F7">Hawk</span></h1><p class="sub">Trade Smarter</p></div>
@@ -35,7 +37,9 @@ input,textarea{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff
 <button type="button" class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button>
 <button type="button" class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button>
 </div>
-<label>Email or Username</label><input id="loginVal" placeholder="john@gmail.com or johnte">
+<div id="signinFields">
+<label>Email or Username</label><input id="loginVal" placeholder="johnte">
+</div>
 <div id="signupFields" style="display:none">
 <label>Username - Only this shows on profile</label><input id="usernameInput" placeholder="johnte">
 <label>Email - Only for sign in and sign up</label><input id="signupEmail" placeholder="john@gmail.com">
@@ -43,170 +47,208 @@ input,textarea{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff
 <label>Password</label><input id="passwordInput" type="password" placeholder="Password">
 <div id="msgBox"></div>
 <button type="button" class="btn" id="authBtn" onclick="doAuth()">Sign In</button>
+</div>
+</div>
 
-<label style="margin-top:20px">Request Verification / Send Suggestion</label>
-<input id="reqUser" placeholder="Your username">
-<textarea id="reqText" placeholder="Example: I want Blue verification, or suggestion for NewsHawk" style="margin-top:8px"></textarea>
+<!-- HOME -->
+<div id="homeBox">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2>News<span style="color:#A855F7">Hawk</span></h2>
+<div style="display:flex;gap:8px">
+<button type="button" class="menuBtn" onclick="openMenu()">Menu</button>
+<button type="button" class="adminBtn" onclick="openAdmin()">Admin</button>
+</div>
+</div>
+<div class="card" style="text-align:center">
+<div id="homeAvatar" style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:auto">J</div>
+<h2 id="homeName" style="margin-top:12px">johnte</h2>
+<p class="sub" id="homeHandle">@johnte</p>
+<p class="sub" style="margin-top:10px">Username only on profile. Email hidden.</p>
+<button type="button" class="btn" onclick="openMenu()">Open Menu</button>
+<button type="button" class="btn" style="background:#131827;border:1px solid #232B3D" onclick="logout()">Log Out</button>
+</div>
+</div>
+
+<!-- MENU ONLY: VERIFICATION + SUGGESTION -->
+<div id="menuBox">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2>Menu</h2>
+<button type="button" class="menuBtn" onclick="closeMenu()">Back</button>
+</div>
+<div class="card">
+<h3>Request Verification</h3>
+<p class="sub" style="margin-top:6px">Ask Admin for Blue or Golden verification</p>
+<label>Your Username</label><input id="reqUser" placeholder="johnte">
+<label>Why do you want verification?</label>
+<textarea id="reqText" placeholder="I trade Gold daily..."></textarea>
 <div class="row">
-<button type="button" class="blueBtn" onclick="sendRequest('verification')">Request Verification</button>
-<button type="button" class="goldBtn" onclick="sendRequest('suggestion')">Send Suggestion</button>
+<button type="button" class="blueBtn" onclick="sendRequest('blue')">Request Blue</button>
+<button type="button" class="goldBtn" onclick="sendRequest('gold')">Request Golden</button>
 </div>
+</div>
+<div class="card">
+<h3>Send Suggestion</h3>
+<p class="sub" style="margin-top:6px">Tell Admin your idea for NewsHawk</p>
+<label>Your Suggestion</label>
+<textarea id="sugText" placeholder="Add..."></textarea>
+<button type="button" class="btn" onclick="sendSuggestion()">Send Suggestion</button>
+<div id="menuMsg"></div>
 </div>
 </div>
 
+<!-- ADMIN -->
 <div id="adminBox">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <h2>Admin <span style="color:#FACC15">Panel</span></h2>
 <button type="button" class="adminBtn" onclick="closeAdmin()">Close</button>
 </div>
-
 <div class="card" id="adminLogin">
 <label>Admin Password</label>
-<input id="adminPass" type="password" placeholder="Enter admin password" autocomplete="off">
+<input id="adminPass" type="password" placeholder="Enter admin password">
 <div id="adminMsg" style="color:#F87171;margin-top:8px"></div>
 <button type="button" class="btn" style="background:#FACC15;color:#000" onclick="doAdmin()">Open Admin</button>
 </div>
-
 <div id="adminHome" style="display:none">
-<div class="card">
-<h3>Verification Requests</h3>
-<p class="sub">Users asking for Blue or Golden</p>
-<div id="requestList"></div>
-</div>
-
-<div class="card">
-<h3>User Suggestions</h3>
-<p class="sub">Ideas users sent to you</p>
-<div id="suggestionList"></div>
-</div>
-
+<div class="card"><h3>Verification Requests</h3><div id="requestList"></div></div>
+<div class="card"><h3>User Suggestions</h3><div id="suggestionList"></div></div>
 <div class="card">
 <h3>Give Verification</h3>
-<label>Username</label>
-<input id="verifyUser" placeholder="e.g. kelvin_fx">
+<label>Username</label><input id="verifyUser" placeholder="kelvin_fx">
 <div class="row">
 <button type="button" class="blueBtn" onclick="giveVerify('blue')">Give Blue</button>
 <button type="button" class="goldBtn" onclick="giveVerify('gold')">Give Golden</button>
 </div>
-<div class="row"><button type="button" class="removeBtn" onclick="giveVerify('none')">Remove Verification</button></div>
-<div id="verifyMsg" style="color:#86EFAC;margin-top:12px;font-size:13px;text-align:center"></div>
+<div class="row"><button type="button" class="removeBtn" onclick="giveVerify('none')">Remove</button></div>
 </div>
-
 <div class="card"><h3>Verified Users</h3><div id="userList"></div></div>
 </div>
 </div>
 
 <script>
 function el(id){return document.getElementById(id);}
-var mode='in';
-var users=[
- {username:'kelvin_fx',tick:'blue'},
- {username:'amara_trades',tick:'blue'},
- {username:'johnte',tick:'gold'}
-];
-var requests=[
- {username:'david_fx',text:'I trade Gold daily, please give me Blue verification',type:'verification'},
- {username:'sarah_trades',text:'I have 68% win rate on NFP, requesting Golden',type:'verification'}
-];
-var suggestions=[
- {username:'kelvin_fx',text:'Add US30 scanner please',type:'suggestion'},
- {username:'amara_trades',text:'Add dark chart for Gold',type:'suggestion'}
-];
+var mode='in',me='johnte',fromHome=false;
+var users=[{username:'kelvin_fx',tick:'blue'},{username:'amara_trades',tick:'blue'},{username:'johnte',tick:'gold'}];
+var requests=[{username:'david_fx',want:'blue',text:'Please give me Blue'}];
+var suggestions=[{username:'kelvin_fx',text:'Add US30 scanner'}];
+
 function switchTab(m){
  mode=m;
  el('tabIn').className=m==='in'?'tab active':'tab';
  el('tabUp').className=m==='up'?'tab active':'tab';
+ el('signinFields').style.display=m==='in'?'block':'none';
  el('signupFields').style.display=m==='up'?'block':'none';
  el('authBtn').textContent=m==='in'?'Sign In':'Create Account';
 }
-function showMsg(t){el('msgBox').style.display='block';el('msgBox').textContent=t;}
+function showMsg(t,ok){
+ var b=el('msgBox');b.style.display='block';b.textContent=t;
+ b.style.background=ok?'#14532D':'#450a0a';b.style.color=ok?'#86EFAC':'#F87171';
+}
 function doAuth(){
- var lv=el('loginVal').value.trim();
- if(!lv||el('passwordInput').value.trim().length<4){showMsg('Fill fields, password 4+');return;}
- var u=mode==='up'?el('usernameInput').value.trim():lv;
- showMsg('Signed in as @'+u.toLowerCase().replace('@','').split('@')[0]);
+ var pass=el('passwordInput').value.trim(),u='';
+ if(pass.length<4){showMsg('Password 4+ e.g. 1234',false);return;}
+ if(mode==='in'){
+  var lv=el('loginVal').value.trim().toLowerCase();
+  if(!lv){showMsg('Type username or email',false);return;}
+  u=lv.indexOf('@')>-1?lv.split('@')[0]:lv.replace('@','');
+ }else{
+  u=el('usernameInput').value.trim().toLowerCase().replace('@','');
+  if(u.length<3){showMsg('Username 3+ letters',false);return;}
+  if(el('signupEmail').value.indexOf('@')===-1){showMsg('Type correct email',false);return;}
+ }
+ me=u;
+ var tick='none';
+ for(var i=0;i<users.length;i++){if(users[i].username===u)tick=users[i].tick;}
+ el('auth').style.display='none';el('homeBox').style.display='block';
+ el('homeAvatar').textContent=u.charAt(0).toUpperCase();
+ el('homeName').innerHTML=u+tickHTML(tick);
+ el('homeHandle').textContent='@'+u;
+ el('reqUser').value=u;
 }
-function sendRequest(type){
- var u=el('reqUser').value.trim().toLowerCase().replace('@','');
+function logout(){el('homeBox').style.display='none';el('menuBox').style.display='none';el('auth').style.display='block';}
+function openMenu(){el('homeBox').style.display='none';el('menuBox').style.display='block';}
+function closeMenu(){el('menuBox').style.display='none';el('homeBox').style.display='block';}
+function menuShow(t){
+ var b=el('menuMsg');b.style.display='block';b.textContent=t;
+ b.style.background='#14532D';b.style.color='#86EFAC';
+}
+function sendRequest(want){
+ var u=el('reqUser').value.trim().toLowerCase().replace('@','')||me;
  var t=el('reqText').value.trim();
- if(!u||!t){showMsg('Type username and message first');return;}
- if(type==='verification')requests.unshift({username:u,text:t,type:type});
- else suggestions.unshift({username:u,text:t,type:type});
+ if(!t){menuShow('Type why you want verification');return;}
+ requests.unshift({username:u,want:want,text:t});
  el('reqText').value='';
- showMsg(type==='verification'?'Verification request sent to Admin':'Suggestion sent to Admin');
+ menuShow('Verification request sent to Admin');
 }
-function openAdmin(){el('auth').style.display='none';el('adminBox').style.display='block';}
-function closeAdmin(){el('adminBox').style.display='none';el('auth').style.display='block';el('adminPass').value='';}
+function sendSuggestion(){
+ var t=el('sugText').value.trim();
+ if(!t){menuShow('Type suggestion first');return;}
+ suggestions.unshift({username:me,text:t});
+ el('sugText').value='';
+ menuShow('Suggestion sent to Admin');
+}
+function openAdmin(){
+ fromHome=el('homeBox').style.display==='block'||el('menuBox').style.display==='block';
+ el('auth').style.display='none';el('homeBox').style.display='none';el('menuBox').style.display='none';
+ el('adminBox').style.display='block';
+}
+function closeAdmin(){
+ el('adminBox').style.display='none';el('adminPass').value='';
+ if(fromHome)el('homeBox').style.display='block';else el('auth').style.display='block';
+}
 function doAdmin(){
  if(el('adminPass').value!=='admin'+'123'){el('adminMsg').textContent='Wrong password';return;}
- el('adminPass').value='';
- el('adminLogin').style.display='none';
- el('adminHome').style.display='block';
- renderAll();
+ el('adminPass').value='';el('adminLogin').style.display='none';el('adminHome').style.display='block';renderAll();
 }
-function flower(c,ch){
- return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+c+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+ch+'" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>';
-}
+function flower(c,ch){return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+c+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+ch+'" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>';}
 function tickHTML(t){
  if(t==='gold')return flower('#FACC15','#000')+' <span style="color:#FACC15;font-size:11px;font-weight:700">GOLDEN</span>';
  if(t==='blue')return flower('#1D9BF0','#fff')+' <span style="color:#1D9BF0;font-size:11px;font-weight:700">BLUE</span>';
- return ' <span class="sub">No verification</span>';
+ return '';
 }
 function renderAll(){renderUsers();renderRequests();renderSuggestions();}
 function renderUsers(){
  var h='';
  for(var i=0;i<users.length;i++){
   h+='<div class="userCard"><b>'+users[i].username+'</b>'+tickHTML(users[i].tick)
-  +'<div class="sub">@'+users[i].username+'</div><div class="row">'
-  +'<button type="button" class="blueBtn" onclick="setVerify('+i+',\'blue\')">Blue</button>'
+  +'<div class="row"><button type="button" class="blueBtn" onclick="setVerify('+i+',\'blue\')">Blue</button>'
   +'<button type="button" class="goldBtn" onclick="setVerify('+i+',\'gold\')">Golden</button>'
-  +'<button type="button" class="removeBtn" onclick="setVerify('+i+',\'none\')">Remove</button>'
-  +'</div></div>';
+  +'<button type="button" class="removeBtn" onclick="setVerify('+i+',\'none\')">Remove</button></div></div>';
  }
  el('userList').innerHTML=h;
 }
 function renderRequests(){
- var h='';
- if(!requests.length)h='<p class="sub" style="margin-top:10px">No requests</p>';
+ var h=requests.length?'':'<p class="sub">No requests</p>';
  for(var i=0;i<requests.length;i++){
-  h+='<div class="userCard"><b>@'+requests[i].username+'</b>'
-  +'<p style="margin-top:6px;font-size:14px">'+requests[i].text+'</p>'
-  +'<div class="row">'
-  +'<button type="button" class="blueBtn" onclick="approveReq('+i+',\'blue\')">Approve Blue</button>'
-  +'<button type="button" class="goldBtn" onclick="approveReq('+i+',\'gold\')">Approve Golden</button>'
-  +'</div><div class="row"><button type="button" class="removeBtn" onclick="rejectReq('+i+')">Reject Request</button></div></div>';
+  h+='<div class="userCard"><b>@'+requests[i].username+'</b> wants <b>'+requests[i].want+'</b>'
+  +'<p style="margin-top:6px">'+requests[i].text+'</p>'
+  +'<div class="row"><button type="button" class="blueBtn" onclick="approveReq('+i+',\'blue\')">Approve Blue</button>'
+  +'<button type="button" class="goldBtn" onclick="approveReq('+i+',\'gold\')">Approve Golden</button></div>'
+  +'<div class="row"><button type="button" class="removeBtn" onclick="rejectReq('+i+')">Reject</button></div></div>';
  }
  el('requestList').innerHTML=h;
 }
 function renderSuggestions(){
- var h='';
- if(!suggestions.length)h='<p class="sub" style="margin-top:10px">No suggestions</p>';
+ var h=suggestions.length?'':'<p class="sub">No suggestions</p>';
  for(var i=0;i<suggestions.length;i++){
-  h+='<div class="userCard"><b>@'+suggestions[i].username+'</b>'
-  +'<p style="margin-top:6px;font-size:14px">'+suggestions[i].text+'</p>'
-  +'<div class="row"><button type="button" class="removeBtn" onclick="deleteSuggestion('+i+')">Delete Suggestion</button></div></div>';
+  h+='<div class="userCard"><b>@'+suggestions[i].username+'</b><p style="margin-top:6px">'+suggestions[i].text+'</p>'
+  +'<div class="row"><button type="button" class="removeBtn" onclick="delSuggestion('+i+')">Delete</button></div></div>';
  }
  el('suggestionList').innerHTML=h;
 }
 function approveReq(i,t){
- var name=requests[i].username;
- var found=false;
+ var name=requests[i].username,found=false;
  for(var j=0;j<users.length;j++){if(users[j].username===name){users[j].tick=t;found=true;}}
  if(!found)users.push({username:name,tick:t});
- requests.splice(i,1);
- el('verifyMsg').textContent='@'+name+' approved '+t;
- renderAll();
+ requests.splice(i,1);renderAll();
 }
 function rejectReq(i){requests.splice(i,1);renderRequests();}
-function deleteSuggestion(i){suggestions.splice(i,1);renderSuggestions();}
-function setVerify(i,t){users[i].tick=t;el('verifyMsg').textContent='@'+users[i].username+' now '+t;renderUsers();}
+function delSuggestion(i){suggestions.splice(i,1);renderSuggestions();}
+function setVerify(i,t){users[i].tick=t;renderUsers();}
 function giveVerify(t){
  var name=el('verifyUser').value.trim().toLowerCase().replace('@','');
- if(!name){el('verifyMsg').textContent='Type username first';return;}
+ if(!name)return;
  for(var i=0;i<users.length;i++){if(users[i].username===name){setVerify(i,t);return;}}
- users.push({username:name,tick:t});
- el('verifyMsg').textContent='@'+name+' added '+t;
- renderUsers();
+ users.push({username:name,tick:t});renderUsers();
 }
 </script>
 </body></html>
