@@ -11,15 +11,17 @@
 label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
 input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px}
 .btn,.scanBtn{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-weight:700;margin-top:18px;border:none}
+.adminBtn{background:#FACC15;color:#000;padding:9px 14px;border-radius:20px;font-weight:700;border:none;font-size:13px}
 #msg{display:none;margin-top:12px;background:#14532D;border:1px solid #22C55E;color:#86EFAC;padding:10px;border-radius:10px;font-size:13px;text-align:center}
 #app{display:none;max-width:520px;margin:auto;padding:0 14px 90px}
+#admin{display:none;max-width:520px;margin:auto;padding:20px 14px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;position:sticky;top:0;background:#0B0E17}
 .avatar{width:38px;height:38px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.postBox,.post,.cal{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
+.postBox,.post,.cal,.aCard{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
 .postBox textarea{background:transparent;border:none;resize:none;min-height:40px}
 .row{display:flex;gap:8px;margin-top:10px}.mini{flex:1;background:#0B0E17;border:1px solid #232B3D;padding:10px;border-radius:12px;color:#CBD5E1}
 .postBtn{background:#A855F7;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;border:none}
-.head{display:flex;gap:10px;align-items:center;cursor:pointer}
+.head{display:flex;gap:10px;align-items:center}
 .pAv{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
 .txt{font-size:14px;line-height:1.5;margin-top:8px;color:#E2E8F0}
 .act{display:flex;gap:18px;margin-top:12px;color:#94A3B8;font-size:13px}.act span{cursor:pointer}
@@ -34,10 +36,16 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 .result{display:none;background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:14px;margin-top:12px}.result.show{display:block}
 .sRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E293B;font-size:14px}
 .footer{text-align:center;color:#94A3B8;font-size:11px;margin-top:24px;line-height:1.6}
+.danger{background:#450a0a;border:1px solid #EF4444;color:#F87171;padding:9px 12px;border-radius:12px;font-size:13px}
+.smallBtn{background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:9px 12px;border-radius:12px;font-size:13px}
 </style></head><body>
 
+<!-- PART 1 -->
 <div id="auth">
-<div style="text-align:center;margin:20px 0"><h1>News<span style="color:#A855F7">Hawk</span></h1><p class="sub">Trade Smarter - News, Signals and Community</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><h1>News<span style="color:#A855F7">Hawk</span></h1><p class="sub">Trade Smarter</p></div>
+<button class="adminBtn" onclick="openAdminLogin()">Admin Panel</button>
+</div>
 <div class="hero"><h2>Trade smarter with news,<br>signals and community</h2><p>Calendar - Smart Scanner - Calculators - Verified Traders</p></div>
 <div class="card"><h3>Welcome back</h3><p class="sub">Sign in to join 12,400+ traders</p>
 <div class="tabs"><button class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button><button class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button></div>
@@ -51,8 +59,33 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 <div class="footer">NewsHawk<br>2027 NewsHawk. All rights reserved.</div>
 </div>
 
+<!-- ADMIN -->
+<div id="admin">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2>Admin <span style="color:#FACC15">Panel</span></h2>
+<button class="smallBtn" onclick="closeAdmin()">Close</button>
+</div>
+
+<div id="adminLogin" class="card">
+<h3>Admin Login</h3><p class="sub">Username only shown in admin. No email list.</p>
+<label>Admin Password</label><input id="adminPass" type="password" placeholder="admin123">
+<div id="adminMsg" class="sub" style="margin-top:10px;color:#F87171"></div>
+<button class="btn" style="background:#FACC15;color:#000" onclick="doAdmin()">Open Admin Panel</button>
+</div>
+
+<div id="adminHome" style="display:none">
+<div class="aCard"><b>Stats</b><div id="adminStats" style="margin-top:10px"></div></div>
+<div class="title">Users - Username Only</div><div id="adminUsers"></div>
+<div class="title">Posts</div><div id="adminPosts"></div>
+<div class="title">Calendar Events</div><div id="adminEvents"></div>
+<button class="scanBtn" style="background:#FACC15;color:#000" onclick="closeAdmin()">Back to App</button>
+</div>
+</div>
+
+<!-- APP PART 2 + 3 -->
 <div id="app">
-<div class="top"><h2>News <span style="color:#A855F7">Hawk</span></h2><div class="avatar" id="myAv" onclick="showPage('profile')">J</div></div>
+<div class="top"><h2>News <span style="color:#A855F7">Hawk</span></h2>
+<div style="display:flex;gap:8px;align-items:center"><button class="adminBtn" onclick="openAdminLogin()">Admin</button><div class="avatar" id="myAv" onclick="showPage('profile')">J</div></div></div>
 
 <div id="page-home" class="page active">
 <button class="scanBtn" style="margin-top:0" onclick="showPage('scan')">Scan This Trade</button>
@@ -63,29 +96,21 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 
 <div id="page-calendar" class="page">
 <div class="title">Economic Calendar</div><p class="sub" id="calDate"></p>
-<div class="filters">
-<button class="fBtn active" id="f-all" onclick="setFilter('all')">All</button>
-<button class="fBtn" id="f-high" onclick="setFilter('high')">High Impact Only</button>
-<button class="fBtn" id="f-usd" onclick="setFilter('USD')">USD</button>
-<button class="fBtn" id="f-gold" onclick="setFilter('XAU')">Gold / XAU</button></div>
-<div id="calList"></div><p class="sub" style="margin-top:12px">Rule: Actual beats BOTH Forecast and Previous.</p>
+<div class="filters"><button class="fBtn active" id="f-all" onclick="setFilter('all')">All</button><button class="fBtn" id="f-high" onclick="setFilter('high')">High Impact Only</button><button class="fBtn" id="f-usd" onclick="setFilter('USD')">USD</button><button class="fBtn" id="f-gold" onclick="setFilter('XAU')">Gold / XAU</button></div>
+<div id="calList"></div>
 </div>
 
 <div id="page-scan" class="page">
-<div class="title">Smart Scanner</div><p class="sub">Valid or skip.</p>
+<div class="title">Smart Scanner</div>
 <div class="card">
 <label>News Event</label><select id="scanEvent"><option>NFP - Non Farm Payrolls</option><option>CPI - Inflation</option><option>Interest Rate Decision</option><option>GDP</option><option>Retail Sales</option></select>
 <label>Pair</label><select id="scanPair"><option>XAUUSD - Gold</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US30</option></select>
 <div style="display:flex;gap:8px"><div style="flex:1"><label>Actual</label><input id="a" type="number" placeholder="210"></div><div style="flex:1"><label>Forecast</label><input id="f" type="number" placeholder="180"></div><div style="flex:1"><label>Previous</label><input id="p" type="number" placeholder="170"></div></div>
 <button class="btn" onclick="runScanner()">Scan News</button><div class="result" id="scanRes"></div></div>
-
 <div class="title">Risk Calculator</div>
 <div class="card">
-<label>Balance ($)</label><input id="bal" type="number" value="1000">
-<label>Risk %</label><input id="riskPct" type="number" value="1">
-<label>Entry</label><input id="entry" type="number" placeholder="2640">
-<label>Stop Loss</label><input id="sl" type="number" placeholder="2632">
-<label>Take Profit</label><input id="tp" type="number" placeholder="2660">
+<label>Balance ($)</label><input id="bal" type="number" value="1000"><label>Risk %</label><input id="riskPct" type="number" value="1">
+<label>Entry</label><input id="entry" type="number" placeholder="2640"><label>Stop Loss</label><input id="sl" type="number" placeholder="2632"><label>Take Profit</label><input id="tp" type="number" placeholder="2660">
 <label>Pair Type</label><select id="pairType"><option value="gold">Gold / XAUUSD</option><option value="forex">Forex</option><option value="us30">US30</option></select>
 <button class="btn" onclick="runCalc()">Calculate</button><div class="result" id="calcRes"></div></div>
 </div>
@@ -101,7 +126,12 @@ input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;col
 </div>
 
 <script>
-var mode='in',me={username:'johnte',handle:'@johnte'},filter='all';
+var mode='in',me={username:'johnte',handle:'@johnte'},filter='all',isAdmin=false,fromApp=false;
+var users=[
+{username:'kelvin_fx',handle:'@kelvin_fx',tick:'blue',followers:842},
+{username:'amara_trades',handle:'@amara_trades',tick:'blue',followers:621},
+{username:'johnte',handle:'@johnte',tick:'gold',followers:124}
+];
 var posts=[
 {id:1,username:'kelvin_fx',handle:'@kelvin_fx',av:'K',color:'#22C55E',tick:'blue',text:'Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long SL 2632.',likes:43,replies:[{username:'amara_trades',text:'Agree, watching 2640 break'}]},
 {id:2,username:'amara_trades',handle:'@amara_trades',av:'A',color:'#F59E0B',tick:'blue',text:'Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.',likes:21,replies:[]}
@@ -123,12 +153,46 @@ function doAuth(){
  var u='';
  if(mode==='up'){u=username.value.trim().toLowerCase().replace('@','');if(u.length<3){showMsg('Username 3+ letters');return;}if(signupEmail.value.indexOf('@')===-1){showMsg('Enter valid email');return;}}
  else u=lv.indexOf('@')>-1?lv.split('@')[0].toLowerCase():lv.toLowerCase().replace('@','');
- me={username:u,handle:'@'+u};
+ me={username:u,handle:'@'+u};users[2].username=u;users[2].handle='@'+u;
  auth.style.display='none';app.style.display='block';nav.style.display='flex';
  myAv.textContent=compAv.textContent=u.charAt(0).toUpperCase();
  calDate.textContent=new Date().toDateString()+' - EAT (Nairobi)';
  renderFeed();renderCal();renderProfile();
 }
+function openAdminLogin(){
+ fromApp=app.style.display==='block';
+ auth.style.display='none';app.style.display='none';nav.style.display='none';admin.style.display='block';
+ if(isAdmin){adminLogin.style.display='none';adminHome.style.display='block';renderAdmin();}
+ else{adminLogin.style.display='block';adminHome.style.display='none';}
+}
+function doAdmin(){
+ if(adminPass.value.trim()!=='admin123'){adminMsg.textContent='Wrong admin password. Use admin123';return;}
+ isAdmin=true;adminLogin.style.display='none';adminHome.style.display='block';renderAdmin();toast('Admin Panel open');
+}
+function closeAdmin(){
+ admin.style.display='none';
+ if(fromApp){app.style.display='block';nav.style.display='flex';renderFeed();}
+ else auth.style.display='block';
+}
+function renderAdmin(){
+ adminStats.innerHTML='<div class="sRow"><span>Total Users</span><b>'+users.length+'</b></div><div class="sRow"><span>Total Posts</span><b>'+posts.length+'</b></div><div class="sRow"><span>Calendar Events</span><b>'+events.length+'</b></div>';
+ var h='';
+ for(var i=0;i<users.length;i++){var u=users[i];
+  h+='<div class="aCard"><b>'+u.username+'</b>'+tick(u.tick)+' <span class="sub">'+u.handle+' | '+u.followers+' followers</span><div class="row"><button class="smallBtn" onclick="setTick('+i+',\'blue\')">Make Blue</button><button class="smallBtn" onclick="setTick('+i+',\'gold\')">Make Gold</button><button class="danger" onclick="deleteUser('+i+')">Delete User</button></div></div>';
+ }
+ adminUsers.innerHTML=h;
+ h='';
+ for(var i=0;i<posts.length;i++){var p=posts[i];
+  h+='<div class="aCard"><b>@'+p.username+'</b><p class="txt">'+p.text+'</p><p class="sub">Like '+p.likes+' | Reply '+p.replies.length+'</p><button class="danger" style="margin-top:10px" onclick="deletePost('+p.id+')">Delete Post</button></div>';
+ }
+ adminPosts.innerHTML=h||'<p class="sub">No posts</p>';
+ h='';
+ for(var i=0;i<events.length;i++)h+='<div class="aCard"><b>'+events[i].time+' '+events[i].title+'</b><p class="sub">'+events[i].impact+' | '+events[i].pair+'</p></div>';
+ adminEvents.innerHTML=h;
+}
+function setTick(i,t){users[i].tick=t;for(var j=0;j<posts.length;j++)if(posts[j].username===users[i].username)posts[j].tick=t;renderAdmin();toast(users[i].username+' is now '+t);}
+function deleteUser(i){if(users[i].username===me.username){toast('Cannot delete yourself');return;}users.splice(i,1);renderAdmin();}
+function deletePost(id){posts=posts.filter(function(p){return p.id!==id;});renderAdmin();toast('Post deleted');}
 function showPage(p,btn){
  var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++)pages[i].className='page';
  document.getElementById('page-'+p).className='page active';
@@ -142,9 +206,7 @@ function renderFeed(){
  var h='';
  for(var i=0;i<posts.length;i++){var p=posts[i],r='';
   for(var j=0;j<p.replies.length;j++)r+='<div class="rItem"><b>@'+p.replies[j].username+'</b> '+p.replies[j].text+'</div>';
-  h+='<div class="post"><div class="head"><div class="pAv" style="background:'+p.color+'">'+p.av+'</div><div><b>'+p.username+'</b>'+tick(p.tick)+' <span class="sub">'+p.handle+'</span></div></div><div class="txt">'+p.text+'</div>'
-  +'<div class="act"><span onclick="likePost('+p.id+',this)">Like '+p.likes+'</span><span onclick="toggleReply('+p.id+')">Reply '+p.replies.length+'</span><span onclick="toast(\'Shared\')">Share</span></div>'
-  +'<div class="reply" id="reply-'+p.id+'">'+r+'<input id="in-'+p.id+'" placeholder="Reply..." style="margin-top:10px"><button class="postBtn" style="width:100%;margin-top:8px" onclick="sendReply('+p.id+')">Send Reply</button></div></div>';
+  h+='<div class="post"><div class="head"><div class="pAv" style="background:'+p.color+'">'+p.av+'</div><div><b>'+p.username+'</b>'+tick(p.tick)+' <span class="sub">'+p.handle+'</span></div></div><div class="txt">'+p.text+'</div><div class="act"><span onclick="likePost('+p.id+',this)">Like '+p.likes+'</span><span onclick="toggleReply('+p.id+')">Reply '+p.replies.length+'</span><span onclick="toast(\'Shared\')">Share</span></div><div class="reply" id="reply-'+p.id+'">'+r+'<input id="in-'+p.id+'" placeholder="Reply..." style="margin-top:10px"><button class="postBtn" style="width:100%;margin-top:8px" onclick="sendReply('+p.id+')">Send Reply</button></div></div>';
  }
  feed.innerHTML=h;
 }
@@ -154,34 +216,16 @@ function sendReply(id){var t=document.getElementById('in-'+id).value.trim();if(!
 function addPost(){var t=compText.value.trim();if(!t){toast('Type a trade idea first');return;}posts.unshift({id:Date.now(),username:me.username,handle:me.handle,av:me.username.charAt(0).toUpperCase(),color:'#A855F7',tick:'gold',text:t,likes:0,replies:[]});compText.value='';renderFeed();toast('Posted');}
 function renderProfile(){
  var c=0;for(var i=0;i<posts.length;i++)if(posts[i].username===me.username)c++;
- profileBox.innerHTML='<div class="avatar" style="width:80px;height:80px;font-size:32px;margin:auto">'+me.username.charAt(0).toUpperCase()+'</div><h2 style="margin-top:12px">'+me.username+' '+tick('gold')+'</h2><p class="sub">'+me.handle+'</p><p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified - Elite Trader</p><p style="margin-top:10px">Gold trader | Risk first</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+c+'</b><div class="sub">Posts</div></div><div><b>124</b><div class="sub">Followers</div></div><div><b>86</b><div class="sub">Following</div></div></div><button class="scanBtn" onclick="location.reload()">Log Out</button>';
+ profileBox.innerHTML='<div class="avatar" style="width:80px;height:80px;font-size:32px;margin:auto">'+me.username.charAt(0).toUpperCase()+'</div><h2 style="margin-top:12px">'+me.username+' '+tick('gold')+'</h2><p class="sub">'+me.handle+'</p><p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified</p><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div><b>'+c+'</b><div class="sub">Posts</div></div><div><b>124</b><div class="sub">Followers</div></div><div><b>86</b><div class="sub">Following</div></div></div><button class="scanBtn" onclick="location.reload()">Log Out</button>';
 }
 function setFilter(f){filter=f;var ids=['f-all','f-high','f-usd','f-gold'];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).className='fBtn';document.getElementById(f==='all'?'f-all':f==='high'?'f-high':f==='USD'?'f-usd':'f-gold').className='fBtn active';renderCal();}
 function renderCal(){
  var h='';
  for(var i=0;i<events.length;i++){var e=events[i];
-  if(filter==='high'&&e.impact!=='high')continue;
-  if(filter==='USD'&&e.cur!=='USD')continue;
-  if(filter==='XAU'&&e.pair!=='XAUUSD')continue;
-  h+='<div class="cal"><b>'+e.time+' EAT</b> <span class="sub">'+e.impact.toUpperCase()+' IMPACT</span><div style="font-weight:700;margin-top:8px">'+e.title+'</div><div class="sub">'+e.cur+' | '+e.pair+' | Forecast '+e.fc+' | Previous '+e.prev+'</div><p class="txt">'+e.note+'</p><button class="mini" style="width:100%;margin-top:10px" onclick="useEvent(\''+e.title+'\',\''+e.pair+'\')">Use in Scanner</button></div>';
+  if(filter==='high'&&e.impact!=='high')continue;if(filter==='USD'&&e.cur!=='USD')continue;if(filter==='XAU'&&e.pair!=='XAUUSD')continue;
+  h+='<div class="cal"><b>'+e.time+' EAT</b> <span class="sub">'+e.impact.toUpperCase()+'</span><div style="font-weight:700;margin-top:8px">'+e.title+'</div><div class="sub">'+e.cur+' | '+e.pair+' | Forecast '+e.fc+' | Previous '+e.prev+'</div><p class="txt">'+e.note+'</p><button class="mini" style="width:100%;margin-top:10px" onclick="useEvent(\''+e.title+'\',\''+e.pair+'\')">Use in Scanner</button></div>';
  }
  calList.innerHTML=h;
 }
-function useEvent(t,pair){scanEvent.value=t.indexOf('NFP')>-1?'NFP - Non Farm Payrolls':t.indexOf('CPI')>-1?'CPI - Inflation':t.indexOf('Rate')>-1?'Interest Rate Decision':t.indexOf('GDP')>-1?'GDP':'Retail Sales';scanPair.value=pair==='XAUUSD'?'XAUUSD - Gold':pair;showPage('scan');toast('Event loaded');}
-function runScanner(){
- var A=parseFloat(a.value),F=parseFloat(f.value),P=parseFloat(p.value);
- scanRes.className='result show';
- if(isNaN(A)||isNaN(F)||isNaN(P)){scanRes.innerHTML='Fill Actual, Forecast, Previous';return;}
- var v=A>F&&A>P?'VALID TRADE - STRONG':A>F||A>P?'WEAK - BE CAREFUL':'SKIP - NO TRADE';
- var c=A>F&&A>P?'#22C55E':A>F||A>P?'#F59E0B':'#EF4444';
- scanRes.innerHTML='<div class="sRow"><span>Actual</span><b>'+A+'</b></div><div class="sRow"><span>Forecast</span><b>'+F+'</b></div><div class="sRow"><span>Previous</span><b>'+P+'</b></div><div style="border:1px solid '+c+';color:'+c+';padding:12px;border-radius:12px;text-align:center;font-weight:700;margin-top:12px">'+v+'</div>';
-}
-function runCalc(){
- var B=parseFloat(bal.value),R=parseFloat(riskPct.value),E=parseFloat(entry.value),S=parseFloat(sl.value),T=parseFloat(tp.value);
- calcRes.className='result show';
- if(isNaN(B)||isNaN(R)||isNaN(E)||isNaN(S)||isNaN(T)){calcRes.innerHTML='Fill all fields';return;}
- var risk=B*R/100,sd=Math.abs(E-S),td=Math.abs(T-E),rr=sd?td/sd:0,per=pairType.value==='gold'?100:pairType.value==='forex'?10:1,lot=sd?risk/(sd*per):0;
- calcRes.innerHTML='<div class="sRow"><span>Risk</span><b>$'+risk.toFixed(2)+'</b></div><div class="sRow"><span>RR</span><b>1 : '+rr.toFixed(2)+'</b></div><div class="sRow"><span>Lot Size</span><b>'+lot.toFixed(2)+' lots</b></div><div class="sRow"><span>Profit</span><b style="color:#22C55E">$'+(risk*rr).toFixed(2)+'</b></div>';
-}
-function toast(m){var o=document.getElementById('toastEl');if(o)o.remove();var d=document.createElement('div');d.id='toastEl';d.textContent=m;d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:12px;z-index:99';document.body.appendChild(d);setTimeout(function(){d.remove();},1800);}
-</script></body></html>
+function useEvent(t,pair){scanEvent.value=t.indexOf('NFP')>-1?'NFP - Non Farm Payrolls':t.indexOf('CPI')>-1?'CPI - Inflation':t.indexOf('Rate')>-1?'Interest Rate Decision':t.indexOf('GDP')>-1?'GDP':'Retail Sales';scanPair.value=pair==='XAUUSD'?'XAUUSD - Gold':pair;showPage('scan');}
+function runScanner(){var A=parseFloat(a.value),F=par
