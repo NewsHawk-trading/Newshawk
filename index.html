@@ -4,200 +4,174 @@
 <title>NewsHawk</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}body{background:#0B0E17;color:#fff}
-#auth,#adminBox,#homeBox,#menuBox{max-width:420px;margin:auto;padding:20px}
-#adminBox,#homeBox,#menuBox{display:none}
+.box{max-width:460px;margin:auto;padding:18px}
+#adminBox,#appBox,#menuBox{display:none}
 .hero{background:#A855F7;border-radius:20px;padding:22px;margin-top:14px}
-.card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:18px;margin-top:16px}
+.card{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:16px;margin-top:14px}
 .tabs{display:flex;gap:8px;margin-top:14px}.tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700;border:none}.tab.active{background:#A855F7;color:#fff}
-label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
-input,textarea{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px}
-.btn{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-weight:700;margin-top:18px;border:none}
-.adminBtn{background:#FACC15;color:#000;padding:10px 14px;border-radius:20px;font-weight:700;border:none}
-.menuBtn{background:#131827;color:#fff;border:1px solid #232B3D;padding:10px 14px;border-radius:20px;font-weight:700}
+label{display:block;color:#94A3B8;font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:13px;border-radius:12px;font-size:16px}
+.btn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;margin-top:16px;border:none}
+.adminBtn{background:#FACC15;color:#000;padding:9px 12px;border-radius:20px;font-weight:700;border:none;font-size:12px}
+.menuBtn{background:#131827;color:#fff;border:1px solid #232B3D;padding:9px 12px;border-radius:20px;font-weight:700;font-size:12px}
 .sub{color:#94A3B8;font-size:13px}
-#msgBox,#menuMsg{display:none;margin-top:12px;padding:10px;border-radius:10px;text-align:center;font-size:13px}
-.userCard{background:#0B0E17;border:1px solid #232B3D;border-radius:14px;padding:12px;margin-top:10px}
+#msgBox,#menuMsg{display:none;margin-top:10px;padding:10px;border-radius:10px;text-align:center;font-size:13px}
 .row{display:flex;gap:8px;margin-top:10px}
 .blueBtn{flex:1;background:#1D9BF0;color:#fff;padding:11px;border-radius:12px;font-weight:700;border:none}
 .goldBtn{flex:1;background:#FACC15;color:#000;padding:11px;border-radius:12px;font-weight:700;border:none}
 .removeBtn{flex:1;background:#131827;color:#F87171;border:1px solid #EF4444;padding:11px;border-radius:12px;font-weight:700}
-.flower{width:20px;height:20px;vertical-align:middle;margin-left:4px}
+.flower{width:18px;height:18px;vertical-align:middle;margin-left:4px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:none;z-index:10}
+.nav button{flex:1;padding:14px 0 16px;background:none;border:none;color:#94A3B8;font-weight:700;font-size:12px}
+.nav button.active{color:#fff}
+.page{display:none;padding-bottom:80px}.page.active{display:block}
+.post{background:#131827;border:1px solid #232B3D;border-radius:16px;padding:14px;margin-top:12px}
 </style></head><body>
 
-<!-- SIGN IN ONLY -->
-<div id="auth">
+<div id="auth" class="box">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div><h1>News<span style="color:#A855F7">Hawk</span></h1><p class="sub">Trade Smarter</p></div>
-<button type="button" class="adminBtn" onclick="openAdmin()">Admin Panel</button>
-</div>
+<button type="button" class="adminBtn" onclick="openAdmin()">Admin Panel</button></div>
 <div class="hero"><h2>Trade smarter with news, signals and community</h2></div>
-<div class="card">
-<h3>Welcome back</h3><p class="sub">Sign in to join 12,400+ traders</p>
+<div class="card"><h3>Welcome back</h3>
 <div class="tabs">
 <button type="button" class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button>
-<button type="button" class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button>
-</div>
-<div id="signinFields">
-<label>Email or Username</label><input id="loginVal" placeholder="johnte">
-</div>
+<button type="button" class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button></div>
+<div id="signinFields"><label>Email or Username</label><input id="loginVal" placeholder="johnte"></div>
 <div id="signupFields" style="display:none">
 <label>Username - Only this shows on profile</label><input id="usernameInput" placeholder="johnte">
-<label>Email - Only for sign in and sign up</label><input id="signupEmail" placeholder="john@gmail.com">
-</div>
+<label>Email - Only for sign in and sign up</label><input id="signupEmail" placeholder="john@gmail.com"></div>
 <label>Password</label><input id="passwordInput" type="password" placeholder="Password">
 <div id="msgBox"></div>
 <button type="button" class="btn" id="authBtn" onclick="doAuth()">Sign In</button>
-</div>
-</div>
+</div></div>
 
-<!-- HOME -->
-<div id="homeBox">
+<div id="appBox" class="box">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <h2>News<span style="color:#A855F7">Hawk</span></h2>
-<div style="display:flex;gap:8px">
+<div style="display:flex;gap:6px">
 <button type="button" class="menuBtn" onclick="openMenu()">Menu</button>
-<button type="button" class="adminBtn" onclick="openAdmin()">Admin</button>
-</div>
-</div>
+<button type="button" class="adminBtn" onclick="openAdmin()">Admin</button></div></div>
+
+<div id="page-home" class="page active">
+<button type="button" class="btn" onclick="showPage('scan')">Scan This Trade</button>
+<div class="card"><textarea id="compText" placeholder="Share a trade idea..."></textarea>
+<button type="button" class="btn" onclick="addPost()">Post</button></div>
+<div id="feed"></div></div>
+
+<div id="page-calendar" class="page"><h3 style="margin-top:14px">Economic Calendar</h3><div id="calList"></div></div>
+
+<div id="page-scan" class="page"><h3 style="margin-top:14px">Smart Scanner</h3>
+<div class="card">
+<label>Actual</label><input id="scanA" type="number">
+<label>Forecast</label><input id="scanF" type="number">
+<label>Previous</label><input id="scanP" type="number">
+<button type="button" class="btn" onclick="runScanner()">Scan News</button>
+<p id="scanRes" style="margin-top:12px;text-align:center;font-weight:700"></p></div>
+<div class="card"><h3>Risk Calculator</h3>
+<label>Balance</label><input id="balInput" type="number" value="1000">
+<label>Entry / SL / TP</label>
+<div style="display:flex;gap:6px"><input id="entryInput" type="number" placeholder="2640"><input id="slInput" type="number" placeholder="2632"><input id="tpInput" type="number" placeholder="2660"></div>
+<button type="button" class="btn" onclick="runCalc()">Calculate</button>
+<p id="calcRes" style="margin-top:12px;text-align:center"></p></div></div>
+
+<div id="page-market" class="page"><h3 style="margin-top:14px">Market</h3><div id="marketList"></div></div>
+
+<div id="page-profile" class="page">
 <div class="card" style="text-align:center">
 <div id="homeAvatar" style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:auto">J</div>
 <h2 id="homeName" style="margin-top:12px">johnte</h2>
 <p class="sub" id="homeHandle">@johnte</p>
-<p class="sub" style="margin-top:10px">Username only on profile. Email hidden.</p>
-<button type="button" class="btn" onclick="openMenu()">Open Menu</button>
+<p class="sub" style="margin-top:8px">Username only. Email hidden.</p>
+<button type="button" class="btn" onclick="openMenu()">Menu - Verification / Suggestion</button>
 <button type="button" class="btn" style="background:#131827;border:1px solid #232B3D" onclick="logout()">Log Out</button>
-</div>
+</div></div>
 </div>
 
-<!-- MENU ONLY: VERIFICATION + SUGGESTION -->
-<div id="menuBox">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2>Menu</h2>
-<button type="button" class="menuBtn" onclick="closeMenu()">Back</button>
-</div>
-<div class="card">
-<h3>Request Verification</h3>
-<p class="sub" style="margin-top:6px">Ask Admin for Blue or Golden verification</p>
-<label>Your Username</label><input id="reqUser" placeholder="johnte">
-<label>Why do you want verification?</label>
-<textarea id="reqText" placeholder="I trade Gold daily..."></textarea>
+<div id="menuBox" class="box">
+<div style="display:flex;justify-content:space-between"><h2>Menu</h2>
+<button type="button" class="menuBtn" onclick="closeMenu()">Back</button></div>
+<div class="card"><h3>Request Verification</h3>
+<label>Your Username</label><input id="reqUser">
+<label>Why?</label><textarea id="reqText"></textarea>
 <div class="row">
 <button type="button" class="blueBtn" onclick="sendRequest('blue')">Request Blue</button>
-<button type="button" class="goldBtn" onclick="sendRequest('gold')">Request Golden</button>
-</div>
-</div>
-<div class="card">
-<h3>Send Suggestion</h3>
-<p class="sub" style="margin-top:6px">Tell Admin your idea for NewsHawk</p>
-<label>Your Suggestion</label>
-<textarea id="sugText" placeholder="Add..."></textarea>
+<button type="button" class="goldBtn" onclick="sendRequest('gold')">Request Golden</button></div></div>
+<div class="card"><h3>Send Suggestion</h3>
+<textarea id="sugText" placeholder="Your idea"></textarea>
 <button type="button" class="btn" onclick="sendSuggestion()">Send Suggestion</button>
-<div id="menuMsg"></div>
-</div>
+<div id="menuMsg"></div></div>
 </div>
 
-<!-- ADMIN -->
-<div id="adminBox">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2>Admin <span style="color:#FACC15">Panel</span></h2>
-<button type="button" class="adminBtn" onclick="closeAdmin()">Close</button>
-</div>
+<div id="adminBox" class="box">
+<div style="display:flex;justify-content:space-between"><h2>Admin <span style="color:#FACC15">Panel</span></h2>
+<button type="button" class="adminBtn" onclick="closeAdmin()">Close</button></div>
 <div class="card" id="adminLogin">
-<label>Admin Password</label>
-<input id="adminPass" type="password" placeholder="Enter admin password">
+<label>Admin Password</label><input id="adminPass" type="password" placeholder="Enter admin password">
 <div id="adminMsg" style="color:#F87171;margin-top:8px"></div>
-<button type="button" class="btn" style="background:#FACC15;color:#000" onclick="doAdmin()">Open Admin</button>
-</div>
+<button type="button" class="btn" style="background:#FACC15;color:#000" onclick="doAdmin()">Open Admin</button></div>
 <div id="adminHome" style="display:none">
 <div class="card"><h3>Verification Requests</h3><div id="requestList"></div></div>
 <div class="card"><h3>User Suggestions</h3><div id="suggestionList"></div></div>
-<div class="card">
-<h3>Give Verification</h3>
-<label>Username</label><input id="verifyUser" placeholder="kelvin_fx">
+<div class="card"><h3>Give Verification</h3>
+<label>Username</label><input id="verifyUser">
 <div class="row">
 <button type="button" class="blueBtn" onclick="giveVerify('blue')">Give Blue</button>
-<button type="button" class="goldBtn" onclick="giveVerify('gold')">Give Golden</button>
-</div>
-<div class="row"><button type="button" class="removeBtn" onclick="giveVerify('none')">Remove</button></div>
-</div>
+<button type="button" class="goldBtn" onclick="giveVerify('gold')">Give Golden</button></div>
+<div class="row"><button type="button" class="removeBtn" onclick="giveVerify('none')">Remove</button></div></div>
 <div class="card"><h3>Verified Users</h3><div id="userList"></div></div>
-</div>
+</div></div>
+
+<div class="nav" id="navBar">
+<button type="button" class="active" onclick="showPage('home',this)">Home</button>
+<button type="button" onclick="showPage('calendar',this)">Calendar</button>
+<button type="button" onclick="showPage('scan',this)">Scan</button>
+<button type="button" onclick="showPage('market',this)">Market</button>
+<button type="button" onclick="showPage('profile',this)">Profile</button>
 </div>
 
 <script>
 function el(id){return document.getElementById(id);}
-var mode='in',me='johnte',fromHome=false;
+var mode='in',me='johnte',fromApp=false;
 var users=[{username:'kelvin_fx',tick:'blue'},{username:'amara_trades',tick:'blue'},{username:'johnte',tick:'gold'}];
+var posts=[{username:'kelvin_fx',tick:'blue',text:'Gold above 2640. NFP beat = push to 2660.',likes:43},{username:'amara_trades',tick:'blue',text:'Only trade Actual beats BOTH Forecast + Previous.',likes:21}];
 var requests=[{username:'david_fx',want:'blue',text:'Please give me Blue'}];
 var suggestions=[{username:'kelvin_fx',text:'Add US30 scanner'}];
+var eventsData=[{t:'10:00 NFP',d:'USD | XAUUSD | Forecast 180K'},{t:'11:30 CPI',d:'USD | XAUUSD | Forecast 3.1%'},{t:'13:00 ECB Rate',d:'EUR | EURUSD'}];
+var marketData=[{p:'XAUUSD Gold',v:'2642.50 +0.42%'},{p:'EURUSD',v:'1.0842 -0.12%'},{p:'GBPUSD',v:'1.2715 +0.18%'},{p:'US30',v:'39120 -0.31%'}];
 
-function switchTab(m){
- mode=m;
- el('tabIn').className=m==='in'?'tab active':'tab';
- el('tabUp').className=m==='up'?'tab active':'tab';
- el('signinFields').style.display=m==='in'?'block':'none';
- el('signupFields').style.display=m==='up'?'block':'none';
- el('authBtn').textContent=m==='in'?'Sign In':'Create Account';
-}
-function showMsg(t,ok){
- var b=el('msgBox');b.style.display='block';b.textContent=t;
- b.style.background=ok?'#14532D':'#450a0a';b.style.color=ok?'#86EFAC':'#F87171';
-}
+function switchTab(m){mode=m;el('tabIn').className=m==='in'?'tab active':'tab';el('tabUp').className=m==='up'?'tab active':'tab';el('signinFields').style.display=m==='in'?'block':'none';el('signupFields').style.display=m==='up'?'block':'none';el('authBtn').textContent=m==='in'?'Sign In':'Create Account';}
+function showMsg(t){var b=el('msgBox');b.style.display='block';b.textContent=t;b.style.background='#450a0a';b.style.color='#F87171';}
 function doAuth(){
  var pass=el('passwordInput').value.trim(),u='';
- if(pass.length<4){showMsg('Password 4+ e.g. 1234',false);return;}
+ if(pass.length<4){showMsg('Password 4+ e.g. 1234');return;}
  if(mode==='in'){
   var lv=el('loginVal').value.trim().toLowerCase();
-  if(!lv){showMsg('Type username or email',false);return;}
+  if(!lv){showMsg('Type username or email');return;}
   u=lv.indexOf('@')>-1?lv.split('@')[0]:lv.replace('@','');
  }else{
   u=el('usernameInput').value.trim().toLowerCase().replace('@','');
-  if(u.length<3){showMsg('Username 3+ letters',false);return;}
-  if(el('signupEmail').value.indexOf('@')===-1){showMsg('Type correct email',false);return;}
+  if(u.length<3){showMsg('Username 3+ letters');return;}
+  if(el('signupEmail').value.indexOf('@')===-1){showMsg('Type correct email');return;}
  }
  me=u;
- var tick='none';
- for(var i=0;i<users.length;i++){if(users[i].username===u)tick=users[i].tick;}
- el('auth').style.display='none';el('homeBox').style.display='block';
- el('homeAvatar').textContent=u.charAt(0).toUpperCase();
- el('homeName').innerHTML=u+tickHTML(tick);
- el('homeHandle').textContent='@'+u;
+ el('auth').style.display='none';
+ el('appBox').style.display='block';
+ el('navBar').style.display='flex';
  el('reqUser').value=u;
+ renderAll();
+ showPage('home');
 }
-function logout(){el('homeBox').style.display='none';el('menuBox').style.display='none';el('auth').style.display='block';}
-function openMenu(){el('homeBox').style.display='none';el('menuBox').style.display='block';}
-function closeMenu(){el('menuBox').style.display='none';el('homeBox').style.display='block';}
-function menuShow(t){
- var b=el('menuMsg');b.style.display='block';b.textContent=t;
- b.style.background='#14532D';b.style.color='#86EFAC';
-}
-function sendRequest(want){
- var u=el('reqUser').value.trim().toLowerCase().replace('@','')||me;
- var t=el('reqText').value.trim();
- if(!t){menuShow('Type why you want verification');return;}
- requests.unshift({username:u,want:want,text:t});
- el('reqText').value='';
- menuShow('Verification request sent to Admin');
-}
-function sendSuggestion(){
- var t=el('sugText').value.trim();
- if(!t){menuShow('Type suggestion first');return;}
- suggestions.unshift({username:me,text:t});
- el('sugText').value='';
- menuShow('Suggestion sent to Admin');
-}
-function openAdmin(){
- fromHome=el('homeBox').style.display==='block'||el('menuBox').style.display==='block';
- el('auth').style.display='none';el('homeBox').style.display='none';el('menuBox').style.display='none';
- el('adminBox').style.display='block';
-}
-function closeAdmin(){
- el('adminBox').style.display='none';el('adminPass').value='';
- if(fromHome)el('homeBox').style.display='block';else el('auth').style.display='block';
-}
-function doAdmin(){
- if(el('adminPass').value!=='admin'+'123'){el('adminMsg').textContent='Wrong password';return;}
- el('adminPass').value='';el('adminLogin').style.display='none';el('adminHome').style.display='block';renderAll();
+function logout(){el('appBox').style.display='none';el('navBar').style.display='none';el('menuBox').style.display='none';el('auth').style.display='block';}
+function showPage(p,btn){
+ var pages=document.querySelectorAll('.page');
+ for(var i=0;i<pages.length;i++)pages[i].className='page';
+ el('page-'+p).className='page active';
+ var b=document.querySelectorAll('.nav button');
+ for(var i=0;i<b.length;i++)b[i].className='';
+ var map={home:0,calendar:1,scan:2,market:3,profile:4};
+ if(btn)btn.className='active';else b[map[p]].className='active';
+ window.scrollTo(0,0);
 }
 function flower(c,ch){return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+c+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+ch+'" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>';}
 function tickHTML(t){
@@ -205,50 +179,79 @@ function tickHTML(t){
  if(t==='blue')return flower('#1D9BF0','#fff')+' <span style="color:#1D9BF0;font-size:11px;font-weight:700">BLUE</span>';
  return '';
 }
-function renderAll(){renderUsers();renderRequests();renderSuggestions();}
-function renderUsers(){
+function myTick(){for(var i=0;i<users.length;i++){if(users[i].username===me)return users[i].tick;}return 'none';}
+function renderAll(){
  var h='';
- for(var i=0;i<users.length;i++){
-  h+='<div class="userCard"><b>'+users[i].username+'</b>'+tickHTML(users[i].tick)
-  +'<div class="row"><button type="button" class="blueBtn" onclick="setVerify('+i+',\'blue\')">Blue</button>'
-  +'<button type="button" class="goldBtn" onclick="setVerify('+i+',\'gold\')">Golden</button>'
-  +'<button type="button" class="removeBtn" onclick="setVerify('+i+',\'none\')">Remove</button></div></div>';
- }
- el('userList').innerHTML=h;
+ for(var i=0;i<posts.length;i++)h+='<div class="post"><b>'+posts[i].username+'</b>'+tickHTML(posts[i].tick)+'<p style="margin-top:8px">'+posts[i].text+'</p><p class="sub" style="margin-top:8px">Like '+posts[i].likes+'</p></div>';
+ el('feed').innerHTML=h;
+ h='';for(var i=0;i<eventsData.length;i++)h+='<div class="post"><b>'+eventsData[i].t+'</b><p class="sub">'+eventsData[i].d+'</p></div>';
+ el('calList').innerHTML=h;
+ h='';for(var i=0;i<marketData.length;i++)h+='<div class="post"><b>'+marketData[i].p+'</b><p class="sub">'+marketData[i].v+'</p></div>';
+ el('marketList').innerHTML=h;
+ el('homeAvatar').textContent=me.charAt(0).toUpperCase();
+ el('homeName').innerHTML=me+tickHTML(myTick());
+ el('homeHandle').textContent='@'+me;
 }
-function renderRequests(){
- var h=requests.length?'':'<p class="sub">No requests</p>';
- for(var i=0;i<requests.length;i++){
-  h+='<div class="userCard"><b>@'+requests[i].username+'</b> wants <b>'+requests[i].want+'</b>'
-  +'<p style="margin-top:6px">'+requests[i].text+'</p>'
-  +'<div class="row"><button type="button" class="blueBtn" onclick="approveReq('+i+',\'blue\')">Approve Blue</button>'
-  +'<button type="button" class="goldBtn" onclick="approveReq('+i+',\'gold\')">Approve Golden</button></div>'
-  +'<div class="row"><button type="button" class="removeBtn" onclick="rejectReq('+i+')">Reject</button></div></div>';
- }
- el('requestList').innerHTML=h;
+function addPost(){
+ var t=el('compText').value.trim();if(!t)return;
+ posts.unshift({username:me,tick:myTick(),text:t,likes:0});
+ el('compText').value='';renderAll();
 }
-function renderSuggestions(){
- var h=suggestions.length?'':'<p class="sub">No suggestions</p>';
- for(var i=0;i<suggestions.length;i++){
-  h+='<div class="userCard"><b>@'+suggestions[i].username+'</b><p style="margin-top:6px">'+suggestions[i].text+'</p>'
-  +'<div class="row"><button type="button" class="removeBtn" onclick="delSuggestion('+i+')">Delete</button></div></div>';
- }
+function runScanner(){
+ var A=parseFloat(el('scanA').value),F=parseFloat(el('scanF').value),P=parseFloat(el('scanP').value);
+ el('scanRes').textContent=(isNaN(A)||isNaN(F)||isNaN(P))?'Fill all':(A>F&&A>P?'VALID TRADE - STRONG':A>F||A>P?'WEAK':'SKIP - NO TRADE');
+}
+function runCalc(){
+ var sd=Math.abs(el('entryInput').value-el('slInput').value);
+ var rr=sd?Math.abs(el('tpInput').value-el('entryInput').value)/sd:0;
+ var lot=sd?(el('balInput').value*0.01)/(sd*100):0;
+ el('calcRes').textContent='Lot '+lot.toFixed(2)+' | RR 1:'+rr.toFixed(2);
+}
+function openMenu(){el('appBox').style.display='none';el('navBar').style.display='none';el('menuBox').style.display='block';}
+function closeMenu(){el('menuBox').style.display='none';el('appBox').style.display='block';el('navBar').style.display='flex';}
+function menuShow(t){var b=el('menuMsg');b.style.display='block';b.textContent=t;b.style.background='#14532D';b.style.color='#86EFAC';}
+function sendRequest(want){
+ var t=el('reqText').value.trim();if(!t){menuShow('Type why');return;}
+ requests.unshift({username:me,want:want,text:t});el('reqText').value='';menuShow('Request sent to Admin');
+}
+function sendSuggestion(){
+ var t=el('sugText').value.trim();if(!t){menuShow('Type suggestion');return;}
+ suggestions.unshift({username:me,text:t});el('sugText').value='';menuShow('Suggestion sent to Admin');
+}
+function openAdmin(){
+ fromApp=el('appBox').style.display==='block'||el('menuBox').style.display==='block';
+ el('auth').style.display='none';el('appBox').style.display='none';el('menuBox').style.display='none';el('navBar').style.display='none';
+ el('adminBox').style.display='block';
+}
+function closeAdmin(){
+ el('adminBox').style.display='none';el('adminPass').value='';
+ if(fromApp){el('appBox').style.display='block';el('navBar').style.display='flex';renderAll();}
+ else el('auth').style.display='block';
+}
+function doAdmin(){
+ if(el('adminPass').value!=='admin'+'123'){el('adminMsg').textContent='Wrong password';return;}
+ el('adminPass').value='';el('adminLogin').style.display='none';el('adminHome').style.display='block';renderAdmin();
+}
+function renderAdmin(){
+ var h='';
+ for(var i=0;i<requests.length;i++)h+='<div class="post"><b>@'+requests[i].username+'</b> wants '+requests[i].want+'<p>'+requests[i].text+'</p><div class="row"><button type="button" class="blueBtn" onclick="approveReq('+i+',\'blue\')">Approve Blue</button><button type="button" class="goldBtn" onclick="approveReq('+i+',\'gold\')">Approve Golden</button></div></div>';
+ el('requestList').innerHTML=h||'<p class="sub">No requests</p>';
+ h='';for(var i=0;i<suggestions.length;i++)h+='<div class="post"><b>@'+suggestions[i].username+'</b><p>'+suggestions[i].text+'</p></div>';
  el('suggestionList').innerHTML=h;
+ h='';for(var i=0;i<users.length;i++)h+='<div class="post"><b>'+users[i].username+'</b>'+tickHTML(users[i].tick)+'<div class="row"><button type="button" class="blueBtn" onclick="setVerify('+i+',\'blue\')">Blue</button><button type="button" class="goldBtn" onclick="setVerify('+i+',\'gold\')">Golden</button><button type="button" class="removeBtn" onclick="setVerify('+i+',\'none\')">Remove</button></div></div>';
+ el('userList').innerHTML=h;
 }
 function approveReq(i,t){
  var name=requests[i].username,found=false;
  for(var j=0;j<users.length;j++){if(users[j].username===name){users[j].tick=t;found=true;}}
  if(!found)users.push({username:name,tick:t});
- requests.splice(i,1);renderAll();
+ requests.splice(i,1);renderAdmin();
 }
-function rejectReq(i){requests.splice(i,1);renderRequests();}
-function delSuggestion(i){suggestions.splice(i,1);renderSuggestions();}
-function setVerify(i,t){users[i].tick=t;renderUsers();}
+function setVerify(i,t){users[i].tick=t;renderAdmin();}
 function giveVerify(t){
- var name=el('verifyUser').value.trim().toLowerCase().replace('@','');
- if(!name)return;
+ var name=el('verifyUser').value.trim().toLowerCase().replace('@','');if(!name)return;
  for(var i=0;i<users.length;i++){if(users[i].username===name){setVerify(i,t);return;}}
- users.push({username:name,tick:t});renderUsers();
+ users.push({username:name,tick:t});renderAdmin();
 }
 </script>
 </body></html>
