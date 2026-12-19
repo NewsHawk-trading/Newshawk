@@ -7,6 +7,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#0B0E17;color:#fff}
+button{cursor:pointer}
 #splash{position:fixed;inset:0;background:#0B0E17;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99}
 #splash h1{font-size:42px} #splash span{color:#A855F7}
 .loader{width:40px;height:40px;border:3px solid #232B3D;border-top-color:#A855F7;border-radius:50%;margin-top:20px;animation:spin .8s linear infinite}
@@ -19,11 +20,37 @@ body{background:#0B0E17;color:#fff}
 .tab{flex:1;padding:11px;border-radius:12px;background:#0B0E17;color:#94A3B8;font-weight:700;border:none}
 .tab.active{background:#A855F7;color:#fff}
 label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
-input{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px}
+input,textarea{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:14px;border-radius:12px;font-size:16px;outline:none}
 .btn{width:100%;background:#A855F7;color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700;margin-top:18px;border:none}
 #msg{display:none;margin-top:12px;background:#14532D;border:1px solid #22C55E;color:#86EFAC;padding:10px;border-radius:10px;font-size:13px;text-align:center}
-.footer{text-align:center;margin-top:24px;color:#94A3B8;font-size:11px;line-height:1.6}
+.footer{text-align:center;margin-top:24px;color:#94A3B8;font-size:11px;line-height:1.6;padding-bottom:20px}
 .footer b{color:#fff;font-size:14px} .footer span{color:#A855F7}
+#app{display:none;max-width:520px;margin:0 auto;padding:0 14px 90px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;position:sticky;top:0;background:#0B0E17;z-index:10}
+.topbar h1{font-size:22px} .topbar h1 span{color:#A855F7}
+.iconBtn{height:38px;padding:0 12px;border-radius:20px;background:#131827;border:1px solid #232B3D;color:#fff;font-size:13px;font-weight:600}
+.avatar{width:38px;height:38px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;flex-shrink:0}
+.scanBtn{width:100%;background:#A855F7;color:#fff;padding:14px;border-radius:14px;font-weight:700;font-size:15px;border:none}
+.postBox{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
+.postBox textarea{background:transparent;border:none;font-size:15px;resize:none;min-height:40px;padding:8px}
+.row{display:flex;gap:8px;margin-top:10px}
+.miniBtn{flex:1;background:#0B0E17;border:1px solid #232B3D;padding:10px;border-radius:12px;font-size:13px;color:#CBD5E1}
+.postBtn{background:#A855F7;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;border:none}
+.post{background:#131827;border:1px solid #232B3D;border-radius:18px;padding:14px;margin-top:14px}
+.postHeader{display:flex;gap:10px;align-items:center;cursor:pointer}
+.postAvatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.postText{font-size:14px;line-height:1.5;margin-top:8px;color:#E2E8F0}
+.postActions{display:flex;gap:18px;margin-top:12px;color:#94A3B8;font-size:13px}
+.postActions span{cursor:pointer}
+.replyBox{display:none;margin-top:12px;background:#0B0E17;border:1px solid #232B3D;border-radius:12px;padding:10px}
+.replyBox.open{display:block}
+.replyItem{background:#131827;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
+.flower{width:18px;height:18px;display:inline-block;vertical-align:middle;margin-left:4px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B0E17;border-top:1px solid #232B3D;display:none;z-index:20}
+.bottomNav button{flex:1;padding:14px 0 16px;font-size:13px;color:#94A3B8;font-weight:600;background:none;border:none}
+.bottomNav button.active{color:#fff}
+.page{display:none} .page.active{display:block}
+.empty{text-align:center;color:#94A3B8;padding:40px 10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -35,80 +62,202 @@ input{width:100%;background:#0B0E17;border:1px solid #232B3D;color:#fff;padding:
 </div>
 
 <div id="auth">
-  <div class="hero">
-    <h2>Trade smarter with news,<br>signals and community</h2>
-    <p>Calendar - Smart Scanner - Calculators - Verified Traders</p>
-  </div>
-
+  <div class="hero"><h2>Trade smarter with news,<br>signals and community</h2><p>Calendar - Smart Scanner - Calculators - Verified Traders</p></div>
   <div class="card">
     <h3>Welcome back</h3>
     <p style="color:#94A3B8;font-size:13px;margin-top:4px">Sign in to join 12,400+ traders</p>
-
     <div class="tabs">
       <button class="tab active" id="tabIn" onclick="switchTab('in')">Sign In</button>
       <button class="tab" id="tabUp" onclick="switchTab('up')">Sign Up</button>
     </div>
-
     <label>Email or Username</label>
     <input id="loginVal" placeholder="john@gmail.com or johnte">
-
     <div id="signupFields" style="display:none">
       <label>Username - This is what everyone sees</label>
       <input id="username" placeholder="e.g. johnte">
       <p style="color:#94A3B8;font-size:11px;margin-top:6px">Shown as @johnte. Your email stays private.</p>
       <label>Email - Private, only for sign in</label>
       <input id="signupEmail" placeholder="john@gmail.com">
-      <p style="color:#94A3B8;font-size:11px;margin-top:6px">Email is private. No one can see it.</p>
     </div>
-
     <label>Password</label>
     <input id="password" type="password" placeholder="Password">
-
     <div id="msg"></div>
     <button class="btn" id="authBtn" onclick="doAuth()">Sign In</button>
     <p style="text-align:center;margin-top:12px;font-size:12px"><a href="#" onclick="forgot();return false" style="color:#A855F7;text-decoration:none;font-weight:700">Forgot?</a></p>
   </div>
-
   <div class="footer"><b>News<span>Hawk</span></b><br>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</div>
 </div>
 
+<div id="app">
+  <div class="topbar">
+    <h1>News <span>Hawk</span> <span style="font-size:11px;background:#A855F7;color:#fff;padding:3px 7px;border-radius:20px">+400</span></h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="iconBtn" onclick="toast('Search - Part 4')">Search</button>
+      <button class="iconBtn" onclick="toast('Alerts - Part 4')">Alerts</button>
+      <div class="avatar" id="myAvatar" onclick="showPage('profile')">J</div>
+    </div>
+  </div>
+
+  <div id="page-home" class="page active">
+    <button class="scanBtn" onclick="toast('Scanner - Part 3')">Scan This Trade</button>
+    <div class="postBox">
+      <div style="display:flex;gap:10px"><div class="avatar" id="composerAvatar">J</div><textarea id="composerText" placeholder="Share a trade idea..."></textarea></div>
+      <div class="row">
+        <button class="miniBtn" onclick="toast('Add Photo - Coming soon')">Add Photo</button>
+        <button class="miniBtn" onclick="toast('Add Poll - Part 5')">Add Poll</button>
+        <button class="postBtn" onclick="addPost()">Post</button>
+      </div>
+    </div>
+    <div id="feed"></div>
+    <div class="footer"><b>News<span>Hawk</span></b><br>Trade Smarter - News, Signals and Community<br>2027 NewsHawk. All rights reserved.</div>
+  </div>
+
+  <div id="page-calendar" class="page"><div class="empty"><h3 style="color:#fff">Calendar</h3><p>Coming in Part 3</p></div></div>
+  <div id="page-scan" class="page"><div class="empty"><h3 style="color:#fff">Scan</h3><p>Coming in Part 3</p></div></div>
+  <div id="page-market" class="page"><div class="empty"><h3 style="color:#fff">Market</h3><p>Coming in Part 4</p></div></div>
+  <div id="page-profile" class="page"><div class="empty" id="profileBox"></div></div>
+</div>
+
+<div class="bottomNav" id="bottomNav">
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('calendar',this)">Calendar</button>
+  <button onclick="showPage('scan',this)">Scan</button>
+  <button onclick="showPage('market',this)">Market</button>
+  <button onclick="showPage('profile',this)">Profile</button>
+</div>
+
 <script>
-var mode = 'in';
+var mode='in';
+var currentUser={username:'johnte',handle:'@johnte'};
+var posts=[
+ {id:1,username:'kelvin_fx',handle:'@kelvin_fx',avatar:'K',color:'#22C55E',tick:'blue',text:'Gold holding above 2640. If NFP beats forecast, expect push to 2660. Long SL 2632.',likes:43,replies:[{username:'amara_trades',text:'Agree, watching 2640 break'}]},
+ {id:2,username:'amara_trades',handle:'@amara_trades',avatar:'A',color:'#F59E0B',tick:'blue',text:'Only trade news where Actual beats BOTH Forecast + Previous. 68% win rate.',likes:21,replies:[]}
+];
 
 function switchTab(m){
-  mode = m;
-  document.getElementById('tabIn').className = m==='in' ? 'tab active' : 'tab';
-  document.getElementById('tabUp').className = m==='up' ? 'tab active' : 'tab';
-  document.getElementById('signupFields').style.display = m==='up' ? 'block' : 'none';
-  document.getElementById('authBtn').textContent = m==='in' ? 'Sign In' : 'Create Account';
+  mode=m;
+  document.getElementById('tabIn').className=m==='in'?'tab active':'tab';
+  document.getElementById('tabUp').className=m==='up'?'tab active':'tab';
+  document.getElementById('signupFields').style.display=m==='up'?'block':'none';
+  document.getElementById('authBtn').textContent=m==='in'?'Sign In':'Create Account';
 }
-function showMsg(t){
-  var m=document.getElementById('msg');
-  m.style.display='block';
-  m.textContent=t;
-}
-function forgot(){ showMsg('Reset link sent to your private email'); }
+function showMsg(t){var m=document.getElementById('msg');m.style.display='block';m.textContent=t;}
+function forgot(){showMsg('Reset link sent to your private email');}
 
 function doAuth(){
   var loginVal=document.getElementById('loginVal').value.trim();
   var pass=document.getElementById('password').value.trim();
-  if(!loginVal || !pass){ showMsg('Please fill all fields'); return; }
-  if(pass.length<4){ showMsg('Password too short'); return; }
-
-  var username='', email='';
+  if(!loginVal||!pass){showMsg('Please fill all fields');return;}
+  if(pass.length<4){showMsg('Password too short');return;}
+  var username='';
   if(mode==='up'){
     username=document.getElementById('username').value.trim().toLowerCase().replace('@','');
-    email=document.getElementById('signupEmail').value.trim();
-    if(username.length<3){ showMsg('Username must be 3+ letters'); return; }
-    if(!email.includes('@')){ showMsg('Enter a valid private email'); return; }
-  } else {
-    if(loginVal.includes('@')){ email=loginVal; username=loginVal.split('@')[0]; }
-    else { username=loginVal.toLowerCase().replace('@',''); }
+    var email=document.getElementById('signupEmail').value.trim();
+    if(username.length<3){showMsg('Username must be 3+ letters');return;}
+    if(!email.includes('@')){showMsg('Enter a valid private email');return;}
+  }else{
+    username=loginVal.includes('@')?loginVal.split('@')[0]:loginVal.toLowerCase().replace('@','');
   }
-  showMsg('Signed in as @'+username+' - Part 1 works');
+  currentUser={username:username,handle:'@'+username};
+  enterApp();
 }
 
-// LOADING FIX: simple timer at the very end, nothing can block it
+function enterApp(){
+  document.getElementById('splash').style.display='none';
+  document.getElementById('auth').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('bottomNav').style.display='flex';
+  var letter=currentUser.username.charAt(0).toUpperCase();
+  document.getElementById('myAvatar').textContent=letter;
+  document.getElementById('composerAvatar').textContent=letter;
+  renderFeed();
+  renderProfile();
+}
+
+function showPage(p,btn){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].className='page';
+  document.getElementById('page-'+p).className='page active';
+  var btns=document.querySelectorAll('.bottomNav button');
+  for(var i=0;i<btns.length;i++) btns[i].className='';
+  if(btn){btn.className='active';}
+  else{var idx={home:0,calendar:1,scan:2,market:3,profile:4}[p];btns[idx].className='active';}
+  window.scrollTo(0,0);
+  if(p==='profile') renderProfile();
+}
+
+function flower(color,check){
+  return '<svg class="flower" viewBox="0 0 100 100"><path fill="'+color+'" d="M50 4 C58 4 62 10 70 9 C79 8 86 14 85 23 C84 31 90 35 88 43 C86 51 92 57 87 65 C82 73 84 81 76 84 C68 87 64 93 56 91 C48 89 42 96 34 91 C26 86 18 86 15 78 C12 70 5 65 8 56 C11 47 6 40 11 32 C16 24 15 15 24 13 C33 11 36 4 44 5 C46 5 48 4 50 4 Z"/><path fill="none" stroke="'+check+'" stroke-width="11" stroke-linecap="round" d="M30 51 L43 64 L71 35"/></svg>';
+}
+function tickHTML(t){
+  if(t==='gold') return flower('#FACC15','#000')+'<span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:4px;background:#FACC1522;color:#FACC15;border:1px solid #FACC15">GOLD</span>';
+  if(t==='blue') return flower('#1D9BF0','#fff');
+  return '';
+}
+
+function renderFeed(){
+  var html='';
+  for(var i=0;i<posts.length;i++){
+    var p=posts[i];
+    var repliesHtml='';
+    for(var j=0;j<p.replies.length;j++){
+      repliesHtml+='<div class="replyItem"><b>@'+p.replies[j].username+'</b> '+p.replies[j].text+'</div>';
+    }
+    html+='<div class="post">'
+      +'<div class="postHeader" onclick="toast(\''+p.username+' profile - Part 5\')"><div class="postAvatar" style="background:'+p.color+'">'+p.avatar+'</div><div><b>'+p.username+'</b>'+tickHTML(p.tick)+' <span style="color:#94A3B8;font-size:13px">'+p.handle+'</span></div></div>'
+      +'<div class="postText">'+p.text+'</div>'
+      +'<div class="postActions"><span onclick="likePost('+p.id+',this)">Like '+p.likes+'</span><span onclick="toggleReply('+p.id+')">Reply '+p.replies.length+'</span><span onclick="toast(\'Shared\')">Share</span></div>'
+      +'<div class="replyBox" id="reply-'+p.id+'">'+repliesHtml
+      +'<input id="replyIn-'+p.id+'" placeholder="Reply..." style="margin-top:10px">'
+      +'<button class="postBtn" style="margin-top:8px;width:100%" onclick="sendReply('+p.id+')">Send Reply</button>'
+      +'<div style="text-align:right;color:#94A3B8;font-size:12px;margin-top:8px;cursor:pointer" onclick="toggleReply('+p.id+')">Close replies</div>'
+      +'</div></div>';
+  }
+  document.getElementById('feed').innerHTML=html;
+}
+function likePost(id,el){
+  for(var i=0;i<posts.length;i++) if(posts[i].id===id){posts[i].likes++;el.textContent='Like '+posts[i].likes;}
+}
+function toggleReply(id){
+  var b=document.getElementById('reply-'+id);
+  b.className=b.className==='replyBox open'?'replyBox':'replyBox open';
+}
+function sendReply(id){
+  var t=document.getElementById('replyIn-'+id).value.trim();
+  if(!t) return;
+  for(var i=0;i<posts.length;i++) if(posts[i].id===id) posts[i].replies.push({username:currentUser.username,text:t});
+  renderFeed();
+  document.getElementById('reply-'+id).className='replyBox open';
+}
+function addPost(){
+  var t=document.getElementById('composerText').value.trim();
+  if(!t){toast('Type a trade idea first');return;}
+  posts.unshift({id:Date.now(),username:currentUser.username,handle:currentUser.handle,avatar:currentUser.username.charAt(0).toUpperCase(),color:'#A855F7',tick:'gold',text:t,likes:0,replies:[]});
+  document.getElementById('composerText').value='';
+  renderFeed();
+  toast('Posted');
+}
+function renderProfile(){
+  var count=0;
+  for(var i=0;i<posts.length;i++) if(posts[i].username===currentUser.username) count++;
+  document.getElementById('profileBox').innerHTML=
+    '<div style="width:80px;height:80px;border-radius:50%;background:#A855F7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:0 auto;color:#fff">'+currentUser.username.charAt(0).toUpperCase()+'</div>'
+    +'<h2 style="margin-top:12px;color:#fff">'+currentUser.username+' '+tickHTML('gold')+'</h2>'
+    +'<p>'+currentUser.handle+'</p>'
+    +'<p style="color:#FACC15;font-size:13px;margin-top:6px">Gold Verified - Elite Trader</p>'
+    +'<p style="margin-top:10px;color:#fff">Gold trader | Sharing real signals | Risk first</p>'
+    +'<div style="display:flex;justify-content:center;gap:24px;margin-top:16px;color:#fff"><div><b>'+count+'</b><div style="color:#94A3B8;font-size:12px">Posts</div></div><div><b>124</b><div style="color:#94A3B8;font-size:12px">Followers</div></div><div><b>86</b><div style="color:#94A3B8;font-size:12px">Following</div></div></div>'
+    +'<p style="font-size:11px;margin-top:14px">Email is private - not shown to anyone</p>'
+    +'<button class="scanBtn" style="margin-top:14px" onclick="location.reload()">Log Out</button>';
+}
+function toast(msg){
+  var old=document.getElementById('toastEl'); if(old) old.remove();
+  var d=document.createElement('div'); d.id='toastEl'; d.textContent=msg;
+  d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-size:14px;z-index:999';
+  document.body.appendChild(d);
+  setTimeout(function(){d.remove();},1800);
+}
+
 setTimeout(function(){
   document.getElementById('splash').style.display='none';
   document.getElementById('auth').style.display='block';
